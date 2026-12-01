@@ -20,6 +20,14 @@ function formatDate(value) {
   });
 }
 
+// First requested date ("12 Mar 2027, 13 Mar 2027") as "2027-03-12".
+function firstRequestedDate(text) {
+  const parsed = new Date(String(text || "").split(",")[0].trim());
+  if (Number.isNaN(parsed.getTime())) return "";
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${parsed.getFullYear()}-${pad(parsed.getMonth() + 1)}-${pad(parsed.getDate())}`;
+}
+
 function firstName(name) {
   return String(name || "").trim().split(" ")[0] || "there";
 }
@@ -72,7 +80,7 @@ export default function BookingPage({ client }) {
   function open(kind, enquiry) {
     setError("");
     setMessage("");
-    setShootDate(enquiry.shoot_date || "");
+    setShootDate(enquiry.shoot_date || firstRequestedDate(enquiry.event_dates));
     setNotes(enquiry.booking_notes || "");
     setDriveLink(enquiry.drive_link || "");
     setDialog({ kind, enquiry });

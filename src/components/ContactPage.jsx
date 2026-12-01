@@ -20,6 +20,17 @@ import {
 // Client photograph still pending. Set to an image URL to replace the banner.
 const CONTACT_BANNER_IMAGE = null;
 
+const MAX_DATES = 3;
+const today = () => new Date().toISOString().slice(0, 10);
+// "2027-03-12" -> "12 Mar 2027" for the WhatsApp message and the studio.
+function readableDate(value) {
+  return new Date(`${value}T00:00:00`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
 const EMPTY = {
   name: "",
   phone: "",
@@ -141,6 +152,7 @@ export function ContactPage({ client, auth, preselectId = null }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(null); // { reference, url }
+  const [dates, setDates] = useState([""]);
   const saved = useSavedAlbums();
 
   // Coming from "I like this style": save and tick that album.
@@ -167,25 +179,40 @@ export function ContactPage({ client, auth, preselectId = null }) {
   const change = (event) =>
     setForm({ ...form, [event.target.name]: event.target.value });
 
+  // One button: check the form, save the enquiry, then open WhatsApp.
+  // The WhatsApp tab is opened straight away (inside the click) so browsers
+  // do not block it while the enquiry is being saved.
   async function submit(event) {
     event.preventDefault();
     setError("");
+    const details = {
+      ...form,
+      date: dates.filter(Boolean).map(readableDate).join(", "),
+    };
     try {
-      enquiryValues(form);
+      enquiryValues(details);
     } catch (e) {
       setError(e.message);
       return;
     }
     const albums = saved.filter((a) => chosen.includes(a.id));
+    const tab = window.open("", "_blank");
+    const go = (url) => {
+      if (tab && !tab.closed) tab.location.href = url;
+      else window.location.href = url;
+    };
     setBusy(true);
     try {
-      const reference = client ? await submitEnquiry(client, form, chosen) : "";
-      setSent({ reference, url: whatsappLink(enquiryMessage(form, reference, albums)) });
+      const reference = client ? await submitEnquiry(client, details, chosen) : "";
+      const url = whatsappLink(enquiryMessage(details, reference, albums));
+      setSent({ reference, url });
+      go(url);
     } catch (e) {
+      tab?.close();
       setError(
         `${e.message || "Your enquiry could not be saved."} You can still send it on WhatsApp below.`,
       );
-      setSent({ reference: "", url: whatsappLink(enquiryMessage(form, "", albums)) });
+      setSent({ reference: "", url: whatsappLink(enquiryMessage(details, "", albums)) });
     } finally {
       setBusy(false);
     }
@@ -207,8 +234,8 @@ export function ContactPage({ client, auth, preselectId = null }) {
           <p>
             <em>“We’re ready to book. What’s next?”</em> Wonderful! We are
             delighted you are thinking of ThenFrame for your celebration. Share
-            a few details below. We save your enquiry and you send it to the
-            studio on WhatsApp. We usually reply within a day.
+            a few details below and your enquiry will open in WhatsApp, ready
+            to send to the studio. We usually reply within a day.
           </p>
         </section>
         <section className="tf-contact-form-wrap">
@@ -221,10 +248,13 @@ export function ContactPage({ client, auth, preselectId = null }) {
                   received.
                 </p>
               )}
-              <p>Tap below to send it to the studio on WhatsApp.</p>
+              <p>
+                WhatsApp has opened with your enquiry. Just press send. If it
+                did not open, tap below.
+              </p>
               <a className="tf-pill" href={sent.url} target="_blank" rel="noreferrer">
                 <Icon name="whatsapp" size={18} />
-                Send on WhatsApp
+                Open WhatsApp
               </a>
             </div>
           ) : (
@@ -268,13 +298,41 @@ export function ContactPage({ client, auth, preselectId = null }) {
                   </label>
                 ))}
               </fieldset>
-              <TextField
-                label="Date of event(s)"
-                name="date"
-                form={form}
-                onChange={change}
-                placeholder="You can list more than one date"
-              />
+              <fieldset className="tf-field event-dates">
+                <legend>Date of event(s) *</legend>
+                {dates.map((value, i) => (
+                  <div key={i} className="event-date-row">
+                    <input
+                      type="date"
+                      min={today()}
+                      value={value}
+                      aria-label={`Event date ${i + 1}`}
+                      required={i === 0}
+                      onChange={(e) =>
+                        setDates(dates.map((d, j) => (j === i ? e.target.value : d)))
+                      }
+                    />
+                    {i > 0 && (
+                      <button
+                        type="button"
+                        className="text-button"
+                        onClick={() => setDates(dates.filter((_, j) => j !== i))}
+                      >
+                        Remove
+                      </button>
+                    )}
+                  </div>
+                ))}
+                {dates.length < MAX_DATES && (
+                  <button
+                    type="button"
+                    className="text-button"
+                    onClick={() => setDates([...dates, ""])}
+                  >
+                    + Add another date
+                  </button>
+                )}
+              </fieldset>
               <TextField
                 label="Venue of the event(s)"
                 name="venue"
@@ -313,12 +371,13 @@ export function ContactPage({ client, auth, preselectId = null }) {
               {error && sent && (
                 <a className="tf-pill tf-pill-outline" href={sent.url} target="_blank" rel="noreferrer">
                   <Icon name="whatsapp" size={18} />
-                  Send on WhatsApp
+                  Open WhatsApp
                 </a>
               )}
               <div className="tf-form-actions">
                 <button className="tf-pill" type="submit" disabled={busy}>
-                  {busy ? "Saving your enquiry…" : "Send enquiry"}
+                  <Icon name="whatsapp" size={18} />
+                  {busy ? "Saving your enquiry…" : "Send on WhatsApp"}
                 </button>
               </div>
             </form>
