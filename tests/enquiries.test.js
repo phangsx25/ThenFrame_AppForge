@@ -48,9 +48,10 @@ describe("booking enquiry form (US05)", () => {
     }));
   });
 
-  it("refuses more than three reference albums before saving", async () => {
+  it("refuses an abusive number of reference albums before saving", async () => {
     const client = { rpc: vi.fn() };
-    await expect(submitEnquiry(client, form, ["1", "2", "3", "4"])).rejects.toThrow("up to 3");
+    const many = Array.from({ length: 21 }, (_, i) => String(i));
+    await expect(submitEnquiry(client, form, many)).rejects.toThrow("at most 20");
     expect(client.rpc).not.toHaveBeenCalled();
   });
 

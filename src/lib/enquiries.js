@@ -7,7 +7,8 @@ export const STATUS_LABELS = {
   completed: "Completed",
   declined: "Declined",
 };
-export const MAX_REFERENCE_ALBUMS = 3;
+// Customers can tick every saved album; this cap only blocks abuse.
+export const MAX_REFERENCE_ALBUMS = 20;
 
 const required = (result) => {
   if (result.error) throw result.error;
@@ -44,7 +45,7 @@ export function enquiryValues(form) {
 export async function submitEnquiry(client, form, albumIds = []) {
   const v = enquiryValues(form);
   if (albumIds.length > MAX_REFERENCE_ALBUMS)
-    throw new Error(`Choose up to ${MAX_REFERENCE_ALBUMS} reference albums.`);
+    throw new Error(`Choose at most ${MAX_REFERENCE_ALBUMS} reference albums.`);
   return required(
     await client.rpc("submit_enquiry", {
       p_name: v.name,

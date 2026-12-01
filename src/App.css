@@ -3746,3 +3746,15 @@ main [id] {
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
+.ref-albums-toggle {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--wine-dark);
+  font: 13px var(--serif);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  cursor: pointer;
+}

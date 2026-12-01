@@ -10,7 +10,7 @@ import {
   whatsappLink,
 } from "../lib/site";
 import { listCollections, listPhotos } from "../lib/gallery";
-import { MAX_REFERENCE_ALBUMS, enquiryValues, submitEnquiry } from "../lib/enquiries";
+import { enquiryValues, submitEnquiry } from "../lib/enquiries";
 import {
   removeSavedAlbums,
   toggleSavedAlbum,
@@ -61,7 +61,7 @@ function TextField({ label, name, form, onChange, type = "text", placeholder, re
   );
 }
 
-// Saved albums (♡) shown as small previews; the visitor ticks up to three as
+// Saved albums (♡) shown as small previews; the visitor ticks any of them as
 // style references. Albums that are no longer public are dropped.
 function ReferenceAlbums({ client, saved, chosen, setChosen }) {
   const [albums, setAlbums] = useState([]);
@@ -91,13 +91,13 @@ function ReferenceAlbums({ client, saved, chosen, setChosen }) {
   }, [client, saved]);
   // Only show albums that are still saved (unsaving hides them at once).
   const visible = albums.filter((album) => saved.some((a) => a.id === album.id));
-  const full = chosen.length >= MAX_REFERENCE_ALBUMS;
+  const allTicked = visible.length > 0 && visible.every((a) => chosen.includes(a.id));
   return (
     <fieldset className="tf-field ref-albums">
       <legend>Albums you like</legend>
       <p className="ref-albums-note">
         {visible.length
-          ? `Optional · tick up to ${MAX_REFERENCE_ALBUMS} as a style reference (${chosen.length}/${MAX_REFERENCE_ALBUMS})`
+          ? `Optional · tick the albums you want the studio to see (${chosen.length} selected)`
           : "Optional · save albums you love in the portfolio and they will appear here."}
       </p>
       {visible.length === 0 ? (
@@ -106,18 +106,31 @@ function ReferenceAlbums({ client, saved, chosen, setChosen }) {
           Browse the portfolio
         </a>
       ) : (
+        <>
+        <button
+          type="button"
+          className="ref-albums-toggle"
+          onClick={() =>
+            setChosen(
+              allTicked
+                ? chosen.filter((id) => !visible.some((a) => a.id === id))
+                : [...new Set([...chosen, ...visible.map((a) => a.id)])],
+            )
+          }
+        >
+          {allTicked ? "Clear all" : "Select all"}
+        </button>
         <div className="ref-albums-grid">
           {visible.map((album) => {
             const ticked = chosen.includes(album.id);
             return (
               <label
                 key={album.id}
-                className={`ref-album${ticked ? " ticked" : ""}${!ticked && full ? " disabled" : ""}`}
+                className={`ref-album${ticked ? " ticked" : ""}`}
               >
                 <input
                   type="checkbox"
                   checked={ticked}
-                  disabled={!ticked && full}
                   onChange={() =>
                     setChosen(
                       ticked
@@ -140,6 +153,7 @@ function ReferenceAlbums({ client, saved, chosen, setChosen }) {
             );
           })}
         </div>
+        </>
       )}
     </fieldset>
   );
@@ -166,7 +180,7 @@ export function ContactPage({ client, auth, preselectId = null }) {
         if (!alive || !album) return;
         if (!saved.some((a) => a.id === album.id)) toggleSavedAlbum(album);
         setChosen((current) =>
-          current.includes(album.id) ? current : [album.id, ...current].slice(0, MAX_REFERENCE_ALBUMS),
+          current.includes(album.id) ? current : [album.id, ...current],
         );
       })
       .catch(() => {});

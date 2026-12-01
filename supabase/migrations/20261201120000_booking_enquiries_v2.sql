@@ -22,7 +22,7 @@ create table public.enquiries (
   heard_from text not null check (char_length(btrim(heard_from)) between 1 and 80),
   message text not null default '' check (char_length(message) <= 2000),
   reference_albums uuid[] not null default '{}'
-    check (cardinality(reference_albums) <= 3),
+    check (cardinality(reference_albums) <= 20),
   status text not null default 'new'
     check (status in ('new', 'booked', 'completed', 'declined')),
   shoot_date date,
@@ -85,8 +85,8 @@ begin
   select coalesce(array_agg(c.id), '{}') into albums
   from public.gallery_collections c
   where c.id = any(coalesce(p_reference_albums, '{}')) and c.visibility = 'public';
-  if cardinality(albums) > 3 then
-    raise exception 'Choose up to 3 reference albums.';
+  if cardinality(albums) > 20 then
+    raise exception 'Choose at most 20 reference albums.';
   end if;
   insert into public.enquiries (name, phone, email, event_type, event_dates, venue, heard_from, message, reference_albums)
   values (btrim(p_name), btrim(p_phone), lower(btrim(p_email)), btrim(p_event_type), btrim(p_event_dates),
