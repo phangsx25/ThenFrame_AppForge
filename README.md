@@ -22,7 +22,7 @@ Hourly burndown synchronization is configured in GitHub Actions; see
 - Hosting: Vercel
 - Testing: Vitest and manual testing
 - Planned AI: Gemini API for enquiry/booking summaries (US10) and FAQ chatbot (US11)
-- Runtime: Node.js 24 LTS (24.15 or newer) and npm
+- Runtime: Node.js 24 or newer (24 LTS recommended) and npm
 - Repository, collaboration and Kanban: GitHub
 
 ## Local setup
