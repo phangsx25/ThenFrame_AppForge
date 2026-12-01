@@ -10,6 +10,7 @@ import AdminDashboard from "./components/AdminDashboard";
 import { Home, PackagesPage, PortfolioPage } from "./components/PublicPages";
 import { ContactPage } from "./components/ContactPage";
 import BookingPage from "./components/BookingPage";
+import SavedPage from "./components/SavedPage";
 import { Header, Workspace } from "./components/Layout";
 import { LaterCard, Notice } from "./components/UI";
 import "./App.css";
@@ -195,6 +196,7 @@ export default function App({ client = supabase }) {
     );
   else if (route === "/") page = <Home client={client} auth={auth} />;
   else if (route === "/packages") page = <PackagesPage auth={auth} />;
+  else if (route === "/saved") page = <SavedPage client={client} auth={auth} />;
   else if (route === "/contact" || route.startsWith("/contact/"))
     page = (
       <ContactPage

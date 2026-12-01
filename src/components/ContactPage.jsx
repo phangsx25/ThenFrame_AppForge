@@ -9,13 +9,10 @@ import {
   enquiryMessage,
   whatsappLink,
 } from "../lib/site";
-import { listCollections, listPhotos } from "../lib/gallery";
+import { listCollections } from "../lib/gallery";
+import { useSavedAlbumDetails } from "../lib/useSavedAlbumDetails";
 import { enquiryValues, submitEnquiry } from "../lib/enquiries";
-import {
-  removeSavedAlbums,
-  toggleSavedAlbum,
-  useSavedAlbums,
-} from "../lib/savedAlbums";
+import { readSavedAlbums, toggleSavedAlbum, useSavedAlbums } from "../lib/savedAlbums";
 
 // Client photograph still pending. Set to an image URL to replace the banner.
 const CONTACT_BANNER_IMAGE = null;
@@ -64,33 +61,7 @@ function TextField({ label, name, form, onChange, type = "text", placeholder, re
 // Saved albums (♡) shown as small previews; the visitor ticks any of them as
 // style references. Albums that are no longer public are dropped.
 function ReferenceAlbums({ client, saved, chosen, setChosen }) {
-  const [albums, setAlbums] = useState([]);
-  useEffect(() => {
-    let alive = true;
-    if (!client || !saved.length) return;
-    listCollections(client)
-      .then(async (publicAlbums) => {
-        const ids = new Set(publicAlbums.map((c) => c.id));
-        const gone = saved.filter((a) => !ids.has(a.id)).map((a) => a.id);
-        if (gone.length) removeSavedAlbums(gone);
-        const keep = publicAlbums.filter((c) => saved.some((a) => a.id === c.id));
-        const withCovers = await Promise.all(
-          keep.map(async (c) => {
-            const photos = await listPhotos(client, c.id).catch(() => []);
-            return { ...c, cover: photos.find((p) => p.url)?.url || null };
-          }),
-        );
-        if (alive) setAlbums(withCovers);
-      })
-      .catch(() => {
-        if (alive) setAlbums([]);
-      });
-    return () => {
-      alive = false;
-    };
-  }, [client, saved]);
-  // Only show albums that are still saved (unsaving hides them at once).
-  const visible = albums.filter((album) => saved.some((a) => a.id === album.id));
+  const { albums: visible } = useSavedAlbumDetails(client, saved);
   const allTicked = visible.length > 0 && visible.every((a) => chosen.includes(a.id));
   return (
     <fieldset className="tf-field ref-albums">
@@ -163,7 +134,10 @@ function ReferenceAlbums({ client, saved, chosen, setChosen }) {
 // record, then the visitor sends it to the studio on WhatsApp.
 export function ContactPage({ client, auth, preselectId = null }) {
   const [form, setForm] = useState(EMPTY);
-  const [chosen, setChosen] = useState([]);
+  // Coming from the Saved albums page ("#/contact/saved"): tick them all.
+  const [chosen, setChosen] = useState(() =>
+    preselectId === "saved" ? readSavedAlbums().map((a) => a.id) : [],
+  );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(null); // { reference, url }
@@ -172,7 +146,7 @@ export function ContactPage({ client, auth, preselectId = null }) {
 
   // Coming from "I like this style": save and tick that album.
   useEffect(() => {
-    if (!preselectId || !client) return;
+    if (!preselectId || preselectId === "saved" || !client) return;
     let alive = true;
     listCollections(client)
       .then((albums) => {
