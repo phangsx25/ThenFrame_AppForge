@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { listCollections, listPhotos } from "../lib/gallery";
 import {
   Footer,
@@ -17,6 +17,110 @@ import {
   INSTAGRAM_URL,
   WHATSAPP_DISPLAY,
 } from "../lib/site";
+
+// A sideways-scrolling row with photos in varied sizes and heights. Swipe on
+// phones; on desktop use the arrows, a trackpad, or the mouse wheel (which
+// scrolls the row until it reaches either end, then scrolls the page).
+function Strip({ label, children }) {
+  const track = useRef(null);
+  const target = useRef(null);
+  const frame = useRef(0);
+  // Glide towards `target` a little each frame, so wheel and arrow
+  // movement eases in and out instead of jumping.
+  const glideTo = (left) => {
+    const el = track.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    target.current = Math.max(0, Math.min(max, left));
+    if (frame.current) return;
+    const tick = () => {
+      const gap = target.current - el.scrollLeft;
+      if (Math.abs(gap) < 0.5) {
+        el.scrollLeft = target.current;
+        frame.current = 0;
+        target.current = null;
+        return;
+      }
+      el.scrollLeft += gap * 0.1;
+      frame.current = requestAnimationFrame(tick);
+    };
+    frame.current = requestAnimationFrame(tick);
+  };
+  const step = (dir) => {
+    const el = track.current;
+    if (el)
+      glideTo((target.current ?? el.scrollLeft) + dir * el.clientWidth * 0.7);
+  };
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    const onWheel = (e) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      const from = target.current ?? el.scrollLeft;
+      const atStart = from <= 0;
+      const atEnd = from >= el.scrollWidth - el.clientWidth - 1;
+      if ((e.deltaY < 0 && atStart) || (e.deltaY > 0 && atEnd)) return;
+      e.preventDefault();
+      const delta = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      glideTo(from + delta * 1.2);
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      cancelAnimationFrame(frame.current);
+      frame.current = 0;
+    };
+  }, []);
+  return (
+    <div className="tf-strip">
+      <div
+        className="tf-strip-track"
+        ref={track}
+        tabIndex={0}
+        aria-label={label}
+      >
+        {children}
+      </div>
+      <div className="tf-strip-controls">
+        <button type="button" aria-label="Scroll back" onClick={() => step(-1)}>
+          ←
+        </button>
+        <button
+          type="button"
+          aria-label="Scroll forward"
+          onClick={() => step(1)}
+        >
+          →
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// Home page photo strip: empty frames until the studio sends its photos.
+// Set `image` on an entry (for example a file in /public) to fill a frame.
+const STRIP_FRAMES = Array.from({ length: 12 }, () => ({ image: null }));
+
+function PhotoStripSection() {
+  return (
+    <section className="tf-photo-strip">
+      <Strip label="Studio photographs">
+        {STRIP_FRAMES.map((frame, i) => (
+          <figure key={i} className={`tf-strip-item size-${i % 6}`}>
+            <div className="tf-strip-frame">
+              <PhotoSlot
+                image={frame.image}
+                label="[Photograph]"
+                alt="ThenFrame photograph"
+                tone={i}
+              />
+            </div>
+          </figure>
+        ))}
+      </Strip>
+    </section>
+  );
+}
 
 // Client photographs are still pending. Set `image` to a URL (for example a
 // file in /public) to replace each placeholder.
@@ -172,12 +276,8 @@ export function Home({ client, auth }) {
           <h2>“Defining Timeless Moments”</h2>
           <p>Wedding photography for the stories you’ll keep</p>
         </section>
+        <PhotoStripSection />
         <section className="tf-latest">
-          <div className="tf-center">
-            <a className="tf-pill" href="#/portfolio">
-              Click to view our portfolio
-            </a>
-          </div>
           <PortfolioSection client={client} preview />
         </section>
         <section className="tf-band tf-dark" id="our-story">

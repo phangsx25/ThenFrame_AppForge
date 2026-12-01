@@ -3831,3 +3831,139 @@ main [id] {
   padding: 56px 0;
   font: 18px var(--serif);
 }
+
+/* Horizontal strip: photos in varied sizes and heights, scrolled sideways. */
+.tf-strip {
+  margin: 8px 0 24px;
+}
+.tf-strip-track {
+  --strip-h: min(64vh, 540px);
+  display: flex;
+  align-items: flex-start;
+  gap: 36px;
+  height: calc(var(--strip-h) + 16px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0 4px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--blush) transparent;
+}
+.tf-strip-track:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 4px;
+}
+.tf-strip-item {
+  flex: 0 0 auto;
+  margin: 0;
+}
+.tf-strip-frame {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: var(--rose);
+  overflow: hidden;
+}
+a.tf-strip-frame {
+  cursor: pointer;
+}
+.tf-strip-frame img,
+.tf-strip-frame .photo-slot {
+  display: block;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tf-strip-frame:hover img {
+  transform: scale(1.03);
+}
+.tf-strip-frame.photo-unavailable {
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+}
+/* Six sizes and heights repeat along the row. */
+.tf-strip-item.size-0 .tf-strip-frame {
+  height: calc(var(--strip-h) * 0.78);
+  aspect-ratio: 4 / 5;
+  margin-top: calc(var(--strip-h) * 0.12);
+}
+.tf-strip-item.size-1 .tf-strip-frame {
+  height: calc(var(--strip-h) * 0.42);
+  aspect-ratio: 4 / 5;
+}
+.tf-strip-item.size-2 .tf-strip-frame {
+  height: calc(var(--strip-h) * 0.62);
+  aspect-ratio: 5 / 4;
+  margin-top: calc(var(--strip-h) * 0.3);
+}
+.tf-strip-item.size-3 .tf-strip-frame {
+  height: calc(var(--strip-h) * 0.4);
+  aspect-ratio: 3 / 4;
+  margin-top: calc(var(--strip-h) * 0.04);
+}
+.tf-strip-item.size-4 .tf-strip-frame {
+  height: calc(var(--strip-h) * 0.55);
+  aspect-ratio: 2 / 3;
+  margin-top: calc(var(--strip-h) * 0.38);
+}
+.tf-strip-item.size-5 .tf-strip-frame {
+  height: calc(var(--strip-h) * 0.9);
+  aspect-ratio: 3 / 4;
+}
+.tf-strip-item figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  font-size: 9px;
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tf-strip-item figcaption span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 24ch;
+}
+.tf-strip-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  font-size: 11px;
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tf-strip-controls button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--wine);
+  font-size: 16px;
+  cursor: pointer;
+}
+.tf-strip-controls button:hover {
+  background: var(--rose);
+}
+@media (max-width: 640px) {
+  .tf-strip-track {
+    --strip-h: 440px;
+    gap: 20px;
+  }
+  .tf-strip-controls button {
+    display: none;
+  }
+  .tf-strip-controls {
+    display: none;
+  }
+}
+
+.tf-photo-strip {
+  padding: 24px 0 8px 4vw;
+}
