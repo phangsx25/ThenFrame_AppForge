@@ -8,7 +8,9 @@ import {
   Notice,
   PhotoSlot,
   Placeholder,
+  SaveAlbumButton,
 } from "./UI";
+import { toggleSavedAlbum, useSavedAlbums } from "../lib/savedAlbums";
 import { Header } from "./Layout";
 import {
   INSTAGRAM_HANDLE,
@@ -429,6 +431,15 @@ function PublicCollection({
     [loading, setLoading] = useState(true),
     [version, setVersion] = useState(0),
     [lightbox, setLightbox] = useState(null);
+  const savedAlbums = useSavedAlbums();
+  const isSaved = savedAlbums.some((a) => a.id === collection.id);
+  const saveButton = (
+    <SaveAlbumButton
+      collection={collection}
+      saved={isSaved}
+      onToggle={toggleSavedAlbum}
+    />
+  );
   useEffect(() => {
     let alive = true;
     listPhotos(client, collection.id)
@@ -478,6 +489,7 @@ function PublicCollection({
           <h3>{collection.title}</h3>
           <span>{collection.style || "ThenFrame stories"}</span>
         </a>
+        {saveButton}
         <Notice error>{error}</Notice>
       </article>
     );
@@ -519,18 +531,26 @@ function PublicCollection({
           </h3>
           <p>{collection.description}</p>
         </div>
-        {detail && (
-          <button
-            className="button-outline small"
-            onClick={() => {
-              setLoading(true);
-              setError("");
-              setVersion((n) => n + 1);
-            }}
-          >
-            Refresh photo links
-          </button>
-        )}
+        <div className="collection-actions">
+          {saveButton}
+          {detail && (
+            <a className="tf-pill" href={`#/contact/${collection.id}`}>
+              I like this style · Book your date
+            </a>
+          )}
+          {detail && (
+            <button
+              className="button-outline small"
+              onClick={() => {
+                setLoading(true);
+                setError("");
+                setVersion((n) => n + 1);
+              }}
+            >
+              Refresh photo links
+            </button>
+          )}
+        </div>
       </div>
       <Notice error>{error}</Notice>
       {detail ? (

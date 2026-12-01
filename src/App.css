@@ -3539,3 +3539,138 @@ main [id] {
     flex-shrink: 0;
   }
 }
+
+/* Sprint 2 — saved reference albums (US05) */
+.save-album {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--wine);
+  font: 600 0.85rem var(--sans);
+  cursor: pointer;
+}
+.save-album.saved {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: var(--white);
+}
+.tf-story-card .save-album {
+  margin-top: 0.6rem;
+}
+.collection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+.reference-albums ul {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.reference-albums li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.reference-albums li > label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  cursor: pointer;
+}
+.reference-albums li > label.ticked {
+  border-color: var(--wine);
+  box-shadow: 0 0 0 1px var(--wine);
+}
+.reference-albums img,
+.reference-cover-empty {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--rose);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.reference-albums li > label span {
+  display: grid;
+}
+.reference-albums small,
+.reference-hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.enquiry-sent {
+  text-align: center;
+  display: grid;
+  gap: 0.8rem;
+  justify-items: center;
+}
+
+/* Sprint 2 — studio booking page (US06) */
+.status-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+.status-filters button {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--wine);
+  cursor: pointer;
+}
+.status-filters button.active {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: var(--white);
+}
+.enquiry-table td {
+  vertical-align: top;
+}
+.enquiry-table td small {
+  display: block;
+  color: var(--muted);
+}
+.enquiry-message {
+  font-style: italic;
+  max-width: 28ch;
+}
+.enquiry-albums {
+  margin: 0;
+  padding-left: 1rem;
+}
+.enquiry-status.new { background: #fff3cd; color: #6b4e00; }
+.enquiry-status.booked { background: #dbeafe; color: #1e3a8a; }
+.enquiry-status.completed { background: #dcfce7; color: #14532d; }
+.enquiry-status.declined { background: #eee; color: #555; }
+.enquiry-actions {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: start;
+}
+.stack-form {
+  display: grid;
+  gap: 0.9rem;
+}
+.stack-form label {
+  display: grid;
+  gap: 0.35rem;
+}

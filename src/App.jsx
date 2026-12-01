@@ -9,6 +9,7 @@ import AdminSetup from "./components/AdminSetup";
 import AdminDashboard from "./components/AdminDashboard";
 import { Home, PackagesPage, PortfolioPage } from "./components/PublicPages";
 import { ContactPage } from "./components/ContactPage";
+import BookingPage from "./components/BookingPage";
 import { Header, Workspace } from "./components/Layout";
 import { LaterCard, Notice } from "./components/UI";
 import "./App.css";
@@ -152,11 +153,14 @@ export default function App({ client = supabase }) {
             <div className="dashboard-heading">
               <h1>{route === "/heritage" ? "Heritage" : "Booking"}</h1>
             </div>
-            <LaterCard title={route === "/heritage" ? "Malay wedding heritage" : "Wedding bookings"}>
-              {route === "/heritage"
-                ? "Explore Malay wedding traditions and stories. This feature is planned for a later sprint."
-                : "Booking enquiries, schedules and status tracking are planned for a later sprint."}
-            </LaterCard>
+            {route === "/booking" ? (
+              <BookingPage client={client} />
+            ) : (
+              <LaterCard title="Malay wedding heritage">
+                Explore Malay wedding traditions and stories. This feature is
+                planned for a later sprint.
+              </LaterCard>
+            )}
           </Workspace>
         ) : route === "/account" ? (
           <AccountSettings client={client} auth={auth} />
@@ -191,7 +195,15 @@ export default function App({ client = supabase }) {
     );
   else if (route === "/") page = <Home client={client} auth={auth} />;
   else if (route === "/packages") page = <PackagesPage auth={auth} />;
-  else if (route === "/contact") page = <ContactPage auth={auth} />;
+  else if (route === "/contact" || route.startsWith("/contact/"))
+    page = (
+      <ContactPage
+        key={route}
+        client={client}
+        auth={auth}
+        preselectId={route.split("/")[2] || null}
+      />
+    );
   else if (route === "/enquire")
     page = (
       <ComingSoon auth={auth} eyebrow="BOOK YOUR DATE"
