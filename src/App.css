@@ -3967,3 +3967,72 @@ a.tf-strip-frame {
 .tf-photo-strip {
   padding: 24px 0 8px 4vw;
 }
+
+/* Chat button placeholder (ThenFrame Assistant, coming in Sprint 3).
+   Fixed bottom right, stays put while scrolling. */
+.tf-chat {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+.tf-chat-button {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--wine);
+  color: var(--white);
+  font-size: 26px;
+  box-shadow: 0 8px 24px rgba(84, 32, 51, 0.28);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.tf-chat-button:hover {
+  transform: translateY(-2px);
+  background: var(--wine-dark);
+}
+.tf-chat-button:focus-visible {
+  outline: 3px solid var(--blush);
+  outline-offset: 3px;
+}
+.tf-chat-soon {
+  position: relative;
+  width: min(320px, calc(100vw - 32px));
+  padding: 24px 22px 22px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 48px rgba(84, 32, 51, 0.22);
+  text-align: center;
+}
+.tf-chat-soon h2 {
+  margin: 6px 0 10px;
+  font-size: 26px;
+}
+.tf-chat-soon p {
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.tf-chat-soon-close {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  border: 0;
+  background: none;
+  color: var(--wine);
+  font-size: 22px;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .tf-chat {
+    right: 16px;
+    bottom: 16px;
+  }
+}

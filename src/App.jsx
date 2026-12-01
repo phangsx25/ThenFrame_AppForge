@@ -11,6 +11,7 @@ import { Home, PackagesPage, PortfolioPage } from "./components/PublicPages";
 import { ContactPage } from "./components/ContactPage";
 import BookingPage from "./components/BookingPage";
 import SavedPage from "./components/SavedPage";
+import ChatComingSoon from "./components/ChatComingSoon";
 import { Header, Workspace } from "./components/Layout";
 import { LaterCard, Notice } from "./components/UI";
 import "./App.css";
@@ -241,6 +242,16 @@ export default function App({ client = supabase }) {
         Skip to content
       </a>
       {page}
+      {isPublicRoute(route) && <ChatComingSoon />}
     </>
+  );
+}
+
+// Pages for visitors, where the chat button is shown.
+function isPublicRoute(route) {
+  return (
+    ["/", "/packages", "/saved", "/portfolio", "/contact"].includes(route) ||
+    route.startsWith("/portfolio/") ||
+    route.startsWith("/contact/")
   );
 }
