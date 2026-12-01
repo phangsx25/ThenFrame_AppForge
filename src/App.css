@@ -3540,80 +3540,131 @@ main [id] {
   }
 }
 
-/* Sprint 2 — saved reference albums (US05) */
+/* Sprint 2 — saved reference albums (US05), matching the editorial site */
 .save-album {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.8rem;
-  border: 1px solid var(--border);
+  gap: 8px;
+  padding: 8px 18px;
+  border: 1px solid var(--wine-dark);
   border-radius: 999px;
-  background: var(--white);
-  color: var(--wine);
-  font: 600 0.85rem var(--sans);
+  background: transparent;
+  color: var(--wine-dark);
+  font: 12px var(--serif);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
   cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.save-album:hover {
+  background: var(--rose);
 }
 .save-album.saved {
-  background: var(--wine);
-  border-color: var(--wine);
-  color: var(--white);
+  background: var(--wine-dark);
+  color: var(--cream);
 }
 .tf-story-card .save-album {
-  margin-top: 0.6rem;
+  margin-top: 12px;
 }
 .collection-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 12px;
   align-items: center;
 }
-.reference-albums ul {
+.ref-albums-note {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font: italic 16px var(--serif);
+}
+.ref-albums-empty {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  color: var(--wine-dark);
+  font: 14px var(--serif);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.ref-albums-grid {
   display: grid;
-  gap: 0.6rem;
-  margin: 0.4rem 0 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 22px;
 }
-.reference-albums li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-.reference-albums li > label {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--white);
+.ref-album {
+  position: relative;
+  display: grid;
+  gap: 8px;
   cursor: pointer;
 }
-.reference-albums li > label.ticked {
-  border-color: var(--wine);
-  box-shadow: 0 0 0 1px var(--wine);
+.ref-album input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
 }
-.reference-albums img,
-.reference-cover-empty {
-  width: 56px;
-  height: 56px;
-  flex: none;
-  border-radius: 8px;
-  object-fit: cover;
-  background: var(--rose);
+.ref-album-cover {
+  position: relative;
   display: grid;
   place-items: center;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--rose);
   color: var(--muted);
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 0.2s ease;
 }
-.reference-albums li > label span {
-  display: grid;
+.ref-album-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-.reference-albums small,
-.reference-hint {
+.ref-album-check {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--cream);
+  background: rgba(84, 32, 51, 0.35);
+}
+.ref-album.ticked .ref-album-cover {
+  outline-color: var(--wine-dark);
+}
+.ref-album.ticked .ref-album-check {
+  background: var(--wine-dark);
+  border-color: var(--wine-dark);
+}
+.ref-album.ticked .ref-album-check::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 11px;
+  border: solid var(--cream);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.ref-album input:focus-visible + .ref-album-cover {
+  outline-color: var(--wine);
+}
+.ref-album.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.ref-album-title {
+  color: var(--wine-dark);
+  font: 17px var(--serif);
+}
+.ref-album-type {
+  margin-top: -4px;
   color: var(--muted);
-  font-size: 0.85rem;
+  font: 11px var(--serif);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
 }
 .enquiry-sent {
   text-align: center;
@@ -3688,4 +3739,10 @@ main [id] {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+}
+.event-dates .text-button {
+  color: var(--wine-dark);
+  font: 13px var(--serif);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }

@@ -93,52 +93,53 @@ function ReferenceAlbums({ client, saved, chosen, setChosen }) {
   const visible = albums.filter((album) => saved.some((a) => a.id === album.id));
   const full = chosen.length >= MAX_REFERENCE_ALBUMS;
   return (
-    <fieldset className="tf-field reference-albums">
-      <legend>
-        Albums you like (optional, up to {MAX_REFERENCE_ALBUMS})
-      </legend>
-      {!visible.length ? (
-        <p className="reference-hint">
-          Tap <Icon name="heart" size={14} /> Save on albums in the{" "}
-          <a href="#/portfolio">portfolio</a> to add them here as style
-          references.
-        </p>
+    <fieldset className="tf-field ref-albums">
+      <legend>Albums you like</legend>
+      <p className="ref-albums-note">
+        {visible.length
+          ? `Optional · tick up to ${MAX_REFERENCE_ALBUMS} as a style reference (${chosen.length}/${MAX_REFERENCE_ALBUMS})`
+          : "Optional · save albums you love in the portfolio and they will appear here."}
+      </p>
+      {visible.length === 0 ? (
+        <a className="ref-albums-empty" href="#/portfolio">
+          <Icon name="heart" size={18} />
+          Browse the portfolio
+        </a>
       ) : (
-        <ul>
+        <div className="ref-albums-grid">
           {visible.map((album) => {
             const ticked = chosen.includes(album.id);
             return (
-              <li key={album.id}>
-                <label className={ticked ? "ticked" : ""}>
-                  <input
-                    type="checkbox"
-                    checked={ticked}
-                    disabled={!ticked && full}
-                    onChange={() =>
-                      setChosen(
-                        ticked
-                          ? chosen.filter((id) => id !== album.id)
-                          : [...chosen, album.id],
-                      )
-                    }
-                  />
+              <label
+                key={album.id}
+                className={`ref-album${ticked ? " ticked" : ""}${!ticked && full ? " disabled" : ""}`}
+              >
+                <input
+                  type="checkbox"
+                  checked={ticked}
+                  disabled={!ticked && full}
+                  onChange={() =>
+                    setChosen(
+                      ticked
+                        ? chosen.filter((id) => id !== album.id)
+                        : [...chosen, album.id],
+                    )
+                  }
+                />
+                <span className="ref-album-cover">
                   {album.cover ? (
                     <img src={album.cover} alt="" loading="lazy" />
                   ) : (
-                    <span className="reference-cover-empty">
-                      <Icon name="photo" size={18} />
-                    </span>
+                    <Icon name="photo" size={22} />
                   )}
-                  <span>
-                    <strong>{album.title}</strong>
-                    <small>{album.style}</small>
-                  </span>
-                </label>
-                <a href={`#/portfolio/${album.id}`}>View</a>
-              </li>
+                  <span className="ref-album-check" aria-hidden="true" />
+                </span>
+                <span className="ref-album-title">{album.title}</span>
+                <span className="ref-album-type">{album.style}</span>
+              </label>
             );
           })}
-        </ul>
+        </div>
       )}
     </fieldset>
   );
