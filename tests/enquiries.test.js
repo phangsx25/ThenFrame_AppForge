@@ -15,6 +15,7 @@ const form = {
   name: " Aina Rahman ",
   phone: "012-345 6789",
   email: "Aina@Example.com",
+  serviceType: "Combo Photo & Video",
   eventType: "Wedding",
   date: "12 March 2027",
   venue: "Shah Alam",
@@ -33,6 +34,8 @@ describe("booking enquiry form (US05)", () => {
     [{ name: "" }, "Enter your name."],
     [{ phone: "12" }, "Enter a phone number with at least 7 digits."],
     [{ email: "not-an-email" }, "Enter a valid email address."],
+    [{ serviceType: "" }, "Choose the service you need."],
+    [{ serviceType: "Drone" }, "Choose the service you need."],
     [{ eventType: "" }, "Choose your event type."],
     [{ date: "" }, "Enter the date of your event."],
     [{ venue: "" }, "Enter the venue."],
@@ -48,6 +51,7 @@ describe("booking enquiry form (US05)", () => {
       p_name: "Aina Rahman",
       p_event_dates: "12 March 2027",
       p_reference_albums: ["a1", "a2"],
+      p_service_type: "Combo Photo & Video",
     }));
   });
 
@@ -61,6 +65,7 @@ describe("booking enquiry form (US05)", () => {
   it("puts the reference and album links in the WhatsApp message", () => {
     const text = enquiryMessage(form, "TF-0012", [{ id: "abc", title: "Reception – Sarah & Danial" }]);
     expect(text).toContain("Reference: TF-0012");
+    expect(text).toContain("Service: Combo Photo & Video");
     expect(text).toContain("Albums I like:");
     expect(text).toContain("1. Reception – Sarah & Danial: ");
     expect(text).toContain("#/portfolio/abc");

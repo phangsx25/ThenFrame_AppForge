@@ -92,7 +92,7 @@ export default function BookingPage({ client }) {
     setNotes(enquiry.booking_notes || "");
     setDriveLink(enquiry.drive_link || "");
     setPayment({
-      totalPrice: enquiry.total_price ?? "",
+      totalPrice: enquiry.total_price ?? enquiry.estimated_total ?? "",
       depositPaid: enquiry.deposit_paid ? enquiry.deposit_paid : "",
       paymentStatus: enquiry.payment_status || "unpaid",
     });
@@ -287,6 +287,10 @@ export default function BookingPage({ client }) {
                     </td>
                     <td>
                       <strong>{e.event_type}</strong>
+                      {e.service_type && <small>{e.service_type}</small>}
+                      {e.packages?.length > 0 && <small className="enquiry-package">{e.packages.join(" · ")}</small>}
+                      {e.add_ons?.length > 0 && <small>Add-ons: {e.add_ons.join(", ")}</small>}
+                      {e.estimated_total != null && <small>Estimate: {formatRM(e.estimated_total)}</small>}
                       <small>{requestedDate(e) ? formatDate(requestedDate(e)) : e.event_dates}</small>
                       <small>{e.venue}</small>
                       {dateTaken(e).length > 0 && (
@@ -418,6 +422,13 @@ export default function BookingPage({ client }) {
                 placeholder="e.g. Reception, full day, 1 videographer"
               />
             </label>
+            {dialog.enquiry.packages?.length > 0 && (
+              <p className="muted">
+                Customer chose: {dialog.enquiry.packages.join(" · ")}
+                {dialog.enquiry.add_ons?.length > 0 && ` + ${dialog.enquiry.add_ons.join(", ")}`}. The total
+                starts from their estimate; change it to the agreed price.
+              </p>
+            )}
             {paymentFields}
             <Notice error>{error}</Notice>
             <button className="primary" disabled={busy}>

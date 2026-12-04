@@ -4,6 +4,7 @@ import { Header } from "./Layout";
 import {
   EVENT_OPTIONS,
   HEARD_OPTIONS,
+  SERVICE_OPTIONS,
   WHATSAPP_DISPLAY,
   WHATSAPP_URL,
   enquiryMessage,
@@ -12,6 +13,7 @@ import {
 import { listCollections } from "../lib/gallery";
 import { useSavedAlbumDetails } from "../lib/useSavedAlbumDetails";
 import { enquiryValues, submitEnquiry } from "../lib/enquiries";
+import { ADD_ONS, formatPrice, packageChoice, packageGroups, serviceFor } from "../lib/packages";
 import { readSavedAlbums, toggleSavedAlbum, useSavedAlbums } from "../lib/savedAlbums";
 
 // Client photograph still pending. Set to an image URL to replace the banner.
@@ -31,6 +33,9 @@ const EMPTY = {
   name: "",
   phone: "",
   email: "",
+  serviceType: "",
+  photoPackage: "",
+  videoPackage: "",
   eventType: "",
   date: "",
   venue: "",
@@ -129,6 +134,78 @@ function ReferenceAlbums({ client, saved, chosen, setChosen }) {
   );
 }
 
+// Packages and add-ons (US05). Optional: the studio confirms the final price.
+function PackagePicker({ form, setForm, addOns, setAddOns }) {
+  const groups = packageGroups(form.serviceType);
+  const choice = packageChoice(form, addOns);
+  return (
+    <fieldset className="tf-field pk-picker">
+      <legend>Package and add-ons</legend>
+      <p className="ref-albums-note">
+        Optional · tick a package and any add-ons. The studio confirms the final price.
+      </p>
+      {groups.map((group) => (
+        <div key={group.key} className="pk-group">
+          {groups.length > 1 && <h3 className="pk-group-title">{group.label}</h3>}
+          <div className="pk-cards">
+            {group.list.map((pkg) => {
+              const picked = form[group.key] === pkg.id;
+              return (
+                <label key={pkg.id} className={`pk-card${picked ? " ticked" : ""}`}>
+                  <input
+                    type="checkbox"
+                    checked={picked}
+                    onChange={() => {
+                      const next = { ...form, [group.key]: picked ? "" : pkg.id };
+                      setForm({ ...next, serviceType: serviceFor(next) });
+                    }}
+                  />
+                  <span className="pk-card-check" aria-hidden="true" />
+                  <span className="pk-card-name">{pkg.name}</span>
+                  <span className="pk-card-price">{formatPrice(pkg.price)}</span>
+                  <ul>
+                    {pkg.features.map((f) => (
+                      <li key={f}>{f}</li>
+                    ))}
+                  </ul>
+                  <span className="pk-card-deposit">Deposit {formatPrice(pkg.deposit)}</span>
+                </label>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+      {groups.length > 0 && (
+        <div className="pk-group">
+          <h3 className="pk-group-title">Add-ons</h3>
+          <div className="pk-addons">
+            {ADD_ONS.map((a) => {
+              const on = addOns.includes(a.id);
+              return (
+                <label key={a.id} className={`pk-addon${on ? " ticked" : ""}`}>
+                  <input
+                    type="checkbox"
+                    checked={on}
+                    onChange={() => setAddOns(on ? addOns.filter((x) => x !== a.id) : [...addOns, a.id])}
+                  />
+                  <span>{a.name}</span>
+                  <strong>+ {formatPrice(a.price)}</strong>
+                </label>
+              );
+            })}
+          </div>
+        </div>
+      )}
+      {choice.total != null && (
+        <p className="pk-total" role="status">
+          Estimated total <strong>{formatPrice(choice.total)}</strong>
+          {choice.deposit > 0 && <> · deposit {formatPrice(choice.deposit)} to lock in the date</>}
+        </p>
+      )}
+    </fieldset>
+  );
+}
+
 // Booking enquiry (US05): the enquiry is saved first so the studio has a
 // record, then the visitor sends it to the studio on WhatsApp.
 export function ContactPage({ client, auth, preselectId = null }) {
@@ -141,6 +218,7 @@ export function ContactPage({ client, auth, preselectId = null }) {
   const [error, setError] = useState("");
   const [sent, setSent] = useState(null); // { reference, url }
   const saved = useSavedAlbums();
+  const [addOns, setAddOns] = useState([]);
 
   // Coming from "I like this style": save and tick that album.
   useEffect(() => {
@@ -183,6 +261,7 @@ export function ContactPage({ client, auth, preselectId = null }) {
       return;
     }
     const albums = saved.filter((a) => chosen.includes(a.id));
+    const choice = packageChoice(form, addOns);
     const tab = window.open("", "_blank");
     const go = (url) => {
       if (tab && !tab.closed) tab.location.href = url;
@@ -190,8 +269,8 @@ export function ContactPage({ client, auth, preselectId = null }) {
     };
     setBusy(true);
     try {
-      const reference = client ? await submitEnquiry(client, record, chosen) : "";
-      const url = whatsappLink(enquiryMessage(details, reference, albums));
+      const reference = client ? await submitEnquiry(client, record, chosen, addOns) : "";
+      const url = whatsappLink(enquiryMessage(details, reference, albums, choice));
       setSent({ reference, url });
       go(url);
     } catch (e) {
@@ -199,7 +278,7 @@ export function ContactPage({ client, auth, preselectId = null }) {
       setError(
         `${e.message || "Your enquiry could not be saved."} You can still send it on WhatsApp below.`,
       );
-      setSent({ reference: "", url: whatsappLink(enquiryMessage(details, "", albums)) });
+      setSent({ reference: "", url: whatsappLink(enquiryMessage(details, "", albums, choice)) });
     } finally {
       setBusy(false);
     }
@@ -269,6 +348,23 @@ export function ContactPage({ client, auth, preselectId = null }) {
                 onChange={change}
                 placeholder="you@example.com"
               />
+              <fieldset className="tf-field tf-radios">
+                <legend>Which service do you need? *</legend>
+                {SERVICE_OPTIONS.map((option) => (
+                  <label key={option}>
+                    <input
+                      type="radio"
+                      name="serviceType"
+                      value={option}
+                      checked={form.serviceType === option}
+                      onChange={change}
+                      required
+                    />
+                    {option}
+                  </label>
+                ))}
+              </fieldset>
+              <PackagePicker form={form} setForm={setForm} addOns={addOns} setAddOns={setAddOns} />
               <fieldset className="tf-field tf-radios">
                 <legend>What type of event are you hosting? *</legend>
                 {EVENT_OPTIONS.map((option) => (

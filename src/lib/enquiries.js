@@ -1,3 +1,5 @@
+import { packageChoice } from "./packages";
+
 // Booking enquiries (US05, US06). Guests submit through the submit_enquiry
 // database function; only the studio admin can read or update enquiries.
 export const ENQUIRY_STATUSES = ["new", "booked", "completed", "declined"];
@@ -26,6 +28,7 @@ export function enquiryValues(form) {
     name: text(form.name),
     phone: text(form.phone),
     email: text(form.email).toLowerCase(),
+    serviceType: text(form.serviceType),
     eventType: text(form.eventType),
     date: text(form.date),
     venue: text(form.venue),
@@ -37,6 +40,8 @@ export function enquiryValues(form) {
     throw new Error("Enter a phone number with at least 7 digits.");
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(values.email))
     throw new Error("Enter a valid email address.");
+  if (!["Photography", "Videography", "Combo Photo & Video"].includes(values.serviceType))
+    throw new Error("Choose the service you need.");
   if (!values.eventType) throw new Error("Choose your event type.");
   if (!values.date) throw new Error("Enter the date of your event.");
   if (!values.venue) throw new Error("Enter the venue.");
@@ -47,8 +52,9 @@ export function enquiryValues(form) {
 }
 
 // Saves the enquiry and returns its reference, e.g. "TF-0012".
-export async function submitEnquiry(client, form, albumIds = []) {
+export async function submitEnquiry(client, form, albumIds = [], addOnIds = []) {
   const v = enquiryValues(form);
+  const choice = packageChoice(form, addOnIds);
   if (albumIds.length > MAX_REFERENCE_ALBUMS)
     throw new Error(`Choose at most ${MAX_REFERENCE_ALBUMS} reference albums.`);
   return required(
@@ -62,6 +68,10 @@ export async function submitEnquiry(client, form, albumIds = []) {
       p_heard_from: v.heard,
       p_message: v.message,
       p_reference_albums: albumIds,
+      p_service_type: v.serviceType,
+      p_packages: choice.packages,
+      p_add_ons: choice.addOns,
+      p_estimated_total: choice.total,
     }),
   );
 }

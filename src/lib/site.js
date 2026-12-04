@@ -30,6 +30,7 @@ export const SITE_LINKS = [
   ["Contact", "#/contact"],
 ];
 
+export const SERVICE_OPTIONS = ["Photography", "Videography", "Combo Photo & Video"];
 export const EVENT_OPTIONS = [
   "Wedding",
   "Engagement",
@@ -58,7 +59,7 @@ export function albumLink(id) {
 
 // Builds the WhatsApp message sent from the contact form. `reference` is the
 // saved enquiry's reference; `albums` are the chosen reference albums.
-export function enquiryMessage(form, reference = "", albums = []) {
+export function enquiryMessage(form, reference = "", albums = [], choice = null) {
   return [
     "Hi ThenFrame, I would like to make an enquiry.",
     reference ? `Reference: ${reference}` : null,
@@ -66,6 +67,12 @@ export function enquiryMessage(form, reference = "", albums = []) {
     `Name: ${form.name}`,
     `Phone: ${form.phone}`,
     `Email: ${form.email}`,
+    `Service: ${form.serviceType}`,
+    ...(choice?.packages.length ? [`Package: ${choice.packages.join(", ")}`] : []),
+    ...(choice?.addOns.length ? [`Add-ons: ${choice.addOns.join(", ")}`] : []),
+    ...(choice?.total != null
+      ? [`Estimated total: RM ${choice.total.toLocaleString("en-MY")}${choice.deposit ? ` (deposit RM ${choice.deposit.toLocaleString("en-MY")})` : ""}`]
+      : []),
     `Event type: ${form.eventType}`,
     `Date of event: ${form.date}`,
     `Venue: ${form.venue}`,
