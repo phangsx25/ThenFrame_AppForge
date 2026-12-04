@@ -41,7 +41,7 @@ Estimates use Fibonacci story points (1, 2, 3, 5, 8, 13), representing relative 
 | 6 / US06 | Enquiry list and status | Must | 8 | 2 | INT01 |
 | 7 / US07 | Traditional Malay wedding heritage guide | Should | 3 | 2 | SULAM01 |
 | 8 / US08 | AI FAQ assistant (previously US11) | Could | 5 | 3 | ASM01 |
-| 9 / US09 | AI help writing the enquiry message (**new 4 Dec 2026**; replaces AI booking enquiry summaries) | Must | 5 | 3 | ASM01 |
+| 9 / US09 | AI help writing the enquiry message (**new 4 Dec 2026**; replaces AI booking enquiry summaries) | Could | 5 | 3 | ASM01 |
 | 10 / US10 | Customer ratings and feedback (previously US12) | Could | 3 | 4 | ASM01 |
 
 **Retired:** US01 (18 November 2026); the original US08 *private client albums and final photo delivery* and US09 *customer private album viewing, selection and download* (19 November 2026: the studio sends full-quality files directly); and the original US10 *AI booking enquiry summaries* (4 December 2026, replaced by the new US09). On 4 December 2026 the numbers US08–US10 were reused for the remaining stories; see [story mapping](#backlog-refinement-and-story-mapping).
@@ -419,7 +419,7 @@ The contributor supplied a refined backlog dated 11 November 2026. Local documen
 | US08, US09 (private albums, selection/download) | — | Retired 19 November 2026; numbers reused. |
 | US10 (AI booking enquiry summaries) | — | Replaced by AI help writing the enquiry message. |
 | US11 (AI FAQ assistant) | US08 | Moved to Sprint 3; 5 points, Could. |
-| — | US09 | New: AI help writing the enquiry message; 5 points, Must, Sprint 3. |
+| — | US09 | New: AI help writing the enquiry message; 5 points, Could, Sprint 3. |
 | US12 (customer ratings and feedback) | US10 | Sprint 4; 3 points, Could. |
 
 Documents dated before 4 December 2026 use the previous numbers (for example, Sprint 1 Refinement 3's "US08–US09 retired" refers to the private album stories). Kanban issue numbers are unchanged; only their titles changed.
