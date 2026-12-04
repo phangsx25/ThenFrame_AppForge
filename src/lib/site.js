@@ -3,12 +3,12 @@ export const INSTAGRAM_URL = "https://www.instagram.com/thenframe_/";
 export const INSTAGRAM_HANDLE = "@thenframe_";
 // The studio's WhatsApp number. For testing, set VITE_WHATSAPP_NUMBER (digits
 // with country code, e.g. 60123456789) in .env.local; it is never committed.
-export const STUDIO_WHATSAPP_NUMBER = "60199550237";
+export const STUDIO_WHATSAPP_NUMBER = "601133185988";
 const WHATSAPP_NUMBER =
   String(import.meta.env.VITE_WHATSAPP_NUMBER || "").replace(/\D/g, "") ||
   STUDIO_WHATSAPP_NUMBER;
 export const WHATSAPP_DISPLAY =
-  WHATSAPP_NUMBER === STUDIO_WHATSAPP_NUMBER ? "+60 19-955 0237" : `+${WHATSAPP_NUMBER}`;
+  WHATSAPP_NUMBER === STUDIO_WHATSAPP_NUMBER ? "+60 11-3318 5988" : `+${WHATSAPP_NUMBER}`;
 export const whatsappLink = (text) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 // Opens a chat with a customer's own number (used by the admin booking page).
