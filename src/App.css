@@ -4194,14 +4194,57 @@ a.tf-strip-frame {
   border: 0;
 }
 
-/* The studio site's floating "Book now" button sits bottom right, so the
-   assistant chat button sits just above it. */
-.tf-chat {
-  bottom: 88px;
+/* One floating button for chat and booking (replaces the studio site's
+   separate "Book now" button). Its menu opens on hover or tap. */
+.tf-chat-menu {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  justify-items: end;
+  animation: tf-chat-menu-in 0.2s ease both;
 }
-@media (max-width: 760px) {
-  .tf-chat {
-    right: 16px;
-    bottom: 80px;
+.tf-chat-menu a,
+.tf-chat-menu button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 20px 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--wine-dark);
+  font: 14px var(--serif);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 10px 28px rgba(75, 13, 11, 0.22);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.tf-chat-menu a {
+  background: var(--wine-dark);
+  color: var(--cream);
+}
+.tf-chat-menu a:hover,
+.tf-chat-menu button:hover {
+  transform: translateX(-3px);
+  text-decoration: none;
+}
+.tf-chat-menu a:hover {
+  color: var(--cream);
+}
+@keyframes tf-chat-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tf-chat-menu {
+    animation: none;
   }
 }

@@ -1,22 +1,47 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { WHATSAPP_URL } from "../lib/site";
+import { Icon } from "./UI";
 
-// Placeholder for the ThenFrame Assistant (US11, planned for Sprint 3): the
-// chat button sits bottom right and stays put while scrolling, but only says
-// "coming soon" and points to WhatsApp.
+// One floating button, bottom right. Hovering (or tapping on a phone) shows
+// two choices: chat with the ThenFrame Assistant (US11, planned for Sprint 3,
+// so it says "coming soon" for now) or book now (the enquiry form).
 export default function ChatComingSoon() {
-  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [chat, setChat] = useState(false);
+  const box = useRef(null);
+  const open = menu || chat;
+
   useEffect(() => {
     if (!open) return;
-    const close = (e) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", close);
-    return () => window.removeEventListener("keydown", close);
+    const onKey = (e) => {
+      if (e.key !== "Escape") return;
+      setMenu(false);
+      setChat(false);
+    };
+    const onClick = (e) => {
+      if (box.current && !box.current.contains(e.target)) {
+        setMenu(false);
+        setChat(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onClick);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onClick);
+    };
   }, [open]);
+
   return (
-    <div className="tf-chat">
-      {open && (
+    <div
+      className={`tf-chat${menu ? " menu-open" : ""}`}
+      ref={box}
+      onMouseEnter={() => !chat && setMenu(true)}
+      onMouseLeave={() => setMenu(false)}
+    >
+      {chat && (
         <section className="tf-chat-soon" role="dialog" aria-label="ThenFrame Assistant">
-          <button type="button" className="tf-chat-soon-close" aria-label="Close" onClick={() => setOpen(false)}>
+          <button type="button" className="tf-chat-soon-close" aria-label="Close" onClick={() => setChat(false)}>
             ×
           </button>
           <span className="tf-eyebrow">ThenFrame Assistant</span>
@@ -30,12 +55,38 @@ export default function ChatComingSoon() {
           </a>
         </section>
       )}
+      {menu && !chat && (
+        <ul className="tf-chat-menu" id="tf-chat-menu">
+          <li>
+            <button
+              type="button"
+              onClick={() => {
+                setMenu(false);
+                setChat(true);
+              }}
+            >
+              <Icon name="chat" size={18} />
+              Chat with our assistant
+            </button>
+          </li>
+          <li>
+            <a href="#/contact" onClick={() => setMenu(false)}>
+              <Icon name="whatsapp" size={18} />
+              Book now
+            </a>
+          </li>
+        </ul>
+      )}
       <button
         type="button"
         className="tf-chat-button"
         aria-expanded={open}
-        aria-label={open ? "Close" : "ThenFrame Assistant (coming soon)"}
-        onClick={() => setOpen((o) => !o)}
+        aria-controls="tf-chat-menu"
+        aria-label={open ? "Close" : "Chat or book"}
+        onClick={() => {
+          if (chat) setChat(false);
+          else setMenu((m) => !m);
+        }}
       >
         {open ? (
           "×"

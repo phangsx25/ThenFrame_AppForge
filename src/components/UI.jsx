@@ -70,6 +70,12 @@ export function Icon({ name = "camera", size = 20 }) {
         <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
       </>
     ),
+    chat: (
+      <>
+        <path d="M4 5h16v11H9l-4 3v-3H4z" />
+        <path d="M8 9.5h8M8 12.5h5" />
+      </>
+    ),
     whatsapp: (
       <>
         <path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z" />
@@ -241,10 +247,6 @@ export function Footer() {
           <LongArrow dir="up" />
         </button>
       </footer>
-      <a className="tf-float" href="#/contact" aria-label="Book your date">
-        <Icon name="whatsapp" size={24} />
-        <span>Book now</span>
-      </a>
     </>
   );
 }
