@@ -4248,3 +4248,49 @@ a.tf-strip-frame {
     animation: none;
   }
 }
+
+/* Heritage guide (US07). */
+.tf-heritage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 28px;
+}
+.tf-heritage-card {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+.tf-heritage-card .photo-slot {
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+}
+.tf-heritage-copy h3 {
+  margin: 0 0 6px;
+  color: var(--wine-dark);
+  font: italic 24px var(--script);
+}
+.tf-heritage-copy p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font: 15px / 1.7 var(--serif);
+}
+.tf-heritage-copy .tf-heritage-summary {
+  color: var(--wine-dark);
+  font-size: 17px;
+}
+.tf-heritage-copy .tf-heritage-source {
+  font: 12px / 1.5 var(--sans);
+  letter-spacing: 0.02em;
+}
+.tf-heritage-tabs {
+  margin-top: 8px;
+}
+.tf-heritage-tabs .tf-chip {
+  cursor: pointer;
+  font: inherit;
+}
+.tf-heritage-tabs .tf-chip.is-active {
+  background: var(--wine-dark);
+  border-color: var(--wine-dark);
+  color: var(--cream);
+}

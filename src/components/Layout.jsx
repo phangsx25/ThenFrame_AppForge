@@ -148,7 +148,7 @@ export function Workspace({
           ))}
           <a
             className={active === "Heritage" ? "active" : ""}
-            href="#/heritage"
+            href="#/admin/heritage"
           >
             <Icon name="photo" size={18} />
             Heritage

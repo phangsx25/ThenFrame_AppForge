@@ -9,6 +9,7 @@ import AdminSetup from "./components/AdminSetup";
 import AdminDashboard from "./components/AdminDashboard";
 import { Home, PackagesPage, PortfolioPage } from "./components/PublicPages";
 import { ContactPage } from "./components/ContactPage";
+import { HeritagePage } from "./components/HeritagePage";
 import BookingPage from "./components/BookingPage";
 import SavedPage from "./components/SavedPage";
 import ChatComingSoon from "./components/ChatComingSoon";
@@ -74,7 +75,7 @@ export default function App({ client = supabase }) {
   }, [route]);
   let page;
   if (
-    ["/admin", "/account", "/heritage", "/booking"].includes(route)
+    ["/admin", "/account", "/admin/heritage", "/booking"].includes(route)
   ) {
     if (!client)
       page = (
@@ -144,24 +145,25 @@ export default function App({ client = supabase }) {
       );
     else
       page =
-        ["/heritage", "/booking"].includes(route) ? (
+        ["/admin/heritage", "/booking"].includes(route) ? (
           <Workspace
             auth={auth}
             admin
-            active={route === "/heritage" ? "Heritage" : "Booking"}
+            active={route === "/admin/heritage" ? "Heritage" : "Booking"}
             onSection={() => {
               window.location.hash = "/admin";
             }}
           >
             <div className="dashboard-heading">
-              <h1>{route === "/heritage" ? "Heritage" : "Booking"}</h1>
+              <h1>{route === "/admin/heritage" ? "Heritage" : "Booking"}</h1>
             </div>
             {route === "/booking" ? (
               <BookingPage client={client} />
             ) : (
-              <LaterCard title="Malay wedding heritage">
-                Explore Malay wedding traditions and stories. This feature is
-                planned for a later sprint.
+              <LaterCard title="Heritage guide editor">
+                The public guide is live at <a href="#/heritage">Heritage</a>. For
+                now, sections are checked and published in Supabase: a section
+                can only be published once it has a source and a reviewer.
               </LaterCard>
             )}
           </Workspace>
@@ -198,6 +200,7 @@ export default function App({ client = supabase }) {
     );
   else if (route === "/") page = <Home client={client} auth={auth} />;
   else if (route === "/packages") page = <PackagesPage auth={auth} />;
+  else if (route === "/heritage") page = <HeritagePage client={client} auth={auth} />;
   else if (route === "/saved") page = <SavedPage client={client} auth={auth} />;
   else if (route === "/contact" || route.startsWith("/contact/"))
     page = (
@@ -251,7 +254,7 @@ export default function App({ client = supabase }) {
 // Pages for visitors, where the chat button is shown.
 function isPublicRoute(route) {
   return (
-    ["/", "/packages", "/saved", "/portfolio", "/contact"].includes(route) ||
+    ["/", "/packages", "/saved", "/portfolio", "/contact", "/heritage"].includes(route) ||
     route.startsWith("/portfolio/") ||
     route.startsWith("/contact/")
   );
