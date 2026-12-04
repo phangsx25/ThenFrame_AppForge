@@ -241,6 +241,10 @@ export function Footer() {
           <LongArrow dir="up" />
         </button>
       </footer>
+      <a className="tf-float" href="#/contact" aria-label="Book your date">
+        <Icon name="whatsapp" size={24} />
+        <span>Book now</span>
+      </a>
     </>
   );
 }

@@ -1,12 +1,12 @@
 :root {
-  --wine: #7d2e46;
-  --wine-dark: #542033;
+  --wine: #6e1a16;
+  --wine-dark: #4b0d0b;
   --cream: #ffffff;
-  --rose: #f3e5df;
-  --blush: #e9d4cc;
-  --border: #e5c9c2;
-  --text: #542033;
-  --muted: #6b3546;
+  --rose: #faf5f4;
+  --blush: #fff;
+  --border: #e3d3d2;
+  --text: #4b0d0b;
+  --muted: #6a2b27;
   --white: #fff;
   --serif: Georgia, "Times New Roman", serif;
   --sans: Arial, Helvetica, sans-serif;
@@ -2413,7 +2413,7 @@ dialog.photo-dialog {
    wine / cream / rose palette.
 ------------------------------------------------------------------ */
 :root {
-  --wine-deep: #3f1726;
+  --wine-deep: #330806;
   --track: 0.14em;
   --script: "Playfair Display", Georgia, "Times New Roman", serif;
 }
@@ -2603,10 +2603,10 @@ dialog.photo-dialog {
   min-height: 200px;
   overflow: hidden;
   color: rgb(255 253 250 / 0.75);
-  background: linear-gradient(155deg, #8a3a52 0%, #542033 55%, #2c0f1a 100%);
+  background: linear-gradient(155deg, #8a3a52 0%, #4b0d0b 55%, #2c0f1a 100%);
 }
 .photo-slot.tone-1 {
-  background: linear-gradient(200deg, #b07a82 0%, #7d2e46 50%, #3f1726 100%);
+  background: linear-gradient(200deg, #b07a82 0%, #6e1a16 50%, #330806 100%);
 }
 .photo-slot.tone-2 {
   background: linear-gradient(170deg, #c9a49c 0%, #8f4a5c 50%, #4a1c2c 100%);
@@ -3628,7 +3628,7 @@ main [id] {
   width: 22px;
   height: 22px;
   border: 1.5px solid var(--cream);
-  background: rgba(84, 32, 51, 0.35);
+  background: rgba(75, 13, 11, 0.35);
 }
 .ref-album.ticked .ref-album-cover {
   outline-color: var(--wine-dark);
@@ -3974,7 +3974,7 @@ a.tf-strip-frame {
   background: var(--wine);
   color: var(--white);
   font-size: 26px;
-  box-shadow: 0 8px 24px rgba(84, 32, 51, 0.28);
+  box-shadow: 0 8px 24px rgba(75, 13, 11, 0.28);
   cursor: pointer;
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
@@ -3992,7 +3992,7 @@ a.tf-strip-frame {
   padding: 24px 22px 22px;
   background: var(--white);
   border: 1px solid var(--border);
-  box-shadow: 0 18px 48px rgba(84, 32, 51, 0.22);
+  box-shadow: 0 18px 48px rgba(75, 13, 11, 0.22);
   text-align: center;
 }
 .tf-chat-soon h2 {
@@ -4041,4 +4041,167 @@ a.tf-strip-frame {
 }
 .enquiry-table td small.enquiry-payment.unpaid {
   color: #a3261b;
+}
+
+/* Package and add-on picker on the enquiry form (US05). */
+.pk-picker {
+  display: grid;
+  gap: 14px;
+}
+.pk-group {
+  display: grid;
+  gap: 12px;
+}
+.pk-group-title {
+  margin: 6px 0 0;
+  color: var(--wine-dark);
+  font: 13px var(--serif);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.pk-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 16px;
+}
+.pk-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 18px 16px 16px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.pk-card input,
+.pk-addon input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.pk-card-check {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--border);
+}
+.pk-card.ticked {
+  border-color: var(--wine-dark);
+  box-shadow: 0 0 0 1px var(--wine-dark);
+}
+.pk-card.ticked .pk-card-check {
+  background: var(--wine-dark);
+  border-color: var(--wine-dark);
+}
+.pk-card.ticked .pk-card-check::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--cream);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.pk-card:has(input:focus-visible),
+.pk-addon:has(input:focus-visible) {
+  outline: 2px solid var(--wine);
+  outline-offset: 2px;
+}
+.pk-card-name {
+  padding-right: 24px;
+  color: var(--wine-dark);
+  font: 18px var(--serif);
+}
+.pk-card-price {
+  color: var(--wine);
+  font: 600 20px var(--serif);
+}
+.pk-card ul {
+  margin: 4px 0 0;
+  padding-left: 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.pk-card-deposit {
+  margin-top: 4px;
+  color: var(--muted);
+  font: 11px var(--serif);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.pk-addons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+.pk-addon {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--wine-dark);
+  font: 15px var(--serif);
+  cursor: pointer;
+}
+.pk-addon strong {
+  color: var(--wine);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pk-addon.ticked {
+  border-color: var(--wine-dark);
+  background: var(--rose);
+}
+.pk-total {
+  margin: 4px 0 0;
+  padding: 12px 14px;
+  background: var(--rose);
+  color: var(--wine-dark);
+  font: 16px var(--serif);
+}
+.pk-total strong {
+  font-size: 19px;
+}
+.enquiry-table td small.enquiry-package {
+  color: var(--wine-dark);
+  font-weight: 600;
+}
+
+
+/* Tick cards on the enquiry form: keep the real checkbox hidden even though
+   the studio theme styles every .tf-field input as a full-width text box. */
+.tf-field .ref-album input,
+.tf-field .pk-card input,
+.tf-field .pk-addon input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* The studio site's floating "Book now" button sits bottom right, so the
+   assistant chat button sits just above it. */
+.tf-chat {
+  bottom: 88px;
+}
+@media (max-width: 760px) {
+  .tf-chat {
+    right: 16px;
+    bottom: 80px;
+  }
 }

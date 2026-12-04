@@ -15,6 +15,7 @@ import ChatComingSoon from "./components/ChatComingSoon";
 import { Header, Workspace } from "./components/Layout";
 import { LaterCard, Notice } from "./components/UI";
 import "./App.css";
+import "./naq-theme.css";
 
 // Public placeholder for features planned after the current sprint.
 function ComingSoon({ auth, eyebrow, action, children }) {
