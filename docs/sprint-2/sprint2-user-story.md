@@ -8,13 +8,13 @@ Booking Enquiry Form, Enquiry List and Status, and Heritage Education
 - Reference: [Product backlog](../PRODUCT_BACKLOG.md).
 - Requirements and templates do not establish implementation or acceptance. Track evidence in [VERIFICATION.md](../VERIFICATION.md).
 
-Sprint goal: customers submit service enquiries; admins review availability, arrange consultations and confirm details; visitors access a public Malay wedding heritage guide. Planned total: 19 points (8 + 8 + 3). Team and Product Owner approval remains pending.
+Sprint goal: customers submit service enquiries; admins review availability, arrange consultations and confirm details; visitors access a public Malay wedding heritage guide. *(Revised 29 November 2026, pending PO approval: consultations are arranged on WhatsApp instead of in the system; admins confirm bookings and record payments. See the [refinement record](sprint2-refinement.md#refinement-1--29-november-2026).)* Planned total: 19 points (8 + 8 + 3). Team and Product Owner approval remains pending.
 
 The previous US07 consultation story is merged into US06. Current US07 is heritage education. No owners or completed tasks are inferred from blank fields in the supplied refinement.
 
 ## US05 — Booking enquiry form
 
-**Updated 19 November 2026** ([Refinement 3](../sprint-1/sprint1-refinement.md#refinement-3--19-november-2026-studio-follow-up)): renamed and simplified after the studio follow-up. The enquiry is saved in the system and then opens the studio's WhatsApp; the admin tracks each enquiry's status. The acceptance criteria below are from the earlier version and will be revised at Sprint 2 planning.
+**Updated 19 November 2026** ([Refinement 3](../sprint-1/sprint1-refinement.md#refinement-3--19-november-2026-studio-follow-up)): renamed and simplified after the studio follow-up. The enquiry is saved in the system and then opens the studio's WhatsApp; the admin tracks each enquiry's status. The acceptance criteria below were revised on 29 November and 4 December 2026 ([Sprint 2 refinement](sprint2-refinement.md#refinement-1--29-november-2026)); Product Owner approval is pending.
 
 **Test results:** [US05 test report](sprint2-test-report.md#us05--booking-enquiry-form). Expected evidence remains in the task table; record actual outcomes in the linked report.
 
@@ -24,14 +24,14 @@ The previous US07 consultation story is merged into US06. Current US07 is herita
 
 ### Acceptance criteria
 
-1. Customers can select Photography, Videography, or Combo Photo & Video services.
-2. Customers can select their event type.
-3. Customers can provide their preferred event date and contact information.
-4. Customers can select their preferred photography colour or style.
-5. Customers can enter additional requirements and select available package options if provided by the studio.
+1. Customers can choose Photography, Videography, or Combo Photo & Video.
+2. Customers can choose their event type.
+3. Customers enter one event date (today or later), the venue and their name, phone number and email. Other days of a multi-day event go in the message.
+4. Customers can tick their saved portfolio albums as their preferred style; the chosen albums are linked in the enquiry and in the WhatsApp message.
+5. Customers can add other requirements in a message. Package options are added only after the studio supplies them.
 6. The system displays an error when required information is missing or invalid.
-7. Successfully submitted enquiries are saved, and a confirmation message is displayed.
-8. Failed submissions display an error message without creating duplicate enquiries.
+7. A successful enquiry is saved, the customer sees its reference number (for example TF-0012), and WhatsApp opens with the enquiry filled in.
+8. If saving fails, an error is shown and the customer can still send the enquiry on WhatsApp; repeated enquiries from one phone number are limited to 3 in 10 minutes.
 
 **Dependencies and risks:**
 
@@ -54,31 +54,31 @@ The previous US07 consultation story is merged into US06. Current US07 is herita
 
 ## US06 — Enquiry list and status
 
-**Updated 19 November 2026** ([Refinement 3](../sprint-1/sprint1-refinement.md#refinement-3--19-november-2026-studio-follow-up)): renamed and simplified after the studio follow-up. The enquiry is saved in the system and then opens the studio's WhatsApp; the admin tracks each enquiry's status. The acceptance criteria below are from the earlier version and will be revised at Sprint 2 planning.
+**Updated 19 November 2026** ([Refinement 3](../sprint-1/sprint1-refinement.md#refinement-3--19-november-2026-studio-follow-up)): renamed and simplified after the studio follow-up. The enquiry is saved in the system and then opens the studio's WhatsApp; the admin tracks each enquiry's status. The acceptance criteria below were revised on 29 November and 4 December 2026 ([Sprint 2 refinement](sprint2-refinement.md#refinement-1--29-november-2026)); Product Owner approval is pending.
 
 **Test results:** [US06 test report](sprint2-test-report.md#us06--enquiry-list-and-status). Expected evidence remains in the task table; record actual outcomes in the linked report.
 
-**User story:** As the ThenFrame studio admin, I want to see all booking enquiries in one list and update their status, so that I do not miss any customer.
+**User story:** As the ThenFrame studio admin, I want to see all booking enquiries in one list, update their status and record payments and delivery, so that I do not miss any customer or payment.
 
 **Priority:** Must · **Estimate:** 8 points · **Evidence:** INT01
 
 ### Acceptance criteria
 
-1. Admin can view incoming customer booking enquiries and their details.
-2. Admin can view the selected service, event type, preferred style, event date, and additional requirements.
-3. Admin can check booking availability and identify potential scheduling conflicts.
-4. Admin can update booking enquiry statuses, such as Pending, Under Review, Confirmed, or Rejected.
-5. Admin can schedule online or offline consultations with customers.
-6. Admin can update consultation details and confirm booking information.
-7. Booking and consultation updates are saved in the database.
-8. Unauthorized users cannot access booking management functions.
+1. Admin can view all enquiries in one list with the service, event type, event date, venue, contact details, message and liked albums.
+2. Admin can filter the list by All, New, Booked, Completed or Declined; the same actions are available in every tab.
+3. Admin sees a warning when a new enquiry's date is already booked, and again when confirming a booking on that date.
+4. Admin can move an enquiry from New to Booked to Completed, or from New to Declined; a booking can return to New and a declined enquiry can be reopened.
+5. When confirming a booking, admin records package notes, total price, deposit received and payment status (Unpaid, Deposit paid, Fully paid), and can update the payment later. The dashboard shows payments received and the balance to collect. Payment itself is taken outside the website.
+6. When marking a booking as delivered, admin saves the Google Drive link and can resend it to the customer on WhatsApp.
+7. Status, booking and payment updates are saved in the database and still shown after reloading.
+8. Only studio admins can view or change enquiries.
 
 **Dependencies and risks:**
 
 - Requires submitted customer enquiries from US05.
 - Requires secure admin authentication.
-- Requires booking and consultation database structures.
-- Booking availability rules and consultation arrangements need confirmation from ThenFrame.
+- Requires booking and payment database structures.
+- Daily booking capacity and payment details need confirmation from ThenFrame.
 - Incorrect booking status or scheduling information may cause conflicts.
 - Customer contact details must be protected from unauthorized access.
 
@@ -86,11 +86,11 @@ The previous US07 consultation story is merged into US06. Current US07 is herita
 
 | Task | Responsible member(s) | Completion evidence |
 | --- | --- | --- |
-| Design booking and consultation management pages | TBD on Kanban | UI screenshots |
-| Create booking and consultation database structures | TBD on Kanban | Database schema |
+| Design booking management pages | TBD on Kanban | UI screenshots |
+| Create booking and payment database structures | TBD on Kanban | Database schema |
 | Develop enquiry list and details | TBD on Kanban | Working booking dashboard |
 | Implement availability checking and status updates | TBD on Kanban | Working availability and status functions |
-| Develop consultation scheduling and confirmation | TBD on Kanban | Working consultation form |
+| Develop booking confirmation, payment record and delivery link | TBD on Kanban | Working booking, payment and delivery functions |
 | Test booking management and access control | TBD on Kanban | Test results |
 
 ## US07 — Traditional Malay wedding heritage guide
@@ -142,6 +142,8 @@ The previous US07 consultation story is merged into US06. Current US07 is herita
 - Existing enquiries receive references without changing their UUIDs or rewriting existing contact information. Retrying the same saved enquiry retains its reference. UUIDs remain internal retry keys and are not shown as the customer reference.
 
 ## Booking availability and management rules
+
+> **Proposed change, 29 November and 4 December 2026 (pending PO approval):** the built increment uses one event date per enquiry and warns about bookings on the same day instead of enforcing time intervals; consultation records are not built. The rules below are kept for reference until the Product Owner decides.
 
 - Confirmed by the contributor on 16 November 2026: check event time intervals, not whole-day capacity. Overlapping confirmed events are rejected; adjacent bookings may share an end/start boundary. Times are entered and displayed in Asia/Kuala_Lumpur.
 - Pending enquiries and consultations do not reserve event capacity. An admin supplies a future start and later end when confirming. Each enquiry currently has one continuous reserved window, including its full reserved span for a multi-day event.
