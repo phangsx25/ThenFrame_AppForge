@@ -21,7 +21,7 @@ Hourly burndown synchronization is configured in GitHub Actions; see
 - Backend, database, Auth and Storage: Supabase
 - Hosting: Vercel
 - Testing: Vitest and manual testing
-- Planned AI: Gemini API to help customers write their enquiry message (US08) and an FAQ chatbot (US09)
+- Planned AI: Gemini API to help customers write their enquiry message (US09) and an FAQ chatbot (US08)
 - Runtime: Node.js 24 or newer (24 LTS recommended) and npm
 - Repository, collaboration and Kanban: GitHub
 

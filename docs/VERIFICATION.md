@@ -1,6 +1,6 @@
 # Development status and record
 
-Current planning follows the [refined story mapping](PRODUCT_BACKLOG.md#backlog-refinement-and-story-mapping): consultations are in US06, heritage is US07, the original private albums/download (US08–US09) are retired, and since 4 December 2026 US08 is AI help writing the enquiry message, US09 the AI FAQ assistant and US10 customer ratings and feedback. Historical entries below retain the IDs used when recorded; they do not supersede the current backlog.
+Current planning follows the [refined story mapping](PRODUCT_BACKLOG.md#backlog-refinement-and-story-mapping): consultations are in US06, heritage is US07, the original private albums/download (US08–US09) are retired, and since 4 December 2026 US08 is the AI FAQ assistant, US09 AI help writing the enquiry message and US10 customer ratings and feedback. Historical entries below retain the IDs used when recorded; they do not supersede the current backlog.
 
 ## Username login implementation
 
@@ -81,7 +81,7 @@ Booking functionality has not been implemented; Booking and Heritage are notices
 - Wedding categories are Traditional Malay, Modern Malay, Engagement/Pertunangan
   and Wedding Reception/Majlis Resepsi (later replaced by event types: Akad / Nikah,
   Reception, Akad & Reception, Engagement, Pre/Post Wedding, Others). Planned AI is
-  enquiry/booking summaries (US08 at the time; later US10, replaced on 4 December 2026) and FAQ chatbot (US11 at the time; now US09), not
+  enquiry/booking summaries (US08 at the time; later US10, replaced on 4 December 2026) and FAQ chatbot (US11 at the time; now US08), not
   photo categorization.
 
 ### Work kept separate — historical status

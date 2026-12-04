@@ -72,6 +72,6 @@ Story points are unchanged (US05: 8, US06: 8). The database changes for the serv
 | Item / US | Previous requirement or priority | Proposed change | Reason / evidence | Product Owner decision | Owner / follow-up |
 | --- | --- | --- | --- | --- | --- |
 | US10 (AI booking enquiry summaries) | Admin AI summaries of enquiries, Sprint 4 | Replaced by a new story: AI helps the customer write the enquiry message from the albums and package they chose | The customer knows what they like but not how to describe it; the studio receives a clearer message | Pending | |
-| Story numbers | US08–US09 retired (19 Nov); AI stories US10–US11; feedback US12 | Numbers reused: US08 = AI help writing the enquiry message, US09 = AI FAQ assistant (was US11), US10 = ratings and feedback (was US12) | Keep the active stories numbered consecutively; mapping recorded in the product backlog | Pending | |
+| Story numbers | US08–US09 retired (19 Nov); AI stories US10–US11; feedback US12 | Numbers reused: US08 = AI FAQ assistant (was US11), US09 = AI help writing the enquiry message, US10 = ratings and feedback (was US12) | Keep the active stories numbered consecutively; mapping recorded in the product backlog | Pending | |
 | Sprint 3 and 4 scope | Sprint 3 to be planned; Sprint 4 = US10–US12 | Sprint 3 = US08–US09 (10 points); Sprint 4 = US10 (3 points) | Sprint 3 was empty after the retirement | Pending | |
 

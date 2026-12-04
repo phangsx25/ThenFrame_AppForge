@@ -6,7 +6,7 @@ Customer Ratings and Feedback
 - Planned dates: 24 December 2026–6 January 2027.
 - Basis: contributor-supplied refined backlog; [story mapping and approval status](../PRODUCT_BACKLOG.md#backlog-refinement-and-story-mapping).
 - Status: detail template only; no implementation or acceptance is claimed.
-- Numbering: US10 was renumbered on 4 December 2026 (previously US12). The previous US10 (AI enquiry summaries) was replaced and the AI FAQ assistant moved to Sprint 3 as US09; see the [story mapping](../PRODUCT_BACKLOG.md#backlog-refinement-and-story-mapping).
+- Numbering: US10 was renumbered on 4 December 2026 (previously US12). The previous US10 (AI enquiry summaries) was replaced and the AI FAQ assistant moved to Sprint 3 as US08; see the [story mapping](../PRODUCT_BACKLOG.md#backlog-refinement-and-story-mapping).
 
 ## US10 — Customer ratings and feedback
 

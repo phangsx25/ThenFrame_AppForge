@@ -5,12 +5,53 @@ AI Help Writing the Enquiry Message and AI FAQ Assistant
 - Stories: US08–US09
 - Planned dates: 10–23 December 2026.
 - Basis: contributor-supplied refined backlog; [story mapping and approval status](../PRODUCT_BACKLOG.md#backlog-refinement-and-story-mapping).
-- Status: US08 has proposed acceptance criteria; US09 is a template. No implementation or acceptance is claimed.
+- Status: US09 has proposed acceptance criteria; US08 is a template. No implementation or acceptance is claimed.
 - Numbering: US08–US09 were renumbered on 4 December 2026. The original US08–US09 (private albums) were retired on 19 November 2026; see the [story mapping](../PRODUCT_BACKLOG.md#backlog-refinement-and-story-mapping).
 
-## US08 — AI help writing the enquiry message
+## US08 — AI FAQ assistant
 
-**Test results:** [US08 test report](sprint3-test-report.md#us08--ai-help-writing-the-enquiry-message). Expected evidence remains in the task table; record actual outcomes in the linked report.
+**Test results:** [US08 test report](sprint3-test-report.md#us08--ai-faq-assistant). Expected evidence remains in the task table; record actual outcomes in the linked report.
+
+**User story:** As a newlywed couple or visitor, I want to interact with an AI assistant to get instant answers to common questions (FAQ) about packages and studio information, so that I can get quick information anytime without waiting for manual replies.
+
+**Priority:** Could · **Estimate:** 5 points · **Planned sprint:** 3 · **Evidence:** ASM01 · **Previously:** US11
+
+### Scope — template
+
+- In scope: TBD.
+- Out of scope: TBD.
+- Permissions, data rules and failure handling: TBD.
+
+**Dependencies and risks:**
+
+- Dependencies: TBD.
+- Risks: TBD.
+
+### Acceptance criteria — template
+
+| ID | Given | When | Then |
+| --- | --- | --- | --- |
+| US08-AC01 | TBD | TBD | TBD |
+
+### Tasks — template
+
+| Task | Responsible member(s) | Completion evidence |
+| --- | --- | --- |
+| TBD | TBD on Kanban | TBD |
+
+### Verification and review — template
+
+- Happy path: TBD.
+- Invalid input / failure cases: TBD.
+- Unauthorized access cases: TBD.
+- Phone and desktop checks: TBD.
+- Test / staging evidence: TBD.
+- Product Owner review and decision: TBD (not recorded).
+- Open questions / risks: TBD.
+
+## US09 — AI help writing the enquiry message
+
+**Test results:** [US09 test report](sprint3-test-report.md#us09--ai-help-writing-the-enquiry-message). Expected evidence remains in the task table; record actual outcomes in the linked report.
 
 **User story:** As a customer, I want the AI to write my enquiry message from the albums and package I chose, so that I can describe my preferred style to the studio even if I don't know how to put it into words.
 
@@ -45,47 +86,6 @@ AI Help Writing the Enquiry Message and AI FAQ Assistant
 | Build the AI draft function (album photos and package to Gemini) | TBD on Kanban | Working function |
 | Add limits, privacy checks and AI usage logging | TBD on Kanban | Logs and limit checks |
 | Test drafts, editing, failures and privacy | TBD on Kanban | Test results |
-
-## US09 — AI FAQ assistant
-
-**Test results:** [US09 test report](sprint3-test-report.md#us09--ai-faq-assistant). Expected evidence remains in the task table; record actual outcomes in the linked report.
-
-**User story:** As a newlywed couple or visitor, I want to interact with an AI assistant to get instant answers to common questions (FAQ) about packages and studio information, so that I can get quick information anytime without waiting for manual replies.
-
-**Priority:** Could · **Estimate:** 5 points · **Planned sprint:** 3 · **Evidence:** ASM01 · **Previously:** US11
-
-### Scope — template
-
-- In scope: TBD.
-- Out of scope: TBD.
-- Permissions, data rules and failure handling: TBD.
-
-**Dependencies and risks:**
-
-- Dependencies: TBD.
-- Risks: TBD.
-
-### Acceptance criteria — template
-
-| ID | Given | When | Then |
-| --- | --- | --- | --- |
-| US09-AC01 | TBD | TBD | TBD |
-
-### Tasks — template
-
-| Task | Responsible member(s) | Completion evidence |
-| --- | --- | --- |
-| TBD | TBD on Kanban | TBD |
-
-### Verification and review — template
-
-- Happy path: TBD.
-- Invalid input / failure cases: TBD.
-- Unauthorized access cases: TBD.
-- Phone and desktop checks: TBD.
-- Test / staging evidence: TBD.
-- Product Owner review and decision: TBD (not recorded).
-- Open questions / risks: TBD.
 
 ## Refinement and completion
 
