@@ -67,7 +67,7 @@ export function enquiryMessage(form, reference = "", albums = []) {
     `Phone: ${form.phone}`,
     `Email: ${form.email}`,
     `Event type: ${form.eventType}`,
-    `Date of event(s): ${form.date}`,
+    `Date of event: ${form.date}`,
     `Venue: ${form.venue}`,
     `How I heard about you: ${form.heard}`,
     form.message ? `Message: ${form.message}` : null,

@@ -17,7 +17,6 @@ import { readSavedAlbums, toggleSavedAlbum, useSavedAlbums } from "../lib/savedA
 // Client photograph still pending. Set to an image URL to replace the banner.
 const CONTACT_BANNER_IMAGE = null;
 
-const MAX_DATES = 3;
 const today = () => new Date().toISOString().slice(0, 10);
 // "2027-03-12" -> "12 Mar 2027" for the WhatsApp message and the studio.
 function readableDate(value) {
@@ -141,7 +140,6 @@ export function ContactPage({ client, auth, preselectId = null }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(null); // { reference, url }
-  const [dates, setDates] = useState([""]);
   const saved = useSavedAlbums();
 
   // Coming from "I like this style": save and tick that album.
@@ -174,10 +172,10 @@ export function ContactPage({ client, auth, preselectId = null }) {
   async function submit(event) {
     event.preventDefault();
     setError("");
-    const details = {
-      ...form,
-      date: dates.filter(Boolean).map(readableDate).join(", "),
-    };
+    // The studio's record keeps the date as 2027-03-12 so the admin page can
+    // check it against other bookings; WhatsApp shows "12 Mar 2027".
+    const details = { ...form, date: form.date ? readableDate(form.date) : "" };
+    const record = { ...form };
     try {
       enquiryValues(details);
     } catch (e) {
@@ -192,7 +190,7 @@ export function ContactPage({ client, auth, preselectId = null }) {
     };
     setBusy(true);
     try {
-      const reference = client ? await submitEnquiry(client, details, chosen) : "";
+      const reference = client ? await submitEnquiry(client, record, chosen) : "";
       const url = whatsappLink(enquiryMessage(details, reference, albums));
       setSent({ reference, url });
       go(url);
@@ -287,41 +285,21 @@ export function ContactPage({ client, auth, preselectId = null }) {
                   </label>
                 ))}
               </fieldset>
-              <fieldset className="tf-field event-dates">
-                <legend>Date of event(s) *</legend>
-                {dates.map((value, i) => (
-                  <div key={i} className="event-date-row">
-                    <input
-                      type="date"
-                      min={today()}
-                      value={value}
-                      aria-label={`Event date ${i + 1}`}
-                      required={i === 0}
-                      onChange={(e) =>
-                        setDates(dates.map((d, j) => (j === i ? e.target.value : d)))
-                      }
-                    />
-                    {i > 0 && (
-                      <button
-                        type="button"
-                        className="text-button"
-                        onClick={() => setDates(dates.filter((_, j) => j !== i))}
-                      >
-                        Remove
-                      </button>
-                    )}
-                  </div>
-                ))}
-                {dates.length < MAX_DATES && (
-                  <button
-                    type="button"
-                    className="text-button"
-                    onClick={() => setDates([...dates, ""])}
-                  >
-                    + Add another date
-                  </button>
-                )}
-              </fieldset>
+              <label className="tf-field">
+                <span>Date of event *</span>
+                <input
+                  type="date"
+                  name="date"
+                  min={today()}
+                  value={form.date}
+                  onChange={change}
+                  required
+                />
+                <small className="tf-field-hint">
+                  Celebrating over more than one day? Choose the first day and
+                  list the other dates in your message.
+                </small>
+              </label>
               <TextField
                 label="Venue of the event(s)"
                 name="venue"

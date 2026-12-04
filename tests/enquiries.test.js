@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   enquiryValues,
+  paymentPatch,
+  paymentSummary,
+  requestedDate,
   sameDateBookings,
   statusChange,
   submitEnquiry,
@@ -71,11 +74,30 @@ describe("booking enquiry form (US05)", () => {
 describe("enquiry status (US06)", () => {
   const enquiry = { id: "e1", status: "new" };
 
-  it("books with a shoot date and notes", () => {
-    expect(statusChange(enquiry, "booked", { shootDate: "2027-03-12", notes: " Full day " })).toEqual({
+  it("books with a shoot date, notes and payment", () => {
+    expect(
+      statusChange(enquiry, "booked", {
+        shootDate: "2027-03-12",
+        notes: " Full day ",
+        totalPrice: "3500",
+        depositPaid: "1000",
+        paymentStatus: "deposit",
+      }),
+    ).toEqual({
       status: "booked",
       shoot_date: "2027-03-12",
       booking_notes: "Full day",
+      total_price: 3500,
+      deposit_paid: 1000,
+      payment_status: "deposit",
+    });
+  });
+
+  it("books without a price as unpaid", () => {
+    expect(statusChange(enquiry, "booked", { shootDate: "2027-03-12" })).toMatchObject({
+      total_price: null,
+      deposit_paid: 0,
+      payment_status: "unpaid",
     });
   });
 
@@ -116,5 +138,38 @@ describe("enquiry status (US06)", () => {
     expect(client.from).toHaveBeenCalledWith("enquiries");
     expect(update).toHaveBeenCalledWith({ status: "declined" });
     expect(eq).toHaveBeenCalledWith("id", "e1");
+  });
+});
+
+describe("one event date per enquiry (US05)", () => {
+  it("reads the date the customer chose", () => {
+    expect(requestedDate({ event_dates: "2027-03-12" })).toBe("2027-03-12");
+  });
+
+  it("reads the first date of older enquiries", () => {
+    expect(requestedDate({ event_dates: "12 Mar 2027, 13 Mar 2027" })).toBe("2027-03-12");
+    expect(requestedDate({ event_dates: "sometime in March" })).toBe("");
+  });
+});
+
+describe("booking payments (US06)", () => {
+  it.each([
+    [{ totalPrice: "abc" }, "total price as a number"],
+    [{ paymentStatus: "deposit", depositPaid: "500" }, "Enter the total price first."],
+    [{ totalPrice: "1000", depositPaid: "1500" }, "cannot be more than the total price"],
+    [{ totalPrice: "1000", paymentStatus: "deposit" }, "Enter the deposit received."],
+    [{ paymentStatus: "later" }, "Choose a payment status."],
+  ])("rejects %o", (details, message) => {
+    expect(() => paymentPatch(details)).toThrow(message);
+  });
+
+  it("works out what is received and what is still owed", () => {
+    expect(paymentSummary({ total_price: 3500, deposit_paid: 1000, payment_status: "deposit" })).toEqual({
+      total: 3500,
+      received: 1000,
+      balance: 2500,
+    });
+    expect(paymentSummary({ total_price: 3500, deposit_paid: 1000, payment_status: "paid" }).balance).toBe(0);
+    expect(paymentSummary({ total_price: 3500, deposit_paid: 0, payment_status: "unpaid" }).balance).toBe(3500);
   });
 });

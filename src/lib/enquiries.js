@@ -7,6 +7,11 @@ export const STATUS_LABELS = {
   completed: "Completed",
   declined: "Declined",
 };
+export const PAYMENT_LABELS = {
+  unpaid: "Unpaid",
+  deposit: "Deposit paid",
+  paid: "Fully paid",
+};
 // Customers can tick every saved album; this cap only blocks abuse.
 export const MAX_REFERENCE_ALBUMS = 20;
 
@@ -85,6 +90,7 @@ export function statusChange(enquiry, next, details = {}) {
     if (!details.shootDate) throw new Error("Choose the shoot date.");
     patch.shoot_date = details.shootDate;
     patch.booking_notes = String(details.notes || "").trim().slice(0, 1000);
+    Object.assign(patch, paymentPatch(details));
   }
   if (next === "completed") {
     const link = String(details.driveLink || "").trim();
@@ -104,6 +110,70 @@ export async function updateEnquiry(client, enquiry, next, details) {
     await client
       .from("enquiries")
       .update(patch)
+      .eq("id", enquiry.id)
+      .select()
+      .single(),
+  );
+}
+
+// The customer's event date as "2027-03-12". New enquiries store it that way;
+// older ones hold text such as "12 Mar 2027, 13 Mar 2027" (first date used).
+export function requestedDate(enquiry) {
+  const text = String(enquiry?.event_dates || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return text;
+  const parsed = new Date(text.split(",")[0].trim());
+  if (Number.isNaN(parsed.getTime())) return "";
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${parsed.getFullYear()}-${pad(parsed.getMonth() + 1)}-${pad(parsed.getDate())}`;
+}
+
+// Checks the payment fields typed by the admin and returns the columns to save.
+export function paymentPatch(details = {}) {
+  const status = details.paymentStatus || "unpaid";
+  if (!PAYMENT_LABELS[status]) throw new Error("Choose a payment status.");
+  const money = (value, label) => {
+    const text = String(value ?? "").trim();
+    if (!text) return null;
+    const amount = Number(text);
+    if (!Number.isFinite(amount) || amount < 0)
+      throw new Error(`Enter the ${label} as a number, e.g. 3500.`);
+    return Math.round(amount * 100) / 100;
+  };
+  const total = money(details.totalPrice, "total price");
+  const deposit = money(details.depositPaid, "deposit") ?? 0;
+  if (status !== "unpaid" && total === null)
+    throw new Error("Enter the total price first.");
+  if (total !== null && deposit > total)
+    throw new Error("The deposit cannot be more than the total price.");
+  if (status === "deposit" && !deposit)
+    throw new Error("Enter the deposit received.");
+  return { total_price: total, deposit_paid: deposit, payment_status: status };
+}
+
+// Money received so far and still to collect for one booking.
+export function paymentSummary(enquiry) {
+  const total = Number(enquiry.total_price ?? 0);
+  const received =
+    enquiry.payment_status === "paid"
+      ? total
+      : enquiry.payment_status === "deposit"
+        ? Number(enquiry.deposit_paid || 0)
+        : 0;
+  return { total, received, balance: Math.max(total - received, 0) };
+}
+
+export function formatRM(amount) {
+  return `RM ${Number(amount || 0).toLocaleString("en-MY", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
+export async function updatePayment(client, enquiry, details) {
+  return required(
+    await client
+      .from("enquiries")
+      .update(paymentPatch(details))
       .eq("id", enquiry.id)
       .select()
       .single(),

@@ -2,10 +2,15 @@ import { useEffect, useMemo, useState } from "react";
 import { Icon, Modal, Notice } from "./UI";
 import { listCollections } from "../lib/gallery";
 import {
+  PAYMENT_LABELS,
   STATUS_LABELS,
+  formatRM,
   listEnquiries,
+  paymentSummary,
+  requestedDate,
   sameDateBookings,
   updateEnquiry,
+  updatePayment,
 } from "../lib/enquiries";
 import { albumLink, customerWhatsappLink } from "../lib/site";
 
@@ -20,14 +25,6 @@ function formatDate(value) {
   });
 }
 
-// First requested date ("12 Mar 2027, 13 Mar 2027") as "2027-03-12".
-function firstRequestedDate(text) {
-  const parsed = new Date(String(text || "").split(",")[0].trim());
-  if (Number.isNaN(parsed.getTime())) return "";
-  const pad = (n) => String(n).padStart(2, "0");
-  return `${parsed.getFullYear()}-${pad(parsed.getMonth() + 1)}-${pad(parsed.getDate())}`;
-}
-
 function firstName(name) {
   return String(name || "").trim().split(" ")[0] || "there";
 }
@@ -40,10 +37,11 @@ export default function BookingPage({ client }) {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [filter, setFilter] = useState("all");
-  const [dialog, setDialog] = useState(null); // { kind: "book" | "deliver", enquiry }
+  const [dialog, setDialog] = useState(null); // { kind: "book" | "deliver" | "payment", enquiry }
   const [shootDate, setShootDate] = useState("");
   const [notes, setNotes] = useState("");
   const [driveLink, setDriveLink] = useState("");
+  const [payment, setPayment] = useState({ totalPrice: "", depositPaid: "", paymentStatus: "unpaid" });
   const [busy, setBusy] = useState(false);
   const [refresh, setRefresh] = useState(0);
 
@@ -71,19 +69,91 @@ export default function BookingPage({ client }) {
       booked: enquiries.filter((e) => e.status === "booked").length,
       completed: enquiries.filter((e) => e.status === "completed").length,
       month: enquiries.filter((e) => new Date(e.created_at) >= monthStart).length,
+      ...enquiries
+        .filter((e) => ["booked", "completed"].includes(e.status))
+        .map(paymentSummary)
+        .reduce((sum, m) => ({ received: sum.received + m.received, balance: sum.balance + m.balance }), {
+          received: 0,
+          balance: 0,
+        }),
     };
   }, [enquiries]);
 
   const shown = filter === "all" ? enquiries : enquiries.filter((e) => e.status === filter);
   const clash = dialog?.kind === "book" ? sameDateBookings(enquiries, dialog.enquiry, shootDate) : [];
+  // The customer chooses one date; older enquiries without a readable date
+  // let the admin type it in.
+  const fixedDate = dialog?.kind === "book" ? requestedDate(dialog.enquiry) : "";
 
   function open(kind, enquiry) {
     setError("");
     setMessage("");
-    setShootDate(enquiry.shoot_date || firstRequestedDate(enquiry.event_dates));
+    setShootDate(enquiry.shoot_date || requestedDate(enquiry));
     setNotes(enquiry.booking_notes || "");
     setDriveLink(enquiry.drive_link || "");
+    setPayment({
+      totalPrice: enquiry.total_price ?? "",
+      depositPaid: enquiry.deposit_paid ? enquiry.deposit_paid : "",
+      paymentStatus: enquiry.payment_status || "unpaid",
+    });
     setDialog({ kind, enquiry });
+  }
+
+  async function savePayment(enquiry) {
+    setBusy(true);
+    setError("");
+    try {
+      const updated = await updatePayment(client, enquiry, payment);
+      setEnquiries((list) => list.map((e) => (e.id === updated.id ? updated : e)));
+      setMessage(`Payment for ${updated.reference} saved.`);
+      setDialog(null);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const paymentFields = (
+    <>
+      <label>
+        Total price (RM)
+        <input
+          inputMode="decimal"
+          value={payment.totalPrice}
+          onChange={(e) => setPayment({ ...payment, totalPrice: e.target.value })}
+          placeholder="e.g. 3500"
+        />
+      </label>
+      <label>
+        Deposit received (RM)
+        <input
+          inputMode="decimal"
+          value={payment.depositPaid}
+          onChange={(e) => setPayment({ ...payment, depositPaid: e.target.value })}
+          placeholder="e.g. 1000"
+        />
+      </label>
+      <label>
+        Payment status
+        <select
+          value={payment.paymentStatus}
+          onChange={(e) => setPayment({ ...payment, paymentStatus: e.target.value })}
+        >
+          {Object.entries(PAYMENT_LABELS).map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </label>
+    </>
+  );
+
+  // Shown on new enquiries whose date is already taken by a booking.
+  function dateTaken(e) {
+    if (e.status !== "new") return [];
+    return sameDateBookings(enquiries, e, requestedDate(e));
   }
 
   async function change(enquiry, next, details) {
@@ -137,6 +207,18 @@ export default function BookingPage({ client }) {
           <span>This month</span>
           <strong>{loading ? "—" : String(counts.month).padStart(2, "0")}</strong>
           <small>Enquiries received</small>
+        </article>
+      </div>
+      <div className="stat-grid stat-grid-money">
+        <article>
+          <span>Payments received</span>
+          <strong>{loading ? "—" : formatRM(counts.received)}</strong>
+          <small>Deposits and full payments for bookings</small>
+        </article>
+        <article>
+          <span>Balance to collect</span>
+          <strong>{loading ? "—" : formatRM(counts.balance)}</strong>
+          <small>Still owed on booked and completed shoots</small>
         </article>
       </div>
 
@@ -205,8 +287,13 @@ export default function BookingPage({ client }) {
                     </td>
                     <td>
                       <strong>{e.event_type}</strong>
-                      <small>{e.event_dates}</small>
+                      <small>{requestedDate(e) ? formatDate(requestedDate(e)) : e.event_dates}</small>
                       <small>{e.venue}</small>
+                      {dateTaken(e).length > 0 && (
+                        <small className="enquiry-clash">
+                          Date already booked: {dateTaken(e).map((c) => c.reference).join(", ")}
+                        </small>
+                      )}
                     </td>
                     <td>
                       {e.reference_albums?.length ? (
@@ -229,6 +316,13 @@ export default function BookingPage({ client }) {
                       </span>
                       {e.shoot_date && <small>Shoot: {formatDate(e.shoot_date)}</small>}
                       {e.booking_notes && <small>{e.booking_notes}</small>}
+                      {["booked", "completed"].includes(e.status) && (
+                        <small className={`enquiry-payment ${e.payment_status}`}>
+                          {PAYMENT_LABELS[e.payment_status] || "Unpaid"}
+                          {e.total_price != null &&
+                            ` · ${formatRM(e.total_price)} · Balance ${formatRM(paymentSummary(e).balance)}`}
+                        </small>
+                      )}
                     </td>
                     <td className="enquiry-actions">
                       <a className="button-outline small" href={replyLink(e)} target="_blank" rel="noreferrer">
@@ -250,6 +344,9 @@ export default function BookingPage({ client }) {
                           <button className="small" disabled={busy} onClick={() => open("deliver", e)}>
                             Mark as delivered
                           </button>
+                          <button className="text-button" disabled={busy} onClick={() => open("payment", e)}>
+                            Update payment
+                          </button>
                           <button className="text-button" disabled={busy} onClick={() => change(e, "new")}>
                             Move back to New
                           </button>
@@ -263,6 +360,9 @@ export default function BookingPage({ client }) {
                           <a className="text-button" href={e.drive_link} target="_blank" rel="noreferrer">
                             Open Drive folder
                           </a>
+                          <button className="text-button" disabled={busy} onClick={() => open("payment", e)}>
+                            Update payment
+                          </button>
                         </>
                       )}
                       {e.status === "declined" && (
@@ -285,19 +385,28 @@ export default function BookingPage({ client }) {
             className="stack-form"
             onSubmit={(event) => {
               event.preventDefault();
-              change(dialog.enquiry, "booked", { shootDate, notes });
+              change(dialog.enquiry, "booked", { shootDate, notes, ...payment });
             }}
           >
-            <p>
-              {dialog.enquiry.name} asked for: <strong>{dialog.enquiry.event_dates}</strong>
-            </p>
-            <label>
-              Shoot date *
-              <input type="date" value={shootDate} onChange={(e) => setShootDate(e.target.value)} required />
-            </label>
+            {fixedDate ? (
+              <p>
+                {dialog.enquiry.name}’s event date: <strong>{formatDate(fixedDate)}</strong>
+              </p>
+            ) : (
+              <>
+                <p>
+                  {dialog.enquiry.name} asked for: <strong>{dialog.enquiry.event_dates}</strong>
+                </p>
+                <label>
+                  Shoot date *
+                  <input type="date" value={shootDate} onChange={(e) => setShootDate(e.target.value)} required />
+                </label>
+              </>
+            )}
             {clash.length > 0 && (
               <Notice error>
-                Date already booked: {clash.map((c) => `${c.reference} (${c.name})`).join(", ")}.
+                This date is already booked: {clash.map((c) => `${c.reference} (${c.name})`).join(", ")}.
+                Confirm only if the studio can cover both, otherwise decline this enquiry.
               </Notice>
             )}
             <label>
@@ -309,9 +418,32 @@ export default function BookingPage({ client }) {
                 placeholder="e.g. Reception, full day, 1 videographer"
               />
             </label>
+            {paymentFields}
             <Notice error>{error}</Notice>
             <button className="primary" disabled={busy}>
               {busy ? "Saving…" : "Confirm booking"}
+            </button>
+          </form>
+        </Modal>
+      )}
+
+      {dialog?.kind === "payment" && (
+        <Modal title={`Payment · ${dialog.enquiry.reference}`} onClose={() => setDialog(null)}>
+          <form
+            className="stack-form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              savePayment(dialog.enquiry);
+            }}
+          >
+            <p>
+              Record what {dialog.enquiry.name} has paid. Payment itself is still
+              taken outside the website.
+            </p>
+            {paymentFields}
+            <Notice error>{error}</Notice>
+            <button className="primary" disabled={busy}>
+              {busy ? "Saving…" : "Save payment"}
             </button>
           </form>
         </Modal>
