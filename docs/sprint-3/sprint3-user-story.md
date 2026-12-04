@@ -55,7 +55,7 @@ AI Help Writing the Enquiry Message and AI FAQ Assistant
 
 **User story:** As a customer, I want the AI to write my enquiry message from the albums and package I chose, so that I can describe my preferred style to the studio even if I don't know how to put it into words.
 
-**Priority:** Must · **Estimate:** 5 points · **Planned sprint:** 3 · **Evidence:** ASM01
+**Priority:** Could · **Estimate:** 5 points · **Planned sprint:** 3 · **Evidence:** ASM01
 
 ### Scope
 
