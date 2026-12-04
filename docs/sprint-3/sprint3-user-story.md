@@ -1,19 +1,20 @@
 # Sprint 3 — User Story Details
 
-Private Client Albums, Photo Selection and Delivery
+AI Help Writing the Enquiry Message and AI FAQ Assistant
 
 - Stories: US08–US09
 - Planned dates: 10–23 December 2026.
 - Basis: contributor-supplied refined backlog; [story mapping and approval status](../PRODUCT_BACKLOG.md#backlog-refinement-and-story-mapping).
-- Status: detail templates only; no implementation or acceptance is claimed.
+- Status: US09 has proposed acceptance criteria; US08 is a template. No implementation or acceptance is claimed.
+- Numbering: US08–US09 were renumbered on 4 December 2026. The original US08–US09 (private albums) were retired on 19 November 2026; see the [story mapping](../PRODUCT_BACKLOG.md#backlog-refinement-and-story-mapping).
 
-## US08 — Private client albums and final photo delivery management
+## US08 — AI FAQ assistant
 
-**Test results:** [US08 test report](sprint3-test-report.md#us08--private-client-albums-and-final-photo-delivery-management). Expected evidence remains in the task table; record actual outcomes in the linked report.
+**Test results:** [US08 test report](sprint3-test-report.md#us08--ai-faq-assistant). Expected evidence remains in the task table; record actual outcomes in the linked report.
 
-**User story:** As a ThenFrame studio admin, I want to upload and organize client wedding photos into private albums and provide final edited photos for delivery, so that I can manage photo selection and delivery in one system.
+**User story:** As a newlywed couple or visitor, I want to interact with an AI assistant to get instant answers to common questions (FAQ) about packages and studio information, so that I can get quick information anytime without waiting for manual replies.
 
-**Priority:** Should · **Estimate:** 8 points · **Planned sprint:** 3 · **Evidence:** INT01
+**Priority:** Could · **Estimate:** 5 points · **Planned sprint:** 3 · **Evidence:** ASM01 · **Previously:** US11
 
 ### Scope — template
 
@@ -48,46 +49,43 @@ Private Client Albums, Photo Selection and Delivery
 - Product Owner review and decision: TBD (not recorded).
 - Open questions / risks: TBD.
 
-## US09 — Customer private album viewing, selection and download
+## US09 — AI help writing the enquiry message
 
-**Test results:** [US09 test report](sprint3-test-report.md#us09--customer-private-album-viewing-selection-and-download). Expected evidence remains in the task table; record actual outcomes in the linked report.
+**Test results:** [US09 test report](sprint3-test-report.md#us09--ai-help-writing-the-enquiry-message). Expected evidence remains in the task table; record actual outcomes in the linked report.
 
-**User story:** As a customer, I want to view my private wedding album, select my preferred photos and download the final edited photos, so that I can receive my wedding photos conveniently.
+**User story:** As a customer, I want the AI to write my enquiry message from the albums and package I chose, so that I can describe my preferred style to the studio even if I don't know how to put it into words.
 
-**Priority:** Must · **Estimate:** 8 points · **Planned sprint:** 3 · **Evidence:** INT01
+**Priority:** Must · **Estimate:** 5 points · **Planned sprint:** 3 · **Evidence:** ASM01
 
-### Scope — template
+### Scope
 
-- In scope: TBD.
-- Out of scope: TBD.
-- Permissions, data rules and failure handling: TBD.
+- In scope: a "Help me describe my style" button on the US05 enquiry form that drafts the message from the ticked saved albums (a few photos each) and the chosen service, package and event type; editing and redrafting; usage limits; logging AI use for evidence.
+- Out of scope: sending anything automatically; AI on the admin side.
+- Data rules: only album photos and the package choice are sent to the AI (Gemini free tier); never the customer's name, phone number or email.
 
 **Dependencies and risks:**
 
-- Dependencies: TBD.
-- Risks: TBD.
+- Depends on US05 (enquiry form, saved albums and packages).
+- The AI may describe a style inaccurately; the customer always reviews the draft before sending.
+- Free-tier limits and availability; the form must work without the AI.
 
-### Acceptance criteria — template
+### Acceptance criteria (proposed 4 December 2026, pending Product Owner approval)
 
-| ID | Given | When | Then |
-| --- | --- | --- | --- |
-| US09-AC01 | TBD | TBD | TBD |
+1. In the enquiry form, the customer can press "Help me describe my style" once they have ticked at least one saved album.
+2. The AI writes a short draft into the message box, based on photos from the ticked albums and the chosen service, package and event type.
+3. The customer can edit the draft, ask for a new one, or send it unchanged; it is included in the WhatsApp message.
+4. The customer's name, phone number and email are never sent to the AI.
+5. If the AI is unavailable or the limit is reached, a clear message appears and the form still works without it.
+6. Drafts are limited per visit and per day.
 
-### Tasks — template
+### Tasks
 
 | Task | Responsible member(s) | Completion evidence |
 | --- | --- | --- |
-| TBD | TBD on Kanban | TBD |
-
-### Verification and review — template
-
-- Happy path: TBD.
-- Invalid input / failure cases: TBD.
-- Unauthorized access cases: TBD.
-- Phone and desktop checks: TBD.
-- Test / staging evidence: TBD.
-- Product Owner review and decision: TBD (not recorded).
-- Open questions / risks: TBD.
+| Design the draft button and states on the enquiry form | TBD on Kanban | UI screenshots |
+| Build the AI draft function (album photos and package to Gemini) | TBD on Kanban | Working function |
+| Add limits, privacy checks and AI usage logging | TBD on Kanban | Logs and limit checks |
+| Test drafts, editing, failures and privacy | TBD on Kanban | Test results |
 
 ## Refinement and completion
 

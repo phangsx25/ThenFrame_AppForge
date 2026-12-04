@@ -21,7 +21,7 @@ Hourly burndown synchronization is configured in GitHub Actions; see
 - Backend, database, Auth and Storage: Supabase
 - Hosting: Vercel
 - Testing: Vitest and manual testing
-- Planned AI: Gemini API for enquiry/booking summaries (US10) and FAQ chatbot (US11)
+- Planned AI: Gemini API to help customers write their enquiry message (US09) and an FAQ chatbot (US08)
 - Runtime: Node.js 24 or newer (24 LTS recommended) and npm
 - Repository, collaboration and Kanban: GitHub
 
@@ -60,7 +60,7 @@ Use the agreed existing Supabase project; do not recreate or clear its tables.
 - Booking and Heritage navigation currently show later-sprint notices.
 
 UI uses the wine editorial theme and intentional placeholders. Public photographs
-come from Supabase. Enquiries and booking/consultation management (US05–US06), Heritage (US07), AI summaries (US10), FAQ chatbot (US11) and feedback (US12) remain planned. Private albums (US08–US09) were retired on 19 November at the studio's request. No AI photo categorization is planned or implemented.
+come from Supabase. Enquiries and booking/consultation management (US05–US06), Heritage (US07), AI help writing the enquiry message (US08), FAQ chatbot (US09) and feedback (US10) remain planned. Private albums (US08–US09) were retired on 19 November at the studio's request. No AI photo categorization is planned or implemented.
 
 ## Portfolio classification
 

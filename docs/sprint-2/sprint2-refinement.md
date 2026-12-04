@@ -60,3 +60,18 @@ Detailed US05–US07 criteria and blank-owner tasks are transcribed into the sto
 | US06 | "…update their status, so that I do not miss any customer" | "…update their status and record payments and delivery, so that I do not miss any customer or payment" | The story now covers the payment record and Drive link | Pending | |
 
 Story points are unchanged (US05: 8, US06: 8). The database changes for the service type and payment record are applied only after approval.
+
+## Refinement 3 — 4 December 2026
+
+| Session field | Value |
+| --- | --- |
+| Actual date | 4 December 2026 |
+| Basis | Backend developer (Phang) re-planned the AI stories while preparing Sprint 3 |
+| Reason | The original US08–US09 were retired on 19 November, leaving Sprint 3 empty; customers find it hard to describe the style they want in an enquiry |
+
+| Item / US | Previous requirement or priority | Proposed change | Reason / evidence | Product Owner decision | Owner / follow-up |
+| --- | --- | --- | --- | --- | --- |
+| US10 (AI booking enquiry summaries) | Admin AI summaries of enquiries, Sprint 4 | Replaced by a new story: AI helps the customer write the enquiry message from the albums and package they chose | The customer knows what they like but not how to describe it; the studio receives a clearer message | Pending | |
+| Story numbers | US08–US09 retired (19 Nov); AI stories US10–US11; feedback US12 | Numbers reused: US08 = AI FAQ assistant (was US11), US09 = AI help writing the enquiry message, US10 = ratings and feedback (was US12) | Keep the active stories numbered consecutively; mapping recorded in the product backlog | Pending | |
+| Sprint 3 and 4 scope | Sprint 3 to be planned; Sprint 4 = US10–US12 | Sprint 3 = US08–US09 (10 points); Sprint 4 = US10 (3 points) | Sprint 3 was empty after the retirement | Pending | |
+
