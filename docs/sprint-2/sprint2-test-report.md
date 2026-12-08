@@ -1,68 +1,124 @@
 # Sprint 2 — Test Report
 
-**Sprint:** 19 November–9 December 2026 · US05–US07.
-**Status:** Manual acceptance cases prepared. Testing takes place during Sprint 2.
-**Requirements:** [Sprint stories](sprint2-user-story.md). US05 and US06 criteria follow the 29 November and 4 December 2026 revisions; team/Product Owner confirmation and actual execution are pending.
+**Scope:** US05–US07, 19 November–9 December 2026.
+**Status:** All automated checks pass (8 December 2026): 8 acceptance criteria passed by automated checks. 15 criteria need manual tests on the preview site; none run yet. QA (Awwab) runs the manual tests: US05 [#85](https://github.com/phangsx25/ThenFrame_AppForge/issues/85), US06 [#90](https://github.com/phangsx25/ThenFrame_AppForge/issues/90), US07 [#95](https://github.com/phangsx25/ThenFrame_AppForge/issues/95).
+**Requirements:** [Sprint 2 stories](sprint2-user-story.md). US05 and US06 criteria follow the 29 November and 4 December 2026 revisions; Product Owner confirmation is pending. Existing historical checks and their limits remain in [VERIFICATION.md](../VERIFICATION.md).
 
-| Session field | Value |
-| --- | --- |
-| Actual date / tester(s) | TBD |
-| Branch / commit / deployment | TBD |
-| Browser / device / viewport | TBD |
-| Account roles and test data | TBD (no secrets) |
+Work progress and responsibility are recorded in the [shared daily log](../daily-log.md). This report records test steps, actual outcomes, defects and retest evidence.
 
-Tests are grouped by user story and reference the numbered acceptance criteria in the story document. Record actual execution dates and testers for each case; leave unexecuted cases as **Not run**. Existing supporting checks retain their original scope and do not automatically pass an acceptance criterion.
+## Two kinds of testing
+
+| | Automated tests | Manual tests |
+| --- | --- | --- |
+| Who runs them | The computer: Vitest, the burndown script tests, lint, build and audit | A person, in a real browser or on a phone |
+| What they check | Form validation, enquiry and status logic, payment sums, package totals, heritage page behaviour | What a customer, admin or visitor sees and does on the site, with the real database |
+| Where results are recorded | [Automated tests](#automated-tests) | The manual test tables under each user story |
+| Current result | All checks pass; 8 acceptance criteria passed | 15 criteria not run yet |
+
+## Test session
+
+| | Automated tests | Manual tests |
+| --- | --- | --- |
+| Date | 8 December 2026 | TBD |
+| Tester | Phang | Awwab (QA): US05 [#85](https://github.com/phangsx25/ThenFrame_AppForge/issues/85), US06 [#90](https://github.com/phangsx25/ThenFrame_AppForge/issues/90), US07 [#95](https://github.com/phangsx25/ThenFrame_AppForge/issues/95) |
+| Where | Local machine, branch `feat/sprint2-booking-enquiries` at `10da6ec` | Vercel preview of `10da6ec` (build succeeded), or the live site after merge |
+| Browser / device | Node.js with jsdom | Desktop browser and a phone |
+| Test data | Mocked Supabase client; no live records created | Test enquiries with dummy names and phone numbers, then decline or delete them so the demo shows no test data |
+
+Each manual row records Pass or Fail, the tester and the date, with a screenshot in the Evidence column where one was taken (save screenshots in `docs/sprint-2/test-evidence/`).
+
+## Automated tests
+
+Run by the computer, no person clicking through the site.
+
+### Code checks
+
+| Command / check | Actual date and commit | Result | Evidence |
+| --- | --- | --- | --- |
+| npm run lint | 8 December 2026, `10da6ec` | Pass | Local execution |
+| npm test (Vitest) | 8 December 2026, `10da6ec` | Pass — 122 tests across 12 files | Local execution |
+| npm test (burndown script, node --test) | 8 December 2026, `10da6ec` | Pass — 5 tests | Local execution |
+| npm run build | 8 December 2026, `10da6ec` | Pass — production/PWA build | Local execution; Vercel preview build succeeded |
+| npm audit --omit=dev | 8 December 2026, `10da6ec` | Pass — 0 vulnerabilities | Local execution |
+
+New Sprint 2 test files: `enquiries.test.js` (36 tests), `packages.test.js` (6), `savedAlbums.test.js` (3), `savedPage.test.jsx` (2), `chatComingSoon.test.jsx` (2) and `heritage.test.jsx` (6). The Sprint 1 tests still pass.
+
+Previous record: on 18 November 2026 lint, 74 Vitest tests, 5 burndown tests, the build and the audit passed (see the [Sprint 1 test report](../sprint-1/sprint1-test-report.md#code-checks)).
+
+### Acceptance criteria passed by automated checks
+
+These criteria were checked with unit tests using a mocked Supabase client. They need no manual test. Unlike the Sprint 1 live checks, they do not use the real database; the manual tests cover the live behaviour.
+
+| Test ID | What was checked | Result | Status | Date |
+| --- | --- | --- | --- | --- |
+| US05-AC01 | Customers can choose Photography, Videography, or Combo Photo & Video. | An empty or unknown service ("Drone") is rejected; Combo combines one photo and one video package (tests/enquiries.test.js, tests/packages.test.js). | Pass | 8 December 2026 |
+| US05-AC02 | Customers can choose their event type. | An enquiry with no event type is rejected (tests/enquiries.test.js). | Pass | 8 December 2026 |
+| US05-AC05 | Customers tick a package and add-ons with prices and deposits and see an estimated total; ticking a package chooses the service. | Package lists follow the service; the package chooses the service; package, add-ons and deposit add up; the choice is sent with the enquiry and in the WhatsApp message (tests/packages.test.js). | Pass | 8 December 2026 |
+| US06-AC03 | Admin sees a warning when the date is already booked. | Other bookings on the same date produce a warning (tests/enquiries.test.js). | Pass | 8 December 2026 |
+| US06-AC04 | New → Booked → Completed, or New → Declined; a booking can return to New and a declined enquiry can be reopened. | Skipping steps is blocked; booking needs a shoot date; completing needs a Drive link; only the chosen enquiry is changed (tests/enquiries.test.js). | Pass | 8 December 2026 |
+| US06-AC05 | Admin records total price, deposit and payment status; dashboard shows received and balance. | Bookings save with or without a price; five invalid payment inputs are rejected; received and owed amounts are worked out correctly (tests/enquiries.test.js). | Pass | 8 December 2026 |
+| US07-AC04 | The content is organized into clear sections. | Sections are grouped in the guide's order and can be filtered by topic (tests/heritage.test.jsx). | Pass | 8 December 2026 |
+| US07-AC06 | A message is shown if no heritage content is available. | With nothing published the topic tabs stay and a message is shown; a loading failure shows an error (tests/heritage.test.jsx). | Pass | 8 December 2026 |
 
 ## US05 — Booking enquiry form
 
 Requirements: [US05 acceptance criteria](sprint2-user-story.md#us05--booking-enquiry-form).
 
-### Acceptance test results
+### Manual tests
 
-| Test ID | AC no. | Steps / test data | Expected result | Actual result | Status | Tester | Execution date | Evidence / defect |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| US05-AC01 | 1 | TBD | Customers can choose Photography, Videography, or Combo Photo & Video. | Not recorded | Not run | TBD | TBD | TBD |
-| US05-AC02 | 2 | TBD | Customers can choose their event type. | Not recorded | Not run | TBD | TBD | TBD |
-| US05-AC03 | 3 | TBD | Customers enter one event date (today or later), the venue and their name, phone number and email. Other days of a multi-day event go in the message. | Not recorded | Not run | TBD | TBD | TBD |
-| US05-AC04 | 4 | TBD | Customers can tick their saved portfolio albums as their preferred style; the chosen albums are linked in the enquiry and in the WhatsApp message. | Not recorded | Not run | TBD | TBD | TBD |
-| US05-AC05 | 5 | TBD | Customers can tick a package and add-ons from the studio's package list (prices and deposits shown) and see an estimated total; ticking a package chooses the matching service. They can add other requirements in a message. | Not recorded | Not run | TBD | TBD | TBD |
-| US05-AC06 | 6 | TBD | The system displays an error when required information is missing or invalid. | Not recorded | Not run | TBD | TBD | TBD |
-| US05-AC07 | 7 | TBD | A successful enquiry is saved, the customer sees its reference number (for example TF-0012), and WhatsApp opens with the enquiry filled in. | Not recorded | Not run | TBD | TBD | TBD |
-| US05-AC08 | 8 | TBD | If saving fails, an error is shown and the customer can still send the enquiry on WhatsApp; repeated enquiries from one phone number are limited to 3 in 10 minutes. | Not recorded | Not run | TBD | TBD | TBD |
+Already passed by automated checks: US05-AC01, US05-AC02, US05-AC05 (see [Automated tests](#automated-tests)).
+
+| Test ID | Steps | Expected result | Actual result | Evidence | Status | Tester | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| US05-AC03 | On `#/contact`, enter a date, venue, name, phone and email; then try a past date. | One event date (today or later), the venue and name, phone and email are required; a past date is refused. | Not recorded | - | Not run | Awwab | TBD |
+| US05-AC04 | Heart two albums in Portfolio, open `#/saved`, tick both and book. | The chosen albums are linked in the enquiry and in the WhatsApp message. | Not recorded | - | Not run | Awwab | TBD |
+| US05-AC06 | Leave each required field empty in turn and submit; enter phone "12" and email "abc". | An error message is shown for missing or invalid information. | Not recorded | - | Not run | Awwab | TBD |
+| US05-AC07 | Submit a complete enquiry. | The enquiry is saved, the reference number (for example TF-0012) is shown and WhatsApp opens to +60 11-3318 5988 with the enquiry filled in. | Not recorded | - | Not run | Awwab | TBD |
+| US05-AC08 | (a) Turn off the network and submit. (b) Submit four enquiries with the same phone number within 10 minutes. | (a) An error is shown and WhatsApp can still be opened. (b) The fourth enquiry is refused. | Not recorded | - | Not run | Awwab | TBD |
 
 ## US06 — Enquiry list and status
 
 Requirements: [US06 acceptance criteria](sprint2-user-story.md#us06--enquiry-list-and-status).
 
-### Acceptance test results
+### Manual tests
 
-| Test ID | AC no. | Steps / test data | Expected result | Actual result | Status | Tester | Execution date | Evidence / defect |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| US06-AC01 | 1 | TBD | Admin can view all enquiries in one list with the service, package, add-ons, estimate, event type, event date, venue, contact details, message and liked albums. | Not recorded | Not run | TBD | TBD | TBD |
-| US06-AC02 | 2 | TBD | Admin can filter the list by All, New, Booked, Completed or Declined; the same actions are available in every tab. | Not recorded | Not run | TBD | TBD | TBD |
-| US06-AC03 | 3 | TBD | Admin sees a warning when a new enquiry's date is already booked, and again when confirming a booking on that date. | Not recorded | Not run | TBD | TBD | TBD |
-| US06-AC04 | 4 | TBD | Admin can move an enquiry from New to Booked to Completed, or from New to Declined; a booking can return to New and a declined enquiry can be reopened. | Not recorded | Not run | TBD | TBD | TBD |
-| US06-AC05 | 5 | TBD | When confirming a booking, admin sees the customer's package, add-ons and estimate, and records package notes, total price (starting from the estimate), deposit received and payment status (Unpaid, Deposit paid, Fully paid), and can update the payment later. The dashboard shows payments received and the balance to collect. Payment itself is taken outside the website. | Not recorded | Not run | TBD | TBD | TBD |
-| US06-AC06 | 6 | TBD | When marking a booking as delivered, admin saves the Google Drive link and can resend it to the customer on WhatsApp. | Not recorded | Not run | TBD | TBD | TBD |
-| US06-AC07 | 7 | TBD | Status, booking and payment updates are saved in the database and still shown after reloading. | Not recorded | Not run | TBD | TBD | TBD |
-| US06-AC08 | 8 | TBD | Only studio admins can view or change enquiries. | Not recorded | Not run | TBD | TBD | TBD |
+Already passed by automated checks: US06-AC03, US06-AC04, US06-AC05 (see [Automated tests](#automated-tests)).
+
+| Test ID | Steps | Expected result | Actual result | Evidence | Status | Tester | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| US06-AC01 | Log in as admin, open `#/booking` and find the US05 test enquiry. | The list shows service, package, add-ons, estimate, event type, date, venue, contact details, message and liked albums. | Not recorded | - | Not run | Awwab | TBD |
+| US06-AC02 | Click All, New, Booked, Completed and Declined. | The list filters by status; the same actions are available in every tab. | Not recorded | - | Not run | Awwab | TBD |
+| US06-AC06 | Mark a booking as Completed with a Google Drive link, then press resend. | The link is saved and WhatsApp opens with the link for the customer. | Not recorded | - | Not run | Awwab | TBD |
+| US06-AC07 | Change a status and a payment, then reload the page. | The changes are still shown after reloading. | Not recorded | - | Not run | Awwab | TBD |
+| US06-AC08 | Log out and open `#/booking` directly. | The enquiry list cannot be opened; only studio admins can view or change enquiries. | Not recorded | - | Not run | Awwab | TBD |
 
 ## US07 — Traditional Malay wedding heritage guide
 
 Requirements: [US07 acceptance criteria](sprint2-user-story.md#us07--traditional-malay-wedding-heritage-guide).
 
-### Acceptance test results
+### Manual tests
 
-| Test ID | AC no. | Steps / test data | Expected result | Actual result | Status | Tester | Execution date | Evidence / defect |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| US07-AC01 | 1 | TBD | Visitors can access the heritage guide without logging in. | Not recorded | Not run | TBD | TBD | TBD |
-| US07-AC02 | 2 | TBD | Visitors can browse information about traditional Malay wedding attire and customs. | Not recorded | Not run | TBD | TBD | TBD |
-| US07-AC03 | 3 | TBD | Visitors can read descriptions explaining the meaning of different wedding traditions. | Not recorded | Not run | TBD | TBD | TBD |
-| US07-AC04 | 4 | TBD | The content is organized into clear sections for easy browsing. | Not recorded | Not run | TBD | TBD | TBD |
-| US07-AC05 | 5 | TBD | Text and images display correctly on mobile and desktop devices. | Not recorded | Not run | TBD | TBD | TBD |
-| US07-AC06 | 6 | TBD | The system displays an appropriate message if no heritage content is available. | Not recorded | Not run | TBD | TBD | TBD |
-| US07-AC07 | 7 | TBD | Heritage information is checked for accuracy before publication. | Not recorded | Not run | TBD | TBD | TBD |
+Already passed by automated checks: US07-AC04, US07-AC06 (see [Automated tests](#automated-tests)).
 
-## Session outcome and follow-up
+US07-AC02, AC03 and AC07 need the heritage content from [#93](https://github.com/phangsx25/ThenFrame_AppForge/issues/93) to be entered and reviewed first.
 
-Record cleanup, defects, fix commits and retest outcomes. Summarize passes, failures, outstanding checks and the actual acceptance decision after execution. Include invalid inputs, failure handling, role restrictions and phone/desktop checks. Shared development evidence remains in [VERIFICATION.md](../VERIFICATION.md).
+| Test ID | Steps | Expected result | Actual result | Evidence | Status | Tester | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| US07-AC01 | Without logging in, open `#/heritage`. | Visitors can open the heritage guide without logging in. | Not recorded | - | Not run | Awwab | TBD |
+| US07-AC02 | Browse the attire and customs sections. | Visitors can browse information about traditional Malay wedding attire and customs. | Not recorded | - | Not run (blocked by #93) | Awwab | TBD |
+| US07-AC03 | Read each tradition's description. | Descriptions explain the meaning of each tradition. | Not recorded | - | Not run (blocked by #93) | Awwab | TBD |
+| US07-AC05 | Open the guide on a phone and on a laptop. | Text and images display correctly on both. | Not recorded | - | Not run | Awwab | TBD |
+| US07-AC07 | In `#/admin/heritage`, try to publish a section without a source or reviewer, then with both. | Publishing is refused until a source and reviewer are entered; published content has been checked. | Not recorded | - | Not run (blocked by #93) | Awwab | TBD |
+
+## Defects and retesting
+
+| Defect | Related test | Severity | Owner | Fix commit | Retest result / evidence |
+| --- | --- | --- | --- | --- | --- |
+| None recorded yet. | | | | | |
+
+## Session outcome
+
+- Acceptance criteria: 8 passed by automated checks; 15 manual tests not run yet (3 of them blocked by the heritage content, #93).
+- Remaining risks and limitations: automated tests use a mocked database, so the live rate limit, admin-only access and saving after reload are only proven by the manual tests. The Sprint 2 code is on `feat/sprint2-booking-enquiries` and not yet merged to `main` or deployed to the live site.
+- Test-data cleanup result: automated checks created no live records. Cleanup of manual test enquiries to be recorded after the manual run.
+- Acceptance decision and reviewer: TBD; passing tests alone does not establish the full Definition of Done.
