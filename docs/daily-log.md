@@ -60,7 +60,6 @@ Git timestamps below identify when code was committed, not the start date of eve
 
 | Item | Next step | Status |
 | --- | --- | --- |
-| Stand-up evidence | Add actual meeting attendance and duration if available. | Not recorded |
 | Kanban and burndown/burnup | Maintain [Projects](https://github.com/users/phangsx25/projects/1) and [burndown](sprint-1/sprint1-burndown.md); points burn as story subtasks are closed. | All 26 story subtasks Done; burndown reached 0 on 18 November |
 | Testing and acceptance | Awwab runs the remaining acceptance tests: US02 [#60](https://github.com/phangsx25/ThenFrame_AppForge/issues/60), US03 [#52](https://github.com/phangsx25/ThenFrame_AppForge/issues/52), US04 [#61](https://github.com/phangsx25/ThenFrame_AppForge/issues/61); record results in the [test report](sprint-1/sprint1-test-report.md). | 9 criteria passed by automated checks; 12 manual tests pending |
 | User review and retrospective | User review held 17 November ([record](sprint-1/sprint1-user-review.md)); retrospective not yet recorded. | Review done; retrospective planned |
