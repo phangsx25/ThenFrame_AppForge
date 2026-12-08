@@ -103,7 +103,6 @@ Git timestamps below identify when code was committed, not the start date of eve
 
 | Item | Next step | Status |
 | --- | --- | --- |
-| Stand-up evidence | Add actual meeting attendance and duration if available. | Not recorded |
 | Kanban and burndown/burnup | Maintain [Projects](https://github.com/users/phangsx25/projects/1) and [burndown](sprint-2/sprint2-burndown.md); points burn as story subtasks are closed. | 8 of 15 subtasks Done; 6.2 of 19 points remaining on 8 December |
 | Testing and acceptance | Awwab runs the manual tests: US05 [#85](https://github.com/phangsx25/ThenFrame_AppForge/issues/85), US06 [#90](https://github.com/phangsx25/ThenFrame_AppForge/issues/90), US07 [#95](https://github.com/phangsx25/ThenFrame_AppForge/issues/95); record results in the [test report](sprint-2/sprint2-test-report.md). | 8 criteria passed by automated checks; 15 manual tests pending |
 | Merge and deploy | Merge `feat/sprint2-booking-enquiries` into main and deploy. | Not started |
