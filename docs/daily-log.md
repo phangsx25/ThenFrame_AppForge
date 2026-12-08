@@ -67,10 +67,47 @@ Git timestamps below identify when code was committed, not the start date of eve
 
 ## Sprint 2 — 19 November–9 December 2026
 
-No activity entries recorded yet.
+### Daily progress
 
-| Date | Focus | Work summary | Responsible person | Next action | Blockers / outstanding checks |
+Record who worked on what and the next action here. Responsible people follow the Sprint 2 subtask assignments; each Kanban task is an issue in this repository (see [Sprint 2 tasks](sprint-2/sprint2-user-story.md)). Keep test steps, results and retest evidence in the [Sprint 2 test report](sprint-2/sprint2-test-report.md).
+
+| Date (2026) | Focus | Work summary | Responsible person | Next action | Blockers / outstanding checks |
 | --- | --- | --- | --- | --- | --- |
+| 19 November | Sprint 2 Scope | Rename US05 and US06 after the studio follow-up: booking enquiry form, and enquiry list and status. | Phang, Naqyuddin | Present Sprint 1 on 20 November; turn the studio decisions into US05/US06 criteria. | Studio package list not yet provided. |
+| 20–22 November | No Development Activity | No development work recorded during this period. | — | Begin Sprint 2 planning. | — |
+| 23–26 November | Sprint 2 Planning | Plan the Sprint 2 scope (US05–US07, 19 points). The sprint end was moved to 9 December with the agreed holiday extension. | Munif, Ezz, Naqyuddin, Phang, Awwab | Refine the US05/US06 acceptance criteria. | Studio package list not yet provided. |
+| 27–29 November | Planning and Refinement 1 | Record proposed US05/US06 changes in [Refinement 1](sprint-2/sprint2-refinement.md#refinement-1--29-november-2026): save the enquiry first and then open WhatsApp, TF-0001 references, at most 3 enquiries per phone in 10 minutes, saved albums as the style choice, New → Booked → Completed / Declined, same-day clash warning, Drive link on delivery. | Phang | Build US05/US06 against the revised criteria. | Product Owner decisions pending. |
+| 1 December | Enquiry Form and Saved Albums | Save booking enquiries with reference numbers and build the enquiry form ([#81](https://github.com/phangsx25/ThenFrame_AppForge/issues/81), [#83](https://github.com/phangsx25/ThenFrame_AppForge/issues/83)); date pickers and a single Send on WhatsApp button. Customers save albums with a heart, see them on a new Saved albums page and tick them as style references ([#82](https://github.com/phangsx25/ThenFrame_AppForge/issues/82)). Allow Node.js 24 ([#79](https://github.com/phangsx25/ThenFrame_AppForge/pull/79)). | Munif, Ezz, Phang | Add packages and the admin enquiry list. | Package list not yet provided. |
+| 2 December | Home Page and Chat Button | Add a staggered photo strip to the home page and remove the portfolio button. Add a chat button that says the ThenFrame Assistant is coming soon (Sprint 3). | Phang | Combine the chat and Book now buttons. | — |
+| 4 December | Packages, Payments and Booking Management | Customers choose a service, package and add-ons and see an estimate; one event date per enquiry; the studio's WhatsApp number +60 11-3318 5988 ([#84](https://github.com/phangsx25/ThenFrame_AppForge/issues/84)). Admin booking dashboard with status tabs ([#86](https://github.com/phangsx25/ThenFrame_AppForge/issues/86)), payment and delivery forms ([#87](https://github.com/phangsx25/ThenFrame_AppForge/issues/87)), status flow and admin-only access ([#88](https://github.com/phangsx25/ThenFrame_AppForge/issues/88)), payment record and date clash checks ([#89](https://github.com/phangsx25/ThenFrame_AppForge/issues/89)). Match the studio's live site design; one floating chat/Book now button. | Munif, Ezz, Naqyuddin, Phang | Awwab tests US05 ([#85](https://github.com/phangsx25/ThenFrame_AppForge/issues/85)) and US06 ([#90](https://github.com/phangsx25/ThenFrame_AppForge/issues/90)). | — |
+| 4 December | Refinement 2 and Kanban Subtasks | Record [Refinement 2](sprint-2/sprint2-refinement.md) ([#80](https://github.com/phangsx25/ThenFrame_AppForge/pull/80)): Combo service, one event date, clash flag in the list, manual payment record, packages from the studio's package page. Renumber US08–US10 and add the AI enquiry message story ([#96](https://github.com/phangsx25/ThenFrame_AppForge/pull/96)); US09 set to Could ([#97](https://github.com/phangsx25/ThenFrame_AppForge/pull/97)). Create the 15 Sprint 2 subtasks (#81–#95) on the Kanban and close the 8 finished US05/US06 subtasks. | Phang | Keep the Kanban and burndown up to date. | Board updated in one batch; Product Owner decisions pending. |
+| 4 December | Heritage Guide | Build the public heritage guide page with topic tabs and its database table; a section can only be published with a source and the name of who checked it ([#94](https://github.com/phangsx25/ThenFrame_AppForge/issues/94)). Page design and layout: [#91](https://github.com/phangsx25/ThenFrame_AppForge/issues/91), [#92](https://github.com/phangsx25/ThenFrame_AppForge/issues/92). | Munif, Ezz | Naqyuddin researches the content and sources ([#93](https://github.com/phangsx25/ThenFrame_AppForge/issues/93)). | No heritage content yet. |
+| 8 December | Testing and Sprint Documents | Run the automated checks on the Sprint 2 branch: 122 tests, lint, build and audit pass. Prepare the Sprint 2 [test report](sprint-2/sprint2-test-report.md), [burndown](sprint-2/sprint2-burndown.md) and review/retrospective. | Phang | Awwab runs the 15 manual tests ([#85](https://github.com/phangsx25/ThenFrame_AppForge/issues/85), [#90](https://github.com/phangsx25/ThenFrame_AppForge/issues/90), [#95](https://github.com/phangsx25/ThenFrame_AppForge/issues/95)); merge the Sprint 2 branch to main. | Manual test results pending; Sprint 2 code not yet on the live site. |
+
+### Supporting references
+
+Git timestamps below identify when code was committed, not the start date of every activity above.
+
+| Activity | Supporting reference | Reference date / scope |
+| --- | --- | --- |
+| Sprint 2 scope | `c758411`, [Sprint 2 user stories](sprint-2/sprint2-user-story.md) | 19 November. |
+| Refinement | #80 (`b5c6f9a`), #96 (`2c38249`), #97 (`eafd80c`) | 4 December; Refinement 1 dated 29 November. |
+| Enquiry form and saved albums | `fcdab61`, `d57e591`, `5e68d9b`, `91d23d1`, `805fac3` | 1 December, branch `feat/sprint2-booking-enquiries`. |
+| Home page and chat button | `602312d`, `3365271` | 2 December. |
+| Packages, payments and booking management | `542abee`, `e83a6a0`, `1ba30c2`, `ee9e0d5`, `726eb78`, `9a7574d` | 4 December. |
+| Heritage guide | `10da6ec` | 4 December. |
+| Tooling | #79 (`2008e81`) | 30 November–2 December. |
+| Remaining verification | [VERIFICATION.md](VERIFICATION.md), [Sprint 2 test report](sprint-2/sprint2-test-report.md) | Manual acceptance checks outstanding. |
+
+### Follow-up
+
+| Item | Next step | Status |
+| --- | --- | --- |
+| Stand-up evidence | Add actual meeting attendance and duration if available. | Not recorded |
+| Kanban and burndown/burnup | Maintain [Projects](https://github.com/users/phangsx25/projects/1) and [burndown](sprint-2/sprint2-burndown.md); points burn as story subtasks are closed. | 8 of 15 subtasks Done; 6.2 of 19 points remaining on 8 December |
+| Testing and acceptance | Awwab runs the manual tests: US05 [#85](https://github.com/phangsx25/ThenFrame_AppForge/issues/85), US06 [#90](https://github.com/phangsx25/ThenFrame_AppForge/issues/90), US07 [#95](https://github.com/phangsx25/ThenFrame_AppForge/issues/95); record results in the [test report](sprint-2/sprint2-test-report.md). | 8 criteria passed by automated checks; 15 manual tests pending |
+| Merge and deploy | Merge `feat/sprint2-booking-enquiries` into main and deploy. | Not started |
+| User review and retrospective | Sprint 2 review and retrospective on 9 December. | Planned |
 
 ## Sprint 3 — 10–23 December 2026
 
