@@ -12,7 +12,12 @@ import {
 } from "../lib/site";
 import { listCollections } from "../lib/gallery";
 import { useSavedAlbumDetails } from "../lib/useSavedAlbumDetails";
-import { enquiryValues, submitEnquiry } from "../lib/enquiries";
+import {
+  DATE_TAKEN_MESSAGE,
+  enquiryValues,
+  listBookedDates,
+  submitEnquiry,
+} from "../lib/enquiries";
 import { ADD_ONS, formatPrice, packageChoice, packageGroups, serviceFor } from "../lib/packages";
 import { readSavedAlbums, toggleSavedAlbum, useSavedAlbums } from "../lib/savedAlbums";
 
@@ -219,6 +224,17 @@ export function ContactPage({ client, auth, preselectId = null }) {
   const [sent, setSent] = useState(null); // { reference, url }
   const saved = useSavedAlbums();
   const [addOns, setAddOns] = useState([]);
+  const [bookedDates, setBookedDates] = useState([]);
+  const dateTaken = Boolean(form.date) && bookedDates.includes(form.date);
+
+  useEffect(() => {
+    if (!client) return;
+    let alive = true;
+    listBookedDates(client).then((dates) => alive && setBookedDates(dates));
+    return () => {
+      alive = false;
+    };
+  }, [client]);
 
   // Coming from "I like this style": save and tick that album.
   useEffect(() => {
@@ -260,6 +276,10 @@ export function ContactPage({ client, auth, preselectId = null }) {
       setError(e.message);
       return;
     }
+    if (dateTaken) {
+      setError(DATE_TAKEN_MESSAGE);
+      return;
+    }
     const albums = saved.filter((a) => chosen.includes(a.id));
     const choice = packageChoice(form, addOns);
     const tab = window.open("", "_blank");
@@ -275,6 +295,12 @@ export function ContactPage({ client, auth, preselectId = null }) {
       go(url);
     } catch (e) {
       tab?.close();
+      // Someone booked this date a moment ago: no WhatsApp fallback.
+      if (/already booked/i.test(e.message || "")) {
+        setBookedDates((dates) => [...dates, form.date]);
+        setError(DATE_TAKEN_MESSAGE);
+        return;
+      }
       setError(
         `${e.message || "Your enquiry could not be saved."} You can still send it on WhatsApp below.`,
       );
@@ -390,7 +416,14 @@ export function ContactPage({ client, auth, preselectId = null }) {
                   value={form.date}
                   onChange={change}
                   required
+                  aria-invalid={dateTaken || undefined}
+                  aria-describedby={dateTaken ? "date-taken" : undefined}
                 />
+                {dateTaken && (
+                  <small id="date-taken" className="tf-field-error" role="alert">
+                    {DATE_TAKEN_MESSAGE}
+                  </small>
+                )}
                 <small className="tf-field-hint">
                   Celebrating over more than one day? Choose the first day and
                   list the other dates in your message.
@@ -438,7 +471,7 @@ export function ContactPage({ client, auth, preselectId = null }) {
                 </a>
               )}
               <div className="tf-form-actions">
-                <button className="tf-pill" type="submit" disabled={busy}>
+                <button className="tf-pill" type="submit" disabled={busy || dateTaken}>
                   <Icon name="whatsapp" size={18} />
                   {busy ? "Saving your enquiry…" : "Send on WhatsApp"}
                 </button>

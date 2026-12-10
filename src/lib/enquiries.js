@@ -76,6 +76,23 @@ export async function submitEnquiry(client, form, albumIds = [], addOnIds = []) 
   );
 }
 
+// Dates the studio has already booked (from today on), e.g. ["2027-02-20"].
+// Customers cannot read enquiries, so the booked_dates database function
+// returns only the dates. If it fails the form still works; the database
+// refuses a booked date anyway.
+export async function listBookedDates(client) {
+  try {
+    const { data, error } = await client.rpc("booked_dates");
+    if (error) return [];
+    return (data || []).map((row) => (typeof row === "string" ? row : row.day));
+  } catch {
+    return [];
+  }
+}
+
+export const DATE_TAKEN_MESSAGE =
+  "This date is already booked. Please choose another date.";
+
 export async function listEnquiries(client) {
   return required(
     await client

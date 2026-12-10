@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   enquiryValues,
+  listBookedDates,
   paymentPatch,
   paymentSummary,
   requestedDate,
@@ -183,5 +184,20 @@ describe("booking payments (US06)", () => {
     });
     expect(paymentSummary({ total_price: 3500, deposit_paid: 1000, payment_status: "paid" }).balance).toBe(0);
     expect(paymentSummary({ total_price: 3500, deposit_paid: 0, payment_status: "unpaid" }).balance).toBe(3500);
+  });
+});
+
+describe("listBookedDates", () => {
+  it("returns the booked days from the database function", async () => {
+    const client = { rpc: vi.fn().mockResolvedValue({ data: [{ day: "2027-02-20" }, "2027-01-16"], error: null }) };
+    expect(await listBookedDates(client)).toEqual(["2027-02-20", "2027-01-16"]);
+    expect(client.rpc).toHaveBeenCalledWith("booked_dates");
+  });
+
+  it("returns no dates when the lookup fails", async () => {
+    const failing = { rpc: vi.fn().mockResolvedValue({ data: null, error: new Error("x") }) };
+    expect(await listBookedDates(failing)).toEqual([]);
+    const throwing = { rpc: vi.fn().mockRejectedValue(new Error("offline")) };
+    expect(await listBookedDates(throwing)).toEqual([]);
   });
 });
