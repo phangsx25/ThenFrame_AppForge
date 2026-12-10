@@ -1,20 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="510" viewBox="0 0 1020 510" role="img" aria-labelledby="title desc" xmlns:c2pa="http://c2pa.org/manifest">
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="510" viewBox="0 0 1020 510" role="img" aria-labelledby="title desc">
 <title id="title">ThenFrame Sprint 2 Burndown</title>
-<desc id="desc">19 story points across US05 to US07, burned as subtasks close. Dashed ideal line is a calendar-day reference.</desc>
+<desc id="desc">21 story points across US05 to US08, burned as subtasks close. Dashed ideal line is a calendar-day reference.</desc>
 <rect width="1020" height="510" rx="16" fill="#fffaf8"/>
 <g font-family="Arial, sans-serif" fill="#35262c">
 <text x="45" y="42" font-size="25" font-weight="bold">ThenFrame / Sprint 2 Burndown</text>
-<text x="45" y="68" font-size="14">19 Nov–9 Dec 2026 · 19 points · 15 subtasks · Kuala Lumpur time</text>
-<line x1="85" y1="370" x2="925" y2="370" stroke="#e7dddf"/>
-<text x="69" y="375" font-size="13" text-anchor="end">0</text>
-<line x1="85" y1="315.2631578947368" x2="925" y2="315.2631578947368" stroke="#e7dddf"/>
-<text x="69" y="320.2631578947368" font-size="13" text-anchor="end">4</text>
-<line x1="85" y1="260.5263157894737" x2="925" y2="260.5263157894737" stroke="#e7dddf"/>
-<text x="69" y="265.5263157894737" font-size="13" text-anchor="end">8</text>
-<line x1="85" y1="205.78947368421055" x2="925" y2="205.78947368421055" stroke="#e7dddf"/>
-<text x="69" y="210.78947368421055" font-size="13" text-anchor="end">12</text>
-<line x1="85" y1="151.05263157894737" x2="925" y2="151.05263157894737" stroke="#e7dddf"/>
-<text x="69" y="156.05263157894737" font-size="13" text-anchor="end">16</text>
+<text x="45" y="68" font-size="14">19 Nov–9 Dec 2026 · 21 points · 17 subtasks · Kuala Lumpur time</text>
+<line x1="85" y1="370.00" x2="925" y2="370.00" stroke="#e7dddf"/>
+<text x="69" y="375.00" font-size="13" text-anchor="end">0</text>
+<line x1="85" y1="320.48" x2="925" y2="320.48" stroke="#e7dddf"/>
+<text x="69" y="325.48" font-size="13" text-anchor="end">4</text>
+<line x1="85" y1="270.95" x2="925" y2="270.95" stroke="#e7dddf"/>
+<text x="69" y="275.95" font-size="13" text-anchor="end">8</text>
+<line x1="85" y1="221.43" x2="925" y2="221.43" stroke="#e7dddf"/>
+<text x="69" y="226.43" font-size="13" text-anchor="end">12</text>
+<line x1="85" y1="171.90" x2="925" y2="171.90" stroke="#e7dddf"/>
+<text x="69" y="176.90" font-size="13" text-anchor="end">16</text>
+<line x1="85" y1="122.38" x2="925" y2="122.38" stroke="#e7dddf"/>
+<text x="69" y="127.38" font-size="13" text-anchor="end">20</text>
 <text x="85" y="396" font-size="12" text-anchor="middle">19 Nov</text>
 <text x="169" y="396" font-size="12" text-anchor="middle">21 Nov</text>
 <text x="253" y="396" font-size="12" text-anchor="middle">23 Nov</text>
@@ -27,38 +29,38 @@
 <text x="841" y="396" font-size="12" text-anchor="middle">07 Dec</text>
 <text x="925" y="396" font-size="12" text-anchor="middle">09 Dec</text>
 <text x="22" y="258" font-size="13" transform="rotate(-90 22 258)">Remaining story points</text>
-<line x1="85" y1="110" x2="925" y2="370" stroke="#9a9fa8" stroke-width="2.5" stroke-dasharray="8 6"/>
-<polyline points="85,110 127,110 169,110 211,110 253,110 295,110 337,110 379,110 421,110 463,110 505,110 547,110 589,110 631,110 673,110 715,285.1578947368421 757,285.1578947368421 799,285.1578947368421 841,285.1578947368421 883,285.1578947368421 925,285.1578947368421 967,318.0" fill="none" stroke="#852d4d" stroke-width="3"/>
-<circle cx="85" cy="110" r="5" fill="#852d4d"><title>2026-11-19: 19 points remaining, 0/15 subtasks closed</title></circle>
-<circle cx="127" cy="110" r="5" fill="#852d4d"><title>2026-11-20: 19 points remaining, 0/15 subtasks closed</title></circle>
-<circle cx="169" cy="110" r="5" fill="#852d4d"><title>2026-11-21: 19 points remaining, 0/15 subtasks closed</title></circle>
-<circle cx="211" cy="110" r="5" fill="#852d4d"><title>2026-11-22: 19 points remaining, 0/15 subtasks closed</title></circle>
-<circle cx="253" cy="110" r="5" fill="#852d4d"><title>2026-11-23: 19 points remaining, 0/15 subtasks closed</title></circle>
-<circle cx="295" cy="110" r="5" fill="#852d4d"><title>2026-11-24: 19 points remaining, 0/15 subtasks closed</title></circle>
-<circle cx="337" cy="110" r="5" fill="#852d4d"><title>2026-11-25: 19 points remaining, 0/15 subtasks closed</title></circle>
-<circle cx="379" cy="110" r="5" fill="#852d4d"><title>2026-11-26: 19 points remaining, 0/15 subtasks closed</title></circle>
-<circle cx="421" cy="110" r="5" fill="#852d4d"><title>2026-11-27: 19 points remaining, 0/15 subtasks closed</title></circle>
-<circle cx="463" cy="110" r="5" fill="#852d4d"><title>2026-11-28: 19 points remaining, 0/15 subtasks closed</title></circle>
-<circle cx="505" cy="110" r="5" fill="#852d4d"><title>2026-11-29: 19 points remaining, 0/15 subtasks closed</title></circle>
-<circle cx="547" cy="110" r="5" fill="#852d4d"><title>2026-11-30: 19 points remaining, 0/15 subtasks closed</title></circle>
-<circle cx="589" cy="110" r="5" fill="#852d4d"><title>2026-12-01: 19 points remaining, 0/15 subtasks closed</title></circle>
-<circle cx="631" cy="110" r="5" fill="#852d4d"><title>2026-12-02: 19 points remaining, 0/15 subtasks closed</title></circle>
-<circle cx="673" cy="110" r="5" fill="#852d4d"><title>2026-12-03: 19 points remaining, 0/15 subtasks closed</title></circle>
-<circle cx="715" cy="285.1578947368421" r="5" fill="#852d4d"><title>2026-12-04: 6.2 points remaining, 8/15 subtasks closed</title></circle>
-<circle cx="757" cy="285.1578947368421" r="5" fill="#852d4d"><title>2026-12-05: 6.2 points remaining, 8/15 subtasks closed</title></circle>
-<circle cx="799" cy="285.1578947368421" r="5" fill="#852d4d"><title>2026-12-06: 6.2 points remaining, 8/15 subtasks closed</title></circle>
-<circle cx="841" cy="285.1578947368421" r="5" fill="#852d4d"><title>2026-12-07: 6.2 points remaining, 8/15 subtasks closed</title></circle>
-<circle cx="883" cy="285.1578947368421" r="5" fill="#852d4d"><title>2026-12-08: 6.2 points remaining, 8/15 subtasks closed</title></circle>
-<circle cx="925" cy="285.1578947368421" r="5" fill="#852d4d"><title>2026-12-09: 6.2 points remaining, 8/15 subtasks closed</title></circle>
-<circle cx="967" cy="318.0" r="5" fill="#852d4d" stroke="#fffaf8" stroke-width="1.5"><title>2026-12-10: 3.8 points remaining, 12/15 subtasks closed (after the planned end)</title></circle>
+<line x1="85" y1="110.00" x2="925" y2="370" stroke="#9a9fa8" stroke-width="2.5" stroke-dasharray="8 6"/>
+<polyline points="85,110.00 127,110.00 169,110.00 211,110.00 253,110.00 295,110.00 337,110.00 379,110.00 421,110.00 463,110.00 505,110.00 547,110.00 589,110.00 631,110.00 673,110.00 715,268.48 757,268.48 799,268.48 841,268.48 883,268.48 925,268.48 967,310.57" fill="none" stroke="#852d4d" stroke-width="3"/>
+<circle cx="85" cy="110.00" r="5" fill="#852d4d"><title>2026-11-19: 21 points remaining, 0/17 subtasks closed</title></circle>
+<circle cx="127" cy="110.00" r="5" fill="#852d4d"><title>2026-11-20: 21 points remaining, 0/17 subtasks closed</title></circle>
+<circle cx="169" cy="110.00" r="5" fill="#852d4d"><title>2026-11-21: 21 points remaining, 0/17 subtasks closed</title></circle>
+<circle cx="211" cy="110.00" r="5" fill="#852d4d"><title>2026-11-22: 21 points remaining, 0/17 subtasks closed</title></circle>
+<circle cx="253" cy="110.00" r="5" fill="#852d4d"><title>2026-11-23: 21 points remaining, 0/17 subtasks closed</title></circle>
+<circle cx="295" cy="110.00" r="5" fill="#852d4d"><title>2026-11-24: 21 points remaining, 0/17 subtasks closed</title></circle>
+<circle cx="337" cy="110.00" r="5" fill="#852d4d"><title>2026-11-25: 21 points remaining, 0/17 subtasks closed</title></circle>
+<circle cx="379" cy="110.00" r="5" fill="#852d4d"><title>2026-11-26: 21 points remaining, 0/17 subtasks closed</title></circle>
+<circle cx="421" cy="110.00" r="5" fill="#852d4d"><title>2026-11-27: 21 points remaining, 0/17 subtasks closed</title></circle>
+<circle cx="463" cy="110.00" r="5" fill="#852d4d"><title>2026-11-28: 21 points remaining, 0/17 subtasks closed</title></circle>
+<circle cx="505" cy="110.00" r="5" fill="#852d4d"><title>2026-11-29: 21 points remaining, 0/17 subtasks closed</title></circle>
+<circle cx="547" cy="110.00" r="5" fill="#852d4d"><title>2026-11-30: 21 points remaining, 0/17 subtasks closed</title></circle>
+<circle cx="589" cy="110.00" r="5" fill="#852d4d"><title>2026-12-01: 21 points remaining, 0/17 subtasks closed</title></circle>
+<circle cx="631" cy="110.00" r="5" fill="#852d4d"><title>2026-12-02: 21 points remaining, 0/17 subtasks closed</title></circle>
+<circle cx="673" cy="110.00" r="5" fill="#852d4d"><title>2026-12-03: 21 points remaining, 0/17 subtasks closed</title></circle>
+<circle cx="715" cy="268.48" r="5" fill="#852d4d"><title>2026-12-04: 8.2 points remaining, 8/17 subtasks closed</title></circle>
+<circle cx="757" cy="268.48" r="5" fill="#852d4d"><title>2026-12-05: 8.2 points remaining, 8/17 subtasks closed</title></circle>
+<circle cx="799" cy="268.48" r="5" fill="#852d4d"><title>2026-12-06: 8.2 points remaining, 8/17 subtasks closed</title></circle>
+<circle cx="841" cy="268.48" r="5" fill="#852d4d"><title>2026-12-07: 8.2 points remaining, 8/17 subtasks closed</title></circle>
+<circle cx="883" cy="268.48" r="5" fill="#852d4d"><title>2026-12-08: 8.2 points remaining, 8/17 subtasks closed</title></circle>
+<circle cx="925" cy="268.48" r="5" fill="#852d4d"><title>2026-12-09: 8.2 points remaining, 8/17 subtasks closed</title></circle>
+<circle cx="967" cy="310.57" r="5" fill="#852d4d" stroke="#fffaf8" stroke-width="1.5"><title>2026-12-10: 4.8 points remaining, 13/17 subtasks closed (after the planned end)</title></circle>
 <line x1="925" y1="100" x2="925" y2="370" stroke="#b9a9ae" stroke-width="1.5" stroke-dasharray="3 4"/>
 <text x="925" y="94" font-size="11" text-anchor="middle" fill="#756770">planned end</text>
 <text x="967" y="396" font-size="12" text-anchor="middle">10 Dec</text>
-<text x="955" y="344" font-size="14" text-anchor="end" fill="#852d4d">3.8 remaining</text>
+<text x="955" y="341" font-size="14" text-anchor="end" fill="#852d4d">4.8 remaining</text>
 <line x1="85" y1="432" x2="125" y2="432" stroke="#9a9fa8" stroke-width="2.5" stroke-dasharray="8 6"/>
 <text x="135" y="437" font-size="13">Ideal (calendar days; includes weekends/holiday)</text>
 <circle cx="525" cy="432" r="5" fill="#852d4d"/>
 <text x="540" y="437" font-size="13">Actual (subtask close dates)</text>
-<text x="85" y="470" font-size="13">Each story's points are split evenly across its subtasks. 8 subtasks closed on 4 Dec; 4 US07 subtasks closed on 10 Dec, after the planned end.</text>
+<text x="85" y="470" font-size="13">Each story's points are split evenly across its subtasks. 8 subtasks closed on 4 Dec; 4 US07 and 1 US08 subtasks closed on 10 Dec, after the planned end.</text>
 <text x="85" y="490" font-size="12" fill="#756770">Latest observation: 2026-12-10 (Kuala Lumpur)</text>
 </g></svg>
