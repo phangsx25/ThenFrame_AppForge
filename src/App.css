@@ -4642,10 +4642,25 @@ a.tf-strip-frame {
   color: #c9bcbd;
   cursor: not-allowed;
 }
+.tf-datepicker-day {
+  position: relative;
+}
+.tf-datepicker-day:disabled {
+  opacity: 1;
+}
 .tf-datepicker-day.is-booked {
   background: #ece7e7;
-  color: #a89a9b;
-  text-decoration: line-through;
+  color: #8f7f81;
+}
+/* A diagonal line across each booked day. */
+.tf-datepicker-day.is-booked::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 18%;
+  right: 18%;
+  border-top: 1.5px solid #8f7f81;
+  transform: rotate(-35deg);
 }
 .tf-datepicker-note {
   display: flex;
@@ -4656,7 +4671,17 @@ a.tf-strip-frame {
   font: 12px var(--sans);
 }
 .tf-datepicker-key {
-  width: 14px;
-  height: 14px;
+  position: relative;
+  width: 16px;
+  height: 16px;
   background: #ece7e7;
+}
+.tf-datepicker-key::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  right: 2px;
+  border-top: 1.5px solid #8f7f81;
+  transform: rotate(-35deg);
 }
