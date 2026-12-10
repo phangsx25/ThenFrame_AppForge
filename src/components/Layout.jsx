@@ -160,7 +160,7 @@ export function Workspace({
             Your studio, in focus.
             <span>Defining Timeless Moments</span>
           </p>
-          <a href="#/portfolio">
+          <a href="#/">
             <Icon name="arrow" size={17} />
             Back to website
           </a>
