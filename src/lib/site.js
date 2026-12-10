@@ -4,8 +4,12 @@ export const INSTAGRAM_HANDLE = "@thenframe_";
 // The studio's WhatsApp number. For testing, set VITE_WHATSAPP_NUMBER (digits
 // with country code, e.g. 60123456789) in .env.local; it is never committed.
 export const STUDIO_WHATSAPP_NUMBER = "601133185988";
+// TEMPORARY for Sprint 2 manual testing (10 Dec 2026): enquiries go to the
+// tester's WhatsApp instead of the studio. Set back to null after testing.
+const TEST_WHATSAPP_NUMBER = "60189796626";
 const WHATSAPP_NUMBER =
   String(import.meta.env.VITE_WHATSAPP_NUMBER || "").replace(/\D/g, "") ||
+  TEST_WHATSAPP_NUMBER ||
   STUDIO_WHATSAPP_NUMBER;
 export const WHATSAPP_DISPLAY =
   WHATSAPP_NUMBER === STUDIO_WHATSAPP_NUMBER ? "+60 11-3318 5988" : `+${WHATSAPP_NUMBER}`;
