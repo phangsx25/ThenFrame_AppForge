@@ -88,7 +88,8 @@ export default function AccountSettings({ auth, client }) {
       setMessage("Your password has been changed.");
     });
   }
-  function navigate() {
+  function navigate(section) {
+    sessionStorage.setItem("tf-admin-section", section);
     window.location.hash = "/admin";
   }
   return (

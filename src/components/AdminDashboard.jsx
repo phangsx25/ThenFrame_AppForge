@@ -122,7 +122,11 @@ function VisibilityPill({ visibility }) {
 }
 
 export default function AdminDashboard({ auth, client }) {
-  const [section, setSection] = useState("Overview"),
+  const [section, setSection] = useState(() => {
+      const chosen = sessionStorage.getItem("tf-admin-section");
+      sessionStorage.removeItem("tf-admin-section");
+      return chosen === "Portfolio" ? chosen : "Overview";
+    }),
     [collections, setCollections] = useState([]),
     [selected, setSelected] = useState(null);
   const [photos, setPhotos] = useState([]),
@@ -270,7 +274,7 @@ export default function AdminDashboard({ auth, client }) {
   };
   // While a collection is open, a file dropped just outside the box would
   // make the browser open the image and leave the dashboard. Ignore those.
-  const uploadOpen = section === "Gallery management" && Boolean(selected);
+  const uploadOpen = section === "Portfolio" && Boolean(selected);
   useEffect(() => {
     if (!uploadOpen) return;
     const ignore = (event) => {
@@ -308,7 +312,7 @@ export default function AdminDashboard({ auth, client }) {
     replaceChosen([]);
     setUploadNotice(null);
     setSelected(collection);
-    setSection("Gallery management");
+    setSection("Portfolio");
     await run(() => loadPhotos(collection.id));
   }
   async function save(event) {
@@ -319,7 +323,7 @@ export default function AdminDashboard({ auth, client }) {
       setEditor(null);
       await refreshCollections();
       setSelected(saved);
-      setSection("Gallery management");
+      setSection("Portfolio");
       await loadPhotos(saved.id);
     }, "Collection saved.");
   }
@@ -385,7 +389,7 @@ export default function AdminDashboard({ auth, client }) {
     <Workspace auth={auth} admin active={section} onSection={setSection}>
       <div className="dashboard-heading">
         <div>
-          <h1>{overview ? "Welcome to ThenFrame Studio" : "Gallery management"}</h1>
+          <h1>{overview ? "Welcome to ThenFrame Studio" : "Portfolio"}</h1>
           <p>
             {overview
               ? "What needs your attention today: enquiries, shoots and payments."
@@ -404,7 +408,6 @@ export default function AdminDashboard({ auth, client }) {
           client={client}
           collections={collections}
           collectionsLoading={loading}
-          onGallery={() => setSection("Gallery management")}
         />
       )}
       {!overview && (

@@ -7,7 +7,7 @@ const two = (n) => String(n).padStart(2, "0");
 
 // The studio's main dashboard: bookings first, then the portfolio and the
 // heritage guide at a glance.
-export default function AdminOverview({ client, collections, collectionsLoading, onGallery }) {
+export default function AdminOverview({ client, collections, collectionsLoading }) {
   const [enquiries, setEnquiries] = useState([]),
     [heritage, setHeritage] = useState(null),
     [loading, setLoading] = useState(true),
@@ -143,28 +143,6 @@ export default function AdminOverview({ client, collections, collectionsLoading,
         </div>
 
         <aside>
-          <section className="dashboard-card">
-            <h2>Quick actions</h2>
-            <div className="overview-actions">
-              <a href="#/booking">
-                <Icon name="grid" size={16} />
-                Manage bookings
-              </a>
-              <button type="button" onClick={onGallery}>
-                <Icon name="photo" size={16} />
-                Manage gallery
-              </button>
-              <a href="#/heritage">
-                <Icon name="eye" size={16} />
-                View heritage guide
-              </a>
-              <a href="#/">
-                <Icon name="arrow" size={16} />
-                View website
-              </a>
-            </div>
-          </section>
-
           <section className="dashboard-card">
             <h2>Portfolio</h2>
             <dl className="overview-facts">

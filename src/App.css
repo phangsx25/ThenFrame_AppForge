@@ -4392,31 +4392,6 @@ a.tf-strip-frame {
   margin: 0;
   color: var(--muted);
 }
-.overview-actions {
-  display: grid;
-  gap: 8px;
-  margin-top: 14px;
-}
-.overview-actions a,
-.overview-actions button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 11px 14px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--white);
-  color: var(--wine-dark);
-  font: 600 13px/1.2 var(--sans);
-  text-decoration: none;
-  text-align: left;
-  cursor: pointer;
-}
-.overview-actions a:hover,
-.overview-actions button:hover {
-  background: var(--rose);
-}
 .overview-facts {
   margin: 14px 0 0;
 }

@@ -369,8 +369,8 @@ dialog.photo-dialog{width:min(1100px,100vw - 36px)}
 .site-header :focus-visible,.site-menu :focus-visible,.tf-dark :focus-visible,.tf-hero :focus-visible,.tf-footer :focus-visible{outline-color:currentColor}
 .site-menu{z-index:1;background:var(--blush);color:var(--wine-dark);opacity:0;visibility:hidden;flex-direction:column;align-items:center;gap:44px;padding:110px 24px 48px;transition:opacity .3s,visibility 0s linear .3s;display:flex;position:fixed;inset:0;overflow-y:auto}
 .menu-open .site-menu{opacity:1;visibility:visible;transition:opacity .3s}
-.site-menu ul{text-align:center;gap:clamp(16px,3.2vh,30px);margin:auto 0 0;padding:0;list-style:none;display:grid}
-.site-menu ul a{color:var(--wine-dark);font:italic 400 clamp(30px, 4vw, 44px) / 1.2 var(--script);letter-spacing:.01em}
+.site-menu ul{text-align:center;gap:clamp(10px,2.2vh,20px);margin:auto 0 0;padding:0;list-style:none;display:grid}
+.site-menu ul a{color:var(--wine-dark);font:italic 400 clamp(24px, 3vw, 34px) / 1.2 var(--script);letter-spacing:.01em}
 .site-menu-extra{flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 30px;margin-bottom:auto;display:flex}
 .site-menu-extra a:not(.tf-pill){min-height:44px;color:var(--wine-dark);font:15px var(--serif);letter-spacing:.12em;align-items:center;gap:8px;display:inline-flex}
 .tf-pill{background:var(--wine-dark);min-height:54px;color:var(--cream);font:15px / 1.4 var(--serif);letter-spacing:var(--track);text-align:center;text-transform:uppercase;border-radius:999px;justify-content:center;align-items:center;padding:14px 44px;transition:background .2s;display:inline-flex}

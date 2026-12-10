@@ -150,7 +150,9 @@ export default function App({ client = supabase }) {
             auth={auth}
             admin
             active={route === "/admin/heritage" ? "Heritage" : "Booking"}
-            onSection={() => {
+            onSection={(section) => {
+              // Open the admin page on the section chosen in the sidebar.
+              sessionStorage.setItem("tf-admin-section", section);
               window.location.hash = "/admin";
             }}
           >

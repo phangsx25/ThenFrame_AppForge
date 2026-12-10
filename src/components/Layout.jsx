@@ -126,40 +126,34 @@ export function Workspace({
       setBusy(false);
     }
   }
-  const items = [
-    ["Overview", "grid"],
-    ["Gallery management", "photo"],
-  ];
   return (
     <div className={`workspace${admin ? " admin-workspace" : ""}`}>
       <aside className="sidebar">
         <Wordmark light />
         <p className="eyebrow">STUDIO MANAGEMENT</p>
         <nav aria-label="Studio navigation">
-          {items.map(([label, icon]) => (
-            <button
-              key={label}
-              className={active === label ? "active" : ""}
-              onClick={() => onSection(label)}
-            >
-              <Icon name={icon} size={18} />
-              {label}
-            </button>
-          ))}
-          <a
-            className={active === "Heritage" ? "active" : ""}
-            href="#/admin/heritage"
-          >
-            <Icon name="photo" size={18} />
-            Heritage
-          </a>
-          <a
-            className={active === "Booking" ? "active" : ""}
-            href="#/booking"
-          >
-            <Icon name="grid" size={18} />
-            Booking
-          </a>
+          {[
+            ["Overview", "grid", null],
+            ["Booking", "grid", "#/booking"],
+            ["Portfolio", "photo", null],
+            ["Heritage", "photo", "#/admin/heritage"],
+          ].map(([label, icon, href]) =>
+            href ? (
+              <a key={label} className={active === label ? "active" : ""} href={href}>
+                <Icon name={icon} size={18} />
+                {label}
+              </a>
+            ) : (
+              <button
+                key={label}
+                className={active === label ? "active" : ""}
+                onClick={() => onSection(label)}
+              >
+                <Icon name={icon} size={18} />
+                {label}
+              </button>
+            ),
+          )}
         </nav>
         <div className="sidebar-bottom">
           <p className="sidebar-note">
