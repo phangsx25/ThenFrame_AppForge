@@ -14,10 +14,10 @@ Each story's points are split evenly across its subtasks. When a subtask issue i
 | --- | --- | --- | --- | --- |
 | US05 | 8 | Review / Test | 4/5 | 6.4 |
 | US06 | 8 | Review / Test | 4/5 | 6.4 |
-| US07 | 3 | In progress | 3/5 | 1.8 |
-| **Total** | **19** | | **11/15** | **14.6** |
+| US07 | 3 | In progress | 4/5 | 2.4 |
+| **Total** | **19** | | **12/15** | **15.2** |
 
-**Remaining: 4.4 points.** Still open: the three QA test subtasks (#85, #90, #95, Awwab) and heritage content sources (#93, Naqyuddin).
+**Remaining: 3.8 points.** Still open: the three QA test subtasks (#85, #90, #95, Awwab).
 
 ## Daily values
 
@@ -44,8 +44,8 @@ Each story's points are split evenly across its subtasks. When a subtask issue i
 | 2026-12-07 | 8/15 | 12.8 | 6.2 |
 | 2026-12-08 | 8/15 | 12.8 | 6.2 |
 | 2026-12-09 | 8/15 | 12.8 | 6.2 |
-| 2026-12-10 (after planned end) | 11/15 | 14.6 | 4.4 |
+| 2026-12-10 (after planned end) | 12/15 | 15.2 | 3.8 |
 
 Values come from the dates subtasks were closed on GitHub, so they show when the board was updated, which can be later than when the work was done. The Sprint 2 subtasks (#81–#95) were created on 4 December and the eight finished US05/US06 subtasks were closed the same afternoon, although their code was committed from 1 December. The dashed ideal line declines linearly from 19 to 0 over calendar days, including weekends and the holiday; it is a reference, not reported work.
 
-On 10 December, the day after the planned end, three US07 subtasks were closed: #91 heritage page design (Munif), #92 heritage sections and responsive layout (Ezz) and #94 heritage data and public route (phangsx25). They are shown after the dotted "planned end" line rather than moved into the sprint window.
+On 10 December, the day after the planned end, four US07 subtasks were closed: #91 heritage page design (Munif), #92 heritage sections and responsive layout (Ezz), #93 heritage content research and sources (Naqyuddin) and #94 heritage data and public route (phangsx25). They are shown after the dotted "planned end" line rather than moved into the sprint window.
