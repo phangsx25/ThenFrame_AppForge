@@ -7,14 +7,19 @@ const required = (result) => {
   return result.data;
 };
 
-export async function listHeritage(client) {
+export async function listHeritage(client, { includeDrafts = false } = {}) {
+  let query = client
+    .from("heritage_sections")
+    .select(
+      "id, category, title, summary, body, image_url, sort_order, source, reviewed_by, reviewed_at, published"
+    );
+
+  if (!includeDrafts) {
+    query = query.eq("published", true);
+  }
+
   return required(
-    await client
-      .from("heritage_sections")
-      .select("id, category, title, summary, body, image_url, sort_order, source, reviewed_by, reviewed_at")
-      .eq("published", true)
-      .order("category")
-      .order("sort_order"),
+    await query.order("category").order("sort_order")
   );
 }
 

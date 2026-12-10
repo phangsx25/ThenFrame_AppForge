@@ -4294,3 +4294,9 @@ a.tf-strip-frame {
   border-color: var(--wine-dark);
   color: var(--cream);
 }
+
+@media (max-width: 640px) {
+  .tf-heritage-grid {
+    grid-template-columns: 1fr;
+  }
+}
