@@ -211,6 +211,11 @@ export default function BookingPage({ client }) {
       </div>
       <div className="stat-grid stat-grid-money">
         <article>
+          <span>Total revenue</span>
+          <strong>{loading ? "—" : formatRM(counts.received + counts.balance)}</strong>
+          <small>Value of booked and completed shoots</small>
+        </article>
+        <article>
           <span>Payments received</span>
           <strong>{loading ? "—" : formatRM(counts.received)}</strong>
           <small>Deposits and full payments for bookings</small>
