@@ -4278,10 +4278,6 @@ a.tf-strip-frame {
   color: var(--wine-dark);
   font-size: 17px;
 }
-.tf-heritage-copy .tf-heritage-source {
-  font: 12px / 1.5 var(--sans);
-  letter-spacing: 0.02em;
-}
 .tf-heritage-tabs {
   margin-top: 8px;
 }

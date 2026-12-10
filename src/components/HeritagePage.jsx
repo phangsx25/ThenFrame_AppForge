@@ -1,14 +1,10 @@
 import { useEffect, useState } from "react";
 import { Header } from "./Layout";
-import { Footer, Notice, PhotoSlot } from "./UI";
+import { Footer, Icon, Notice, PhotoSlot } from "./UI";
 import { HERITAGE_CATEGORIES, groupHeritage, listHeritage } from "../lib/heritage";
 
 // Studio photograph still pending. Set to an image URL to replace the banner.
 const HERITAGE_HERO_IMAGE = null;
-
-function reviewedOn(value) {
-  return new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-}
 
 // US07: public guide to traditional Malay wedding customs and attire. Only
 // sections an admin has checked and published are shown.
@@ -74,7 +70,22 @@ export function HeritagePage({ client, auth }) {
           <div className="page-width">
             <Notice error>{error}</Notice>
           </div>
-        ) : !groups.length ? null : (
+        ) : !groups.length ? (
+          // AC6: say so when nothing is published, or when the chosen topic is empty.
+          <div className="page-width">
+            <div className="empty-state" role="status">
+              <Icon name="photo" size={30} />
+              <h3>
+                {sections.length ? "Nothing in this topic yet." : "These stories are still being written."}
+              </h3>
+              <p>
+                {sections.length
+                  ? "Choose another topic to keep reading."
+                  : "The studio is preparing the heritage guide and checking each tradition. Come back soon."}
+              </p>
+            </div>
+          </div>
+        ) : (
           <div className="tf-heritage-body">
             {groups.map((g, gi) => (
               <section key={g.category} className="page-width tf-pk-section">
@@ -90,10 +101,6 @@ export function HeritagePage({ client, auth }) {
                         <h3>{s.title}</h3>
                         <p className="tf-heritage-summary">{s.summary}</p>
                         {s.body && <p>{s.body}</p>}
-                        <p className="tf-heritage-source">
-                          Source: {s.source}
-                          {s.reviewed_by && ` · Checked by ${s.reviewed_by}, ${reviewedOn(s.reviewed_at)}`}
-                        </p>
                       </div>
                     </article>
                   ))}
