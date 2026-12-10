@@ -18,7 +18,7 @@ Each story's points are split evenly across its subtasks. When a subtask issue i
 | US08 | 2 | Done | 2/2 | 2 |
 | **Total** | **21** | | **17/17** | **21** |
 
-**Remaining: 0 points.** All 17 subtasks are closed; the four QA test subtasks (#85, #90, #95, #105, Awwab) were closed on 10 December.
+**Remaining: 0 points.** All 17 subtasks are closed; the four test subtasks (#85, #90, #95, #105) were run by Phang on 10 December 2026 and all passed.
 
 ## Daily values
 
@@ -49,4 +49,4 @@ Each story's points are split evenly across its subtasks. When a subtask issue i
 
 Values come from the dates subtasks were closed on GitHub, so they show when the board was updated, which can be later than when the work was done. The Sprint 2 subtasks (#81–#95) were created on 4 December and the eight finished US05/US06 subtasks were closed the same afternoon, although their code was committed from 1 December. The dashed ideal line declines linearly from 21 to 0 over calendar days, including weekends and the holiday; it is a reference, not reported work.
 
-On 10 December, the day after the planned end, four US07 subtasks were closed: #91 heritage page design (Munif), #92 heritage sections and responsive layout (Ezz), #93 heritage content research and sources (Naqyuddin) and #94 heritage data and public route (phangsx25). US08 (admin heritage management, split from US07 AC7) was added the same day with two subtasks: #104 admin heritage editor (Munif), closed on 10 December, and #105 editor tests (Awwab). The four QA subtasks (#85 enquiry tests, #90 booking management tests, #95 heritage tests, #105 editor tests) were also closed on 10 December, bringing Sprint 2 to 0 points remaining. All are shown after the dotted "planned end" line rather than moved into the sprint window.
+On 10 December, the day after the planned end, four US07 subtasks were closed: #91 heritage page design (Munif), #92 heritage sections and responsive layout (Ezz), #93 heritage content research and sources (Naqyuddin) and #94 heritage data and public route (phangsx25). US08 (admin heritage management, split from US07 AC7) was added the same day with two subtasks: #104 admin heritage editor (Munif), closed on 10 December, and #105 editor tests. The four test subtasks (#85, #90, #95, #105) were also closed on 10 December after the manual tests passed. All are shown after the dotted "planned end" line rather than moved into the sprint window.
