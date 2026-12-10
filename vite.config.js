@@ -13,7 +13,7 @@ export default defineConfig({
         name: "ThenFrame",
         short_name: "ThenFrame",
         description: "Wedding Photography Portfolio & Gallery Management",
-        theme_color: "#542033",
+        theme_color: "#4b0d0b",
         background_color: "#fff9f5",
         display: "standalone",
         start_url: "/",

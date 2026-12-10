@@ -9,9 +9,14 @@ import AdminSetup from "./components/AdminSetup";
 import AdminDashboard from "./components/AdminDashboard";
 import { Home, PackagesPage, PortfolioPage } from "./components/PublicPages";
 import { ContactPage } from "./components/ContactPage";
+import { HeritagePage } from "./components/HeritagePage";
+import BookingPage from "./components/BookingPage";
+import SavedPage from "./components/SavedPage";
+import ChatComingSoon from "./components/ChatComingSoon";
 import { Header, Workspace } from "./components/Layout";
 import { LaterCard, Notice } from "./components/UI";
 import "./App.css";
+import "./naq-theme.css";
 
 // Public placeholder for features planned after the current sprint.
 function ComingSoon({ auth, eyebrow, action, children }) {
@@ -70,7 +75,7 @@ export default function App({ client = supabase }) {
   }, [route]);
   let page;
   if (
-    ["/admin", "/account", "/heritage", "/booking"].includes(route)
+    ["/admin", "/account", "/admin/heritage", "/booking"].includes(route)
   ) {
     if (!client)
       page = (
@@ -140,23 +145,27 @@ export default function App({ client = supabase }) {
       );
     else
       page =
-        ["/heritage", "/booking"].includes(route) ? (
+        ["/admin/heritage", "/booking"].includes(route) ? (
           <Workspace
             auth={auth}
             admin
-            active={route === "/heritage" ? "Heritage" : "Booking"}
+            active={route === "/admin/heritage" ? "Heritage" : "Booking"}
             onSection={() => {
               window.location.hash = "/admin";
             }}
           >
             <div className="dashboard-heading">
-              <h1>{route === "/heritage" ? "Heritage" : "Booking"}</h1>
+              <h1>{route === "/admin/heritage" ? "Heritage" : "Booking"}</h1>
             </div>
-            <LaterCard title={route === "/heritage" ? "Malay wedding heritage" : "Wedding bookings"}>
-              {route === "/heritage"
-                ? "Explore Malay wedding traditions and stories. This feature is planned for a later sprint."
-                : "Booking enquiries, schedules and status tracking are planned for a later sprint."}
-            </LaterCard>
+            {route === "/booking" ? (
+              <BookingPage client={client} />
+            ) : (
+              <LaterCard title="Heritage guide editor">
+                The public guide is live at <a href="#/heritage">Heritage</a>. For
+                now, sections are checked and published in Supabase: a section
+                can only be published once it has a source and a reviewer.
+              </LaterCard>
+            )}
           </Workspace>
         ) : route === "/account" ? (
           <AccountSettings client={client} auth={auth} />
@@ -191,7 +200,17 @@ export default function App({ client = supabase }) {
     );
   else if (route === "/") page = <Home client={client} auth={auth} />;
   else if (route === "/packages") page = <PackagesPage auth={auth} />;
-  else if (route === "/contact") page = <ContactPage auth={auth} />;
+  else if (route === "/heritage") page = <HeritagePage client={client} auth={auth} />;
+  else if (route === "/saved") page = <SavedPage client={client} auth={auth} />;
+  else if (route === "/contact" || route.startsWith("/contact/"))
+    page = (
+      <ContactPage
+        key={route}
+        client={client}
+        auth={auth}
+        preselectId={route.split("/")[2] || null}
+      />
+    );
   else if (route === "/enquire")
     page = (
       <ComingSoon auth={auth} eyebrow="BOOK YOUR DATE"
@@ -227,6 +246,16 @@ export default function App({ client = supabase }) {
         Skip to content
       </a>
       {page}
+      {isPublicRoute(route) && <ChatComingSoon />}
     </>
+  );
+}
+
+// Pages for visitors, where the chat button is shown.
+function isPublicRoute(route) {
+  return (
+    ["/", "/packages", "/saved", "/portfolio", "/contact", "/heritage"].includes(route) ||
+    route.startsWith("/portfolio/") ||
+    route.startsWith("/contact/")
   );
 }

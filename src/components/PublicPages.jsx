@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { listCollections, listPhotos } from "../lib/gallery";
 import {
   Footer,
@@ -8,16 +8,76 @@ import {
   Notice,
   PhotoSlot,
   Placeholder,
+  SaveAlbumButton,
 } from "./UI";
+import { toggleSavedAlbum, useSavedAlbums } from "../lib/savedAlbums";
 import { Header } from "./Layout";
+import { useHorizontalGallery, useScrollReveal } from "../lib/motion";
+import {
+  ADD_ONS,
+  PHOTO_EXTRAS,
+  PHOTO_PACKAGES,
+  TERMS,
+  VIDEO_EXTRAS,
+  VIDEO_PACKAGES,
+  formatPrice,
+} from "../lib/packages";
 import {
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
   WHATSAPP_DISPLAY,
 } from "../lib/site";
 
-// Client photographs are still pending. Set `image` to a URL (for example a
-// file in /public) to replace each placeholder.
+// A sideways-scrolling row with photos in varied sizes and heights. Swipe on
+// phones; on desktop use the arrows, a trackpad, or the mouse wheel (which
+// scrolls the row until it reaches either end, then scrolls the page).
+// Pinned horizontal gallery from the studio's live site. Frames stay empty
+// until the studio provides photographs.
+const GALLERY_FRAMES = [
+  { label: "Akad", w: 14, top: 52 },
+  { label: "Preparation", w: 14, top: 22 },
+  { label: "Sanding", w: 24, top: 20 },
+  { label: "Outdoor", w: 16, top: 14 },
+  { label: "Reception", w: 21, top: 34 },
+  { label: "Portrait", w: 14, top: 16 },
+  { label: "Details", w: 20, top: 30 },
+].map((frame) => ({ ...frame, image: null }));
+
+function RevealLines({ as: Tag = "h2", lines, className = "" }) {
+  return (
+    <Tag className={className} data-reveal-lines>
+      {lines.map((line) => (
+        <span key={line} className="reveal-line">
+          <span>{line}</span>
+        </span>
+      ))}
+    </Tag>
+  );
+}
+
+function HorizontalGallery({ items, intro, outro }) {
+  const section = useRef(null);
+  const track = useRef(null);
+  useHorizontalGallery(section, track);
+  return (
+    <section className="hg" ref={section} aria-label="Selected stories gallery">
+      <div className="hg-track" ref={track}>
+        <div className="hg-panel hg-intro">{intro}</div>
+        {items.map((item, i) => (
+          <figure key={i} className="hg-card" style={{ "--w": item.w, "--top": item.top }}>
+            <PhotoSlot image={item.image} label={`[Photo ${pad(i + 1)}]`} tone={i} />
+            <figcaption className="hg-caption">
+              <span>{item.label}</span>
+              <span>{pad(i + 1)}</span>
+            </figcaption>
+          </figure>
+        ))}
+        <div className="hg-panel hg-outro">{outro}</div>
+      </div>
+    </section>
+  );
+}
+
 const HERO_SLIDES = [
   { line: "Wedding Photography", image: null },
   { line: "Defining timeless moments", image: null },
@@ -41,7 +101,7 @@ const PACKAGES = [
     image: null,
   },
 ];
-const HERITAGE_IMAGE = null;
+const STORY_IMAGE = null;
 
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -103,10 +163,13 @@ function HeroSlider() {
         </div>
       ))}
       <div className="tf-hero-copy">
-        <h1>
-          Welcome to
-          <br />
-          ThenFrame
+        <h1 className="tf-hero-title" data-reveal-lines>
+          <span className="reveal-line">
+            <span>Welcome to </span>
+          </span>
+          <span className="reveal-line">
+            <span>ThenFrame</span>
+          </span>
         </h1>
         <p key={index} className="tf-hero-line">
           {HERO_SLIDES[index].line}
@@ -161,65 +224,63 @@ function PackagesCarousel() {
 }
 
 export function Home({ client, auth }) {
+  const main = useRef(null);
+  useScrollReveal(main);
   return (
     <>
       <Header auth={auth} overlay />
-      <main id="main-content">
+      <main id="main-content" ref={main}>
         <HeroSlider />
         <section className="tf-tagline">
-          <h2>“Defining Timeless Moments”</h2>
-          <p>Wedding photography for the stories you’ll keep</p>
+          <RevealLines lines={["“Defining Timeless Moments”"]} />
+          <p data-reveal>Wedding photography for the stories you’ll keep</p>
         </section>
-        <section className="tf-latest">
-          <div className="tf-center">
-            <a className="tf-pill" href="#/portfolio">
-              Click to view our portfolio
-            </a>
-          </div>
-          <PortfolioSection client={client} preview />
-        </section>
-        <section className="tf-band tf-dark" id="our-story">
-          <div className="tf-narrow">
-            <span className="tf-eyebrow">Our story</span>
-            <h2>Where every story begins</h2>
-            <p>
-              Not just how your day looked, but how it felt: the tenderness,
-              the traditions and everything in between. ThenFrame captures the
-              honest moments of your celebration and keeps them beautifully for
-              the years to come.
-            </p>
-            <div className="tf-pill-stack">
+        <HorizontalGallery
+          items={GALLERY_FRAMES}
+          intro={
+            <>
+              <span className="tf-eyebrow">Selected stories</span>
+              <h2>Moments we have been trusted to keep</h2>
+              <p>Keep scrolling to wander through the frames.</p>
+            </>
+          }
+          outro={
+            <>
+              <h2>Every story deserves its own frame</h2>
               <a className="tf-pill" href="#/portfolio">
-                Explore the portfolio
+                View the portfolio
               </a>
-              <a className="tf-pill" href="#/contact">
-                Begin your story
-              </a>
+            </>
+          }
+        />
+        <section className="tf-story" id="our-story">
+          <div className="tf-story-image">
+            <PhotoSlot className="js-parallax" image={STORY_IMAGE} label="[Landscape photograph]" tone={1} />
+          </div>
+          <div className="tf-story-copy page-width">
+            <RevealLines className="tf-story-title" lines={["Our story,", "where every story begins"]} />
+            <div className="tf-story-text">
+              <p data-reveal>
+                Not just how your day looked, but how it felt: the tenderness,
+                the traditions and everything in between.
+              </p>
+              <p data-reveal>
+                ThenFrame captures the honest moments of your celebration and
+                keeps them beautifully for the years to come.
+              </p>
+              <div className="tf-story-actions" data-reveal>
+                <a className="tf-pill" href="#/contact">
+                  Begin your story
+                </a>
+                <a className="tf-text-link" href="#/packages">
+                  See our packages
+                </a>
+              </div>
             </div>
           </div>
         </section>
-        <section className="tf-feature" id="heritage">
-          <PhotoSlot
-            image={HERITAGE_IMAGE}
-            label="[Traditional Malay wedding photograph]"
-            tone={2}
-          />
-          <div className="tf-feature-copy">
-            <span className="tf-eyebrow">Rooted in tradition</span>
-            <h2>Malay Wedding Heritage</h2>
-          </div>
-        </section>
-        <section className="tf-band tf-light">
-          <div className="tf-narrow">
-            <p>
-              Traditions held close. Stories carried forward. A dedicated guide
-              to traditional Malay wedding customs is planned for a later
-              sprint.
-            </p>
-            <span className="tf-pill tf-pill-static">
-              Heritage guide · Coming soon
-            </span>
-          </div>
+        <section className="tf-latest">
+          <PortfolioSection client={client} preview />
         </section>
         <PackagesCarousel />
       </main>
@@ -429,6 +490,15 @@ function PublicCollection({
     [loading, setLoading] = useState(true),
     [version, setVersion] = useState(0),
     [lightbox, setLightbox] = useState(null);
+  const savedAlbums = useSavedAlbums();
+  const isSaved = savedAlbums.some((a) => a.id === collection.id);
+  const saveButton = (
+    <SaveAlbumButton
+      collection={collection}
+      saved={isSaved}
+      onToggle={toggleSavedAlbum}
+    />
+  );
   useEffect(() => {
     let alive = true;
     listPhotos(client, collection.id)
@@ -478,6 +548,7 @@ function PublicCollection({
           <h3>{collection.title}</h3>
           <span>{collection.style || "ThenFrame stories"}</span>
         </a>
+        {saveButton}
         <Notice error>{error}</Notice>
       </article>
     );
@@ -519,18 +590,26 @@ function PublicCollection({
           </h3>
           <p>{collection.description}</p>
         </div>
-        {detail && (
-          <button
-            className="button-outline small"
-            onClick={() => {
-              setLoading(true);
-              setError("");
-              setVersion((n) => n + 1);
-            }}
-          >
-            Refresh photo links
-          </button>
-        )}
+        <div className="collection-actions">
+          {saveButton}
+          {detail && (
+            <a className="tf-pill" href={`#/contact/${collection.id}`}>
+              I like this style · Book your date
+            </a>
+          )}
+          {detail && (
+            <button
+              className="button-outline small"
+              onClick={() => {
+                setLoading(true);
+                setError("");
+                setVersion((n) => n + 1);
+              }}
+            >
+              Refresh photo links
+            </button>
+          )}
+        </div>
       </div>
       <Notice error>{error}</Notice>
       {detail ? (
@@ -635,6 +714,32 @@ export function PortfolioPage({ client, auth, selectedId }) {
   );
 }
 
+// One package on the Packages page (layout follows the studio's live site).
+function PackageCard({ pkg, kind = "Photography", extras = [] }) {
+  return (
+    <article className={`tf-pk-card${pkg.featured ? " featured" : ""}`}>
+      <PhotoSlot className="tf-pk-card-photo" image={null} label="" tone={1} />
+      <div className="tf-pk-card-body">
+        <span className="tf-pk-kind">
+          {kind}
+          {pkg.featured && <em>Most complete</em>}
+        </span>
+        <h3>{pkg.name}</h3>
+        <p className="tf-pk-price">{formatPrice(pkg.price)}</p>
+        <ul>
+          {[...pkg.features, `Deposit ${formatPrice(pkg.deposit)} (non-refundable)`, ...extras].map((f) => (
+            <li key={f}>{f}</li>
+          ))}
+        </ul>
+        <p className="tf-pk-note">** Excludes transport **</p>
+        <a className="tf-pill" href="#/contact">
+          Book this package
+        </a>
+      </div>
+    </article>
+  );
+}
+
 export function PackagesPage({ auth }) {
   return (
     <>
@@ -670,51 +775,106 @@ export function PackagesPage({ auth }) {
             tone={1}
           />
         </section>
-        <section className="page-width tf-pk-list">
-          {PACKAGES.map((pkg, i) => (
-            <article key={pkg.title}>
-              <span>{pad(i + 1)}</span>
-              <h3>{pkg.title}</h3>
-              <p>{pkg.text}</p>
-            </article>
-          ))}
-        </section>
-        <section className="page-width tf-pk-closing">
-          <p>
-            Guided by an honest and thoughtful approach, ThenFrame focuses on
-            photographs that feel personal and enduring. Tell us about your
-            date and the studio will share the package that suits you best.
-          </p>
-        </section>
-        <section className="page-width tf-pk-info" aria-label="Contact the studio">
-          <ul>
-            <li>Akad / Nikah</li>
-            <li>Reception</li>
-            <li>Engagement</li>
-          </ul>
-          <ul>
-            <li>
-              <a href="#/contact">{WHATSAPP_DISPLAY} (WhatsApp)</a>
-            </li>
-          </ul>
-          <ul>
-            <li>
-              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
-                {INSTAGRAM_HANDLE}
+        <div className="tf-pk-body">
+          <nav className="tf-chips page-width" aria-label="Package sections">
+            {[
+              ["#/packages#photography", "Photography"],
+              ["#/packages#add-ons", "Add-ons"],
+              ["#/packages#videography", "Videography"],
+              ["#/packages#terms", "Terms & conditions"],
+              ["#/packages#contact-us", "Contact"],
+            ].map(([href, label]) => (
+              <a key={href} className="tf-chip" href={href}>
+                {label}
               </a>
-            </li>
-          </ul>
-          <ul className="tf-pk-actions">
-            <li>
-              <a href="#/contact">Contact us</a>
-            </li>
-            <li>
-              <a href="#/contact">Book your date</a>
-            </li>
-            <li>
-              <a href="#/portfolio">Portfolio</a>
-            </li>
-          </ul>
+            ))}
+          </nav>
+          <section className="page-width tf-pk-section" id="photography">
+            <div className="tf-pk-head">
+              <span className="tf-eyebrow">Photography</span>
+              <h2>Wedding photography</h2>
+            </div>
+            <div className="tf-pk-grid">
+              {PHOTO_PACKAGES.map((pkg) => (
+                <PackageCard key={pkg.id} pkg={pkg} extras={PHOTO_EXTRAS} />
+              ))}
+            </div>
+          </section>
+          <section className="page-width tf-pk-section" id="add-ons">
+            <div className="tf-pk-head">
+              <span className="tf-eyebrow">Make it yours</span>
+              <h2>Add-ons</h2>
+            </div>
+            <ul className="tf-addons">
+              {ADD_ONS.map((a) => (
+                <li key={a.id}>
+                  <span>{a.name}</span>
+                  <strong>{formatPrice(a.price)}</strong>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section className="page-width tf-pk-section" id="videography">
+            <div className="tf-pk-head">
+              <span className="tf-eyebrow">Videography</span>
+              <h2>Wedding films</h2>
+            </div>
+            <div className="tf-pk-grid tf-pk-grid-video">
+              <PhotoSlot className="tf-pk-video-photo" image={null} label="[Videography photograph]" tone={3} />
+              {VIDEO_PACKAGES.map((pkg) => (
+                <PackageCard key={pkg.id} pkg={pkg} kind="Videography" extras={VIDEO_EXTRAS} />
+              ))}
+            </div>
+          </section>
+          <section className="page-width tf-pk-section" id="terms">
+            <div className="tf-pk-head">
+              <span className="tf-eyebrow">Before you book</span>
+              <h2>Terms &amp; conditions</h2>
+            </div>
+            <div className="tf-terms">
+              {TERMS.map((t, i) => (
+                <details key={t.title} open={i === 0}>
+                  <summary>
+                    <span>{pad(i + 1)}</span>
+                    {t.title}
+                  </summary>
+                  <ul>
+                    {t.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </details>
+              ))}
+            </div>
+          </section>
+        </div>
+        <section className="tf-pk-contact" id="contact-us">
+          <div className="page-width tf-pk-contact-inner">
+            <div>
+              <blockquote>
+                “When people look at my pictures, I want them to feel the way they
+                do when they want to read a line of a poem twice.”
+              </blockquote>
+              <h2>Contact us</h2>
+              <ul>
+                <li>
+                  <Icon name="whatsapp" size={18} />
+                  WhatsApp: {WHATSAPP_DISPLAY}
+                </li>
+                <li>
+                  <Icon name="instagram" size={18} />
+                  Instagram:{" "}
+                  <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
+                    {INSTAGRAM_HANDLE}
+                  </a>
+                </li>
+              </ul>
+              <a className="tf-pill tf-pill-light" href="#/contact">
+                Book your date
+              </a>
+            </div>
+            <PhotoSlot className="tf-pk-contact-photo" image={null} label="[Contact photograph]" tone={2} />
+          </div>
         </section>
       </main>
       <Footer />

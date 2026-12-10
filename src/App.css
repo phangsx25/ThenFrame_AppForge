@@ -1,12 +1,12 @@
 :root {
-  --wine: #7d2e46;
-  --wine-dark: #542033;
+  --wine: #6e1a16;
+  --wine-dark: #4b0d0b;
   --cream: #ffffff;
-  --rose: #f3e5df;
-  --blush: #e9d4cc;
-  --border: #e5c9c2;
-  --text: #542033;
-  --muted: #6b3546;
+  --rose: #faf5f4;
+  --blush: #fff;
+  --border: #e3d3d2;
+  --text: #4b0d0b;
+  --muted: #6a2b27;
   --white: #fff;
   --serif: Georgia, "Times New Roman", serif;
   --sans: Arial, Helvetica, sans-serif;
@@ -2413,7 +2413,7 @@ dialog.photo-dialog {
    wine / cream / rose palette.
 ------------------------------------------------------------------ */
 :root {
-  --wine-deep: #3f1726;
+  --wine-deep: #330806;
   --track: 0.14em;
   --script: "Playfair Display", Georgia, "Times New Roman", serif;
 }
@@ -2603,10 +2603,10 @@ dialog.photo-dialog {
   min-height: 200px;
   overflow: hidden;
   color: rgb(255 253 250 / 0.75);
-  background: linear-gradient(155deg, #8a3a52 0%, #542033 55%, #2c0f1a 100%);
+  background: linear-gradient(155deg, #8a3a52 0%, #4b0d0b 55%, #2c0f1a 100%);
 }
 .photo-slot.tone-1 {
-  background: linear-gradient(200deg, #b07a82 0%, #7d2e46 50%, #3f1726 100%);
+  background: linear-gradient(200deg, #b07a82 0%, #6e1a16 50%, #330806 100%);
 }
 .photo-slot.tone-2 {
   background: linear-gradient(170deg, #c9a49c 0%, #8f4a5c 50%, #4a1c2c 100%);
@@ -3538,4 +3538,755 @@ main [id] {
     margin-top: 3px;
     flex-shrink: 0;
   }
+}
+
+/* Sprint 2 — saved reference albums (US05), matching the editorial site */
+.save-album {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border: 1px solid var(--wine-dark);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--wine-dark);
+  font: 12px var(--serif);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.save-album:hover {
+  background: var(--rose);
+}
+.save-album.saved {
+  background: var(--wine-dark);
+  color: var(--cream);
+}
+.tf-story-card .save-album {
+  margin-top: 12px;
+}
+.collection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.ref-albums-note {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font: italic 16px var(--serif);
+}
+.ref-albums-empty {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  color: var(--wine-dark);
+  font: 14px var(--serif);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.ref-albums-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 22px;
+}
+.ref-album {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  cursor: pointer;
+}
+.ref-album input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.ref-album-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--rose);
+  color: var(--muted);
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 0.2s ease;
+}
+.ref-album-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ref-album-check {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--cream);
+  background: rgba(75, 13, 11, 0.35);
+}
+.ref-album.ticked .ref-album-cover {
+  outline-color: var(--wine-dark);
+}
+.ref-album.ticked .ref-album-check {
+  background: var(--wine-dark);
+  border-color: var(--wine-dark);
+}
+.ref-album.ticked .ref-album-check::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 11px;
+  border: solid var(--cream);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.ref-album input:focus-visible + .ref-album-cover {
+  outline-color: var(--wine);
+}
+.ref-album.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.ref-album-title {
+  color: var(--wine-dark);
+  font: 17px var(--serif);
+}
+.ref-album-type {
+  margin-top: -4px;
+  color: var(--muted);
+  font: 11px var(--serif);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.enquiry-sent {
+  text-align: center;
+  display: grid;
+  gap: 0.8rem;
+  justify-items: center;
+}
+
+/* Sprint 2 — studio booking page (US06) */
+.status-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+.status-filters button {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--wine);
+  cursor: pointer;
+}
+.status-filters button.active {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: var(--white);
+}
+.enquiry-table td {
+  vertical-align: top;
+}
+.enquiry-table td small {
+  display: block;
+  color: var(--muted);
+}
+.enquiry-message {
+  font-style: italic;
+  max-width: 28ch;
+}
+.enquiry-albums {
+  margin: 0;
+  padding-left: 1rem;
+}
+.enquiry-status.new { background: #fff3cd; color: #6b4e00; }
+.enquiry-status.booked { background: #dbeafe; color: #1e3a8a; }
+.enquiry-status.completed { background: #dcfce7; color: #14532d; }
+.enquiry-status.declined { background: #eee; color: #555; }
+.enquiry-actions {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: start;
+}
+.stack-form {
+  display: grid;
+  gap: 0.9rem;
+}
+.stack-form label {
+  display: grid;
+  gap: 0.35rem;
+}
+.tf-form-actions .tf-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ref-albums-toggle {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--wine-dark);
+  font: 13px var(--serif);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Saved albums page and header count */
+.saved-link {
+  position: relative;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.saved-count {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--wine-dark);
+  color: var(--cream);
+  font: 11px / 17px var(--sans);
+  text-align: center;
+}
+.site-header.overlay:not(.scrolled) .saved-count {
+  background: var(--cream);
+  color: var(--wine-dark);
+}
+.tf-saved {
+  padding-top: clamp(96px, 10vw, 128px);
+  padding-bottom: clamp(56px, 8vw, 96px);
+  color: var(--wine-dark);
+}
+.tf-saved h1 {
+  margin: 0 0 14px;
+  font: clamp(34px, 4.4vw, 54px) var(--serif);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tf-saved-intro {
+  max-width: 60ch;
+  margin: 0 0 40px;
+  font: 18px / 1.8 var(--serif);
+}
+.tf-saved-grid {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 32px;
+}
+.tf-saved-actions {
+  display: flex;
+  gap: 18px;
+  margin-top: 2px;
+}
+.tf-saved-actions a,
+.tf-saved-actions button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--wine-dark);
+  font: 12px var(--serif);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.tf-saved-book {
+  margin-top: 48px;
+  text-align: center;
+}
+.tf-saved-empty {
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+  padding: 56px 0;
+  font: 18px var(--serif);
+}
+
+/* Horizontal strip: photos in varied sizes and heights, scrolled sideways. */
+.tf-strip {
+  margin: 8px 0 24px;
+}
+.tf-strip-track {
+  --strip-h: min(64vh, 540px);
+  display: flex;
+  align-items: flex-start;
+  gap: 36px;
+  height: calc(var(--strip-h) + 16px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0 4px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--blush) transparent;
+}
+.tf-strip-track:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 4px;
+}
+.tf-strip-item {
+  flex: 0 0 auto;
+  margin: 0;
+}
+.tf-strip-frame {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: var(--rose);
+  overflow: hidden;
+}
+a.tf-strip-frame {
+  cursor: pointer;
+}
+.tf-strip-frame img,
+.tf-strip-frame .photo-slot {
+  display: block;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tf-strip-frame:hover img {
+  transform: scale(1.03);
+}
+.tf-strip-frame.photo-unavailable {
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+}
+/* Six sizes and heights repeat along the row. */
+.tf-strip-item.size-0 .tf-strip-frame {
+  height: calc(var(--strip-h) * 0.78);
+  aspect-ratio: 4 / 5;
+  margin-top: calc(var(--strip-h) * 0.12);
+}
+.tf-strip-item.size-1 .tf-strip-frame {
+  height: calc(var(--strip-h) * 0.42);
+  aspect-ratio: 4 / 5;
+}
+.tf-strip-item.size-2 .tf-strip-frame {
+  height: calc(var(--strip-h) * 0.62);
+  aspect-ratio: 5 / 4;
+  margin-top: calc(var(--strip-h) * 0.3);
+}
+.tf-strip-item.size-3 .tf-strip-frame {
+  height: calc(var(--strip-h) * 0.4);
+  aspect-ratio: 3 / 4;
+  margin-top: calc(var(--strip-h) * 0.04);
+}
+.tf-strip-item.size-4 .tf-strip-frame {
+  height: calc(var(--strip-h) * 0.55);
+  aspect-ratio: 2 / 3;
+  margin-top: calc(var(--strip-h) * 0.38);
+}
+.tf-strip-item.size-5 .tf-strip-frame {
+  height: calc(var(--strip-h) * 0.9);
+  aspect-ratio: 3 / 4;
+}
+.tf-strip-item figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  font-size: 9px;
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tf-strip-item figcaption span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 24ch;
+}
+.tf-strip-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  font-size: 11px;
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tf-strip-controls button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--wine);
+  font-size: 16px;
+  cursor: pointer;
+}
+.tf-strip-controls button:hover {
+  background: var(--rose);
+}
+@media (max-width: 640px) {
+  .tf-strip-track {
+    --strip-h: 440px;
+    gap: 20px;
+  }
+  .tf-strip-controls button {
+    display: none;
+  }
+  .tf-strip-controls {
+    display: none;
+  }
+}
+
+.tf-photo-strip {
+  padding: 24px 0 8px 4vw;
+}
+
+/* Chat button placeholder (ThenFrame Assistant, coming in Sprint 3).
+   Fixed bottom right, stays put while scrolling. */
+.tf-chat {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+.tf-chat-button {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--wine);
+  color: var(--white);
+  font-size: 26px;
+  box-shadow: 0 8px 24px rgba(75, 13, 11, 0.28);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.tf-chat-button:hover {
+  transform: translateY(-2px);
+  background: var(--wine-dark);
+}
+.tf-chat-button:focus-visible {
+  outline: 3px solid var(--blush);
+  outline-offset: 3px;
+}
+.tf-chat-soon {
+  position: relative;
+  width: min(320px, calc(100vw - 32px));
+  padding: 24px 22px 22px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 48px rgba(75, 13, 11, 0.22);
+  text-align: center;
+}
+.tf-chat-soon h2 {
+  margin: 6px 0 10px;
+  font-size: 26px;
+}
+.tf-chat-soon p {
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.tf-chat-soon-close {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  border: 0;
+  background: none;
+  color: var(--wine);
+  font-size: 22px;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .tf-chat {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+/* One event date per enquiry (US05) and booking payments (US06). */
+.tf-field-hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+.stat-grid-money {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.stat-grid-money strong {
+  font-size: 28px;
+}
+.enquiry-table td small.enquiry-clash {
+  color: #a3261b;
+  font-weight: 600;
+}
+.enquiry-table td small.enquiry-payment.paid {
+  color: #2f6b3a;
+}
+.enquiry-table td small.enquiry-payment.unpaid {
+  color: #a3261b;
+}
+
+/* Package and add-on picker on the enquiry form (US05). */
+.pk-picker {
+  display: grid;
+  gap: 14px;
+}
+.pk-group {
+  display: grid;
+  gap: 12px;
+}
+.pk-group-title {
+  margin: 6px 0 0;
+  color: var(--wine-dark);
+  font: 13px var(--serif);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.pk-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 16px;
+}
+.pk-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 18px 16px 16px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.pk-card input,
+.pk-addon input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.pk-card-check {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--border);
+}
+.pk-card.ticked {
+  border-color: var(--wine-dark);
+  box-shadow: 0 0 0 1px var(--wine-dark);
+}
+.pk-card.ticked .pk-card-check {
+  background: var(--wine-dark);
+  border-color: var(--wine-dark);
+}
+.pk-card.ticked .pk-card-check::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--cream);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.pk-card:has(input:focus-visible),
+.pk-addon:has(input:focus-visible) {
+  outline: 2px solid var(--wine);
+  outline-offset: 2px;
+}
+.pk-card-name {
+  padding-right: 24px;
+  color: var(--wine-dark);
+  font: 18px var(--serif);
+}
+.pk-card-price {
+  color: var(--wine);
+  font: 600 20px var(--serif);
+}
+.pk-card ul {
+  margin: 4px 0 0;
+  padding-left: 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.pk-card-deposit {
+  margin-top: 4px;
+  color: var(--muted);
+  font: 11px var(--serif);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.pk-addons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+.pk-addon {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--wine-dark);
+  font: 15px var(--serif);
+  cursor: pointer;
+}
+.pk-addon strong {
+  color: var(--wine);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pk-addon.ticked {
+  border-color: var(--wine-dark);
+  background: var(--rose);
+}
+.pk-total {
+  margin: 4px 0 0;
+  padding: 12px 14px;
+  background: var(--rose);
+  color: var(--wine-dark);
+  font: 16px var(--serif);
+}
+.pk-total strong {
+  font-size: 19px;
+}
+.enquiry-table td small.enquiry-package {
+  color: var(--wine-dark);
+  font-weight: 600;
+}
+
+
+/* Tick cards on the enquiry form: keep the real checkbox hidden even though
+   the studio theme styles every .tf-field input as a full-width text box. */
+.tf-field .ref-album input,
+.tf-field .pk-card input,
+.tf-field .pk-addon input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* One floating button for chat and booking (replaces the studio site's
+   separate "Book now" button). Its menu opens on hover or tap. */
+.tf-chat-menu {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  justify-items: end;
+  animation: tf-chat-menu-in 0.2s ease both;
+}
+.tf-chat-menu a,
+.tf-chat-menu button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 20px 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--wine-dark);
+  font: 14px var(--serif);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 10px 28px rgba(75, 13, 11, 0.22);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.tf-chat-menu a {
+  background: var(--wine-dark);
+  color: var(--cream);
+}
+.tf-chat-menu a:hover,
+.tf-chat-menu button:hover {
+  transform: translateX(-3px);
+  text-decoration: none;
+}
+.tf-chat-menu a:hover {
+  color: var(--cream);
+}
+@keyframes tf-chat-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tf-chat-menu {
+    animation: none;
+  }
+}
+
+/* Heritage guide (US07). */
+.tf-heritage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 28px;
+}
+.tf-heritage-card {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+.tf-heritage-card .photo-slot {
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+}
+.tf-heritage-copy h3 {
+  margin: 0 0 6px;
+  color: var(--wine-dark);
+  font: italic 24px var(--script);
+}
+.tf-heritage-copy p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font: 15px / 1.7 var(--serif);
+}
+.tf-heritage-copy .tf-heritage-summary {
+  color: var(--wine-dark);
+  font-size: 17px;
+}
+.tf-heritage-tabs {
+  margin-top: 8px;
+}
+.tf-heritage-tabs .tf-chip {
+  cursor: pointer;
+  font: inherit;
+}
+.tf-heritage-tabs .tf-chip.is-active {
+  background: var(--wine-dark);
+  border-color: var(--wine-dark);
+  color: var(--cream);
 }

@@ -1,22 +1,41 @@
-import { useState } from "react";
-import { Footer, Icon, PhotoSlot } from "./UI";
+import { useEffect, useState } from "react";
+import { Footer, Icon, Notice, PhotoSlot } from "./UI";
 import { Header } from "./Layout";
 import {
   EVENT_OPTIONS,
   HEARD_OPTIONS,
+  SERVICE_OPTIONS,
   WHATSAPP_DISPLAY,
   WHATSAPP_URL,
   enquiryMessage,
   whatsappLink,
 } from "../lib/site";
+import { listCollections } from "../lib/gallery";
+import { useSavedAlbumDetails } from "../lib/useSavedAlbumDetails";
+import { enquiryValues, submitEnquiry } from "../lib/enquiries";
+import { ADD_ONS, formatPrice, packageChoice, packageGroups, serviceFor } from "../lib/packages";
+import { readSavedAlbums, toggleSavedAlbum, useSavedAlbums } from "../lib/savedAlbums";
 
 // Client photograph still pending. Set to an image URL to replace the banner.
 const CONTACT_BANNER_IMAGE = null;
+
+const today = () => new Date().toISOString().slice(0, 10);
+// "2027-03-12" -> "12 Mar 2027" for the WhatsApp message and the studio.
+function readableDate(value) {
+  return new Date(`${value}T00:00:00`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
 
 const EMPTY = {
   name: "",
   phone: "",
   email: "",
+  serviceType: "",
+  photoPackage: "",
+  videoPackage: "",
   eventType: "",
   date: "",
   venue: "",
@@ -43,19 +62,228 @@ function TextField({ label, name, form, onChange, type = "text", placeholder, re
   );
 }
 
-// Enquiry form: collects the details first, then hands them to WhatsApp as a
-// ready-to-send message. Nothing is stored on the server.
-export function ContactPage({ auth }) {
+// Saved albums (♡) shown as small previews; the visitor ticks any of them as
+// style references. Albums that are no longer public are dropped.
+function ReferenceAlbums({ client, saved, chosen, setChosen }) {
+  const { albums: visible } = useSavedAlbumDetails(client, saved);
+  const allTicked = visible.length > 0 && visible.every((a) => chosen.includes(a.id));
+  return (
+    <fieldset className="tf-field ref-albums">
+      <legend>Albums you like</legend>
+      <p className="ref-albums-note">
+        {visible.length
+          ? `Optional · tick the albums you want the studio to see (${chosen.length} selected)`
+          : "Optional · save albums you love in the portfolio and they will appear here."}
+      </p>
+      {visible.length === 0 ? (
+        <a className="ref-albums-empty" href="#/portfolio">
+          <Icon name="heart" size={18} />
+          Browse the portfolio
+        </a>
+      ) : (
+        <>
+        <button
+          type="button"
+          className="ref-albums-toggle"
+          onClick={() =>
+            setChosen(
+              allTicked
+                ? chosen.filter((id) => !visible.some((a) => a.id === id))
+                : [...new Set([...chosen, ...visible.map((a) => a.id)])],
+            )
+          }
+        >
+          {allTicked ? "Clear all" : "Select all"}
+        </button>
+        <div className="ref-albums-grid">
+          {visible.map((album) => {
+            const ticked = chosen.includes(album.id);
+            return (
+              <label
+                key={album.id}
+                className={`ref-album${ticked ? " ticked" : ""}`}
+              >
+                <input
+                  type="checkbox"
+                  checked={ticked}
+                  onChange={() =>
+                    setChosen(
+                      ticked
+                        ? chosen.filter((id) => id !== album.id)
+                        : [...chosen, album.id],
+                    )
+                  }
+                />
+                <span className="ref-album-cover">
+                  {album.cover ? (
+                    <img src={album.cover} alt="" loading="lazy" />
+                  ) : (
+                    <Icon name="photo" size={22} />
+                  )}
+                  <span className="ref-album-check" aria-hidden="true" />
+                </span>
+                <span className="ref-album-title">{album.title}</span>
+                <span className="ref-album-type">{album.style}</span>
+              </label>
+            );
+          })}
+        </div>
+        </>
+      )}
+    </fieldset>
+  );
+}
+
+// Packages and add-ons (US05). Optional: the studio confirms the final price.
+function PackagePicker({ form, setForm, addOns, setAddOns }) {
+  const groups = packageGroups(form.serviceType);
+  const choice = packageChoice(form, addOns);
+  return (
+    <fieldset className="tf-field pk-picker">
+      <legend>Package and add-ons</legend>
+      <p className="ref-albums-note">
+        Optional · tick a package and any add-ons. The studio confirms the final price.
+      </p>
+      {groups.map((group) => (
+        <div key={group.key} className="pk-group">
+          {groups.length > 1 && <h3 className="pk-group-title">{group.label}</h3>}
+          <div className="pk-cards">
+            {group.list.map((pkg) => {
+              const picked = form[group.key] === pkg.id;
+              return (
+                <label key={pkg.id} className={`pk-card${picked ? " ticked" : ""}`}>
+                  <input
+                    type="checkbox"
+                    checked={picked}
+                    onChange={() => {
+                      const next = { ...form, [group.key]: picked ? "" : pkg.id };
+                      setForm({ ...next, serviceType: serviceFor(next) });
+                    }}
+                  />
+                  <span className="pk-card-check" aria-hidden="true" />
+                  <span className="pk-card-name">{pkg.name}</span>
+                  <span className="pk-card-price">{formatPrice(pkg.price)}</span>
+                  <ul>
+                    {pkg.features.map((f) => (
+                      <li key={f}>{f}</li>
+                    ))}
+                  </ul>
+                  <span className="pk-card-deposit">Deposit {formatPrice(pkg.deposit)}</span>
+                </label>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+      {groups.length > 0 && (
+        <div className="pk-group">
+          <h3 className="pk-group-title">Add-ons</h3>
+          <div className="pk-addons">
+            {ADD_ONS.map((a) => {
+              const on = addOns.includes(a.id);
+              return (
+                <label key={a.id} className={`pk-addon${on ? " ticked" : ""}`}>
+                  <input
+                    type="checkbox"
+                    checked={on}
+                    onChange={() => setAddOns(on ? addOns.filter((x) => x !== a.id) : [...addOns, a.id])}
+                  />
+                  <span>{a.name}</span>
+                  <strong>+ {formatPrice(a.price)}</strong>
+                </label>
+              );
+            })}
+          </div>
+        </div>
+      )}
+      {choice.total != null && (
+        <p className="pk-total" role="status">
+          Estimated total <strong>{formatPrice(choice.total)}</strong>
+          {choice.deposit > 0 && <> · deposit {formatPrice(choice.deposit)} to lock in the date</>}
+        </p>
+      )}
+    </fieldset>
+  );
+}
+
+// Booking enquiry (US05): the enquiry is saved first so the studio has a
+// record, then the visitor sends it to the studio on WhatsApp.
+export function ContactPage({ client, auth, preselectId = null }) {
   const [form, setForm] = useState(EMPTY);
-  const [sentUrl, setSentUrl] = useState("");
+  // Coming from the Saved albums page ("#/contact/saved"): tick them all.
+  const [chosen, setChosen] = useState(() =>
+    preselectId === "saved" ? readSavedAlbums().map((a) => a.id) : [],
+  );
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [sent, setSent] = useState(null); // { reference, url }
+  const saved = useSavedAlbums();
+  const [addOns, setAddOns] = useState([]);
+
+  // Coming from "I like this style": save and tick that album.
+  useEffect(() => {
+    if (!preselectId || preselectId === "saved" || !client) return;
+    let alive = true;
+    listCollections(client)
+      .then((albums) => {
+        const album = albums.find((c) => c.id === preselectId);
+        if (!alive || !album) return;
+        if (!saved.some((a) => a.id === album.id)) toggleSavedAlbum(album);
+        setChosen((current) =>
+          current.includes(album.id) ? current : [album.id, ...current],
+        );
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+    // Only on arrival; later saves are handled by the visitor.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [client, preselectId]);
+
   const change = (event) =>
     setForm({ ...form, [event.target.name]: event.target.value });
-  function submit(event) {
+
+  // One button: check the form, save the enquiry, then open WhatsApp.
+  // The WhatsApp tab is opened straight away (inside the click) so browsers
+  // do not block it while the enquiry is being saved.
+  async function submit(event) {
     event.preventDefault();
-    const url = whatsappLink(enquiryMessage(form));
-    setSentUrl(url);
-    window.open(url, "_blank", "noopener");
+    setError("");
+    // The studio's record keeps the date as 2027-03-12 so the admin page can
+    // check it against other bookings; WhatsApp shows "12 Mar 2027".
+    const details = { ...form, date: form.date ? readableDate(form.date) : "" };
+    const record = { ...form };
+    try {
+      enquiryValues(details);
+    } catch (e) {
+      setError(e.message);
+      return;
+    }
+    const albums = saved.filter((a) => chosen.includes(a.id));
+    const choice = packageChoice(form, addOns);
+    const tab = window.open("", "_blank");
+    const go = (url) => {
+      if (tab && !tab.closed) tab.location.href = url;
+      else window.location.href = url;
+    };
+    setBusy(true);
+    try {
+      const reference = client ? await submitEnquiry(client, record, chosen, addOns) : "";
+      const url = whatsappLink(enquiryMessage(details, reference, albums, choice));
+      setSent({ reference, url });
+      go(url);
+    } catch (e) {
+      tab?.close();
+      setError(
+        `${e.message || "Your enquiry could not be saved."} You can still send it on WhatsApp below.`,
+      );
+      setSent({ reference: "", url: whatsappLink(enquiryMessage(details, "", albums, choice)) });
+    } finally {
+      setBusy(false);
+    }
   }
+
   return (
     <>
       <Header auth={auth} overlay />
@@ -77,97 +305,146 @@ export function ContactPage({ auth }) {
           </p>
         </section>
         <section className="tf-contact-form-wrap">
-          <form className="tf-contact-form" onSubmit={submit}>
-            <TextField
-              label="Your name"
-              name="name"
-              form={form}
-              onChange={change}
-              placeholder="Your first and last name"
-            />
-            <TextField
-              label="Phone number"
-              name="phone"
-              type="tel"
-              form={form}
-              onChange={change}
-              placeholder="e.g. 012-345 6789"
-            />
-            <TextField
-              label="Email address"
-              name="email"
-              type="email"
-              form={form}
-              onChange={change}
-              placeholder="you@example.com"
-            />
-            <fieldset className="tf-field tf-radios">
-              <legend>What type of event are you hosting? *</legend>
-              {EVENT_OPTIONS.map((option) => (
-                <label key={option}>
-                  <input
-                    type="radio"
-                    name="eventType"
-                    value={option}
-                    checked={form.eventType === option}
-                    onChange={change}
-                    required
-                  />
-                  {option}
-                </label>
-              ))}
-            </fieldset>
-            <TextField
-              label="Date of event(s)"
-              name="date"
-              form={form}
-              onChange={change}
-              placeholder="You can list more than one date"
-            />
-            <TextField
-              label="Venue of the event(s)"
-              name="venue"
-              form={form}
-              onChange={change}
-              placeholder="Can be anywhere!"
-            />
-            <label className="tf-field">
-              <span>How did you hear about us? *</span>
-              <select name="heard" value={form.heard} onChange={change} required>
-                <option value="" disabled>
-                  Select option
-                </option>
-                {HEARD_OPTIONS.map((option) => (
-                  <option key={option}>{option}</option>
-                ))}
-              </select>
-            </label>
-            <label className="tf-field">
-              <span>Message</span>
-              <textarea
-                name="message"
-                rows={4}
-                value={form.message}
-                onChange={change}
-                placeholder="Drop us a message here"
-              />
-            </label>
-            <div className="tf-form-actions">
-              <button className="tf-pill" type="submit">
-                Send via WhatsApp
-              </button>
-            </div>
-            {sentUrl && (
-              <p className="tf-form-status" role="status">
-                Thank you, {form.name.split(" ")[0] || "friend"}! WhatsApp has
-                opened with your enquiry. Just press send. If it did not open,{" "}
-                <a href={sentUrl} target="_blank" rel="noreferrer">
-                  tap here
-                </a>
-                .
+          {sent && !error ? (
+            <div className="tf-contact-form enquiry-sent" role="status">
+              <h2>Thank you, {form.name.trim().split(" ")[0] || "friend"}!</h2>
+              {sent.reference && (
+                <p>
+                  Your enquiry <strong>{sent.reference}</strong> has been
+                  received.
+                </p>
+              )}
+              <p>
+                WhatsApp has opened with your enquiry. Just press send. If it
+                did not open, tap below.
               </p>
-            )}
-          </form>
+              <a className="tf-pill" href={sent.url} target="_blank" rel="noreferrer">
+                <Icon name="whatsapp" size={18} />
+                Open WhatsApp
+              </a>
+            </div>
+          ) : (
+            <form className="tf-contact-form" onSubmit={submit} noValidate>
+              <TextField
+                label="Your name"
+                name="name"
+                form={form}
+                onChange={change}
+                placeholder="Your first and last name"
+              />
+              <TextField
+                label="Phone number"
+                name="phone"
+                type="tel"
+                form={form}
+                onChange={change}
+                placeholder="e.g. 012-345 6789"
+              />
+              <TextField
+                label="Email address"
+                name="email"
+                type="email"
+                form={form}
+                onChange={change}
+                placeholder="you@example.com"
+              />
+              <fieldset className="tf-field tf-radios">
+                <legend>Which service do you need? *</legend>
+                {SERVICE_OPTIONS.map((option) => (
+                  <label key={option}>
+                    <input
+                      type="radio"
+                      name="serviceType"
+                      value={option}
+                      checked={form.serviceType === option}
+                      onChange={change}
+                      required
+                    />
+                    {option}
+                  </label>
+                ))}
+              </fieldset>
+              <PackagePicker form={form} setForm={setForm} addOns={addOns} setAddOns={setAddOns} />
+              <fieldset className="tf-field tf-radios">
+                <legend>What type of event are you hosting? *</legend>
+                {EVENT_OPTIONS.map((option) => (
+                  <label key={option}>
+                    <input
+                      type="radio"
+                      name="eventType"
+                      value={option}
+                      checked={form.eventType === option}
+                      onChange={change}
+                      required
+                    />
+                    {option}
+                  </label>
+                ))}
+              </fieldset>
+              <label className="tf-field">
+                <span>Date of event *</span>
+                <input
+                  type="date"
+                  name="date"
+                  min={today()}
+                  value={form.date}
+                  onChange={change}
+                  required
+                />
+                <small className="tf-field-hint">
+                  Celebrating over more than one day? Choose the first day and
+                  list the other dates in your message.
+                </small>
+              </label>
+              <TextField
+                label="Venue of the event(s)"
+                name="venue"
+                form={form}
+                onChange={change}
+                placeholder="Can be anywhere!"
+              />
+              <label className="tf-field">
+                <span>How did you hear about us? *</span>
+                <select name="heard" value={form.heard} onChange={change} required>
+                  <option value="" disabled>
+                    Select option
+                  </option>
+                  {HEARD_OPTIONS.map((option) => (
+                    <option key={option}>{option}</option>
+                  ))}
+                </select>
+              </label>
+              <ReferenceAlbums
+                client={client}
+                saved={saved}
+                chosen={chosen}
+                setChosen={setChosen}
+              />
+              <label className="tf-field">
+                <span>Message</span>
+                <textarea
+                  name="message"
+                  rows={4}
+                  value={form.message}
+                  onChange={change}
+                  placeholder="Drop us a message here"
+                />
+              </label>
+              <Notice error>{error}</Notice>
+              {error && sent && (
+                <a className="tf-pill tf-pill-outline" href={sent.url} target="_blank" rel="noreferrer">
+                  <Icon name="whatsapp" size={18} />
+                  Open WhatsApp
+                </a>
+              )}
+              <div className="tf-form-actions">
+                <button className="tf-pill" type="submit" disabled={busy}>
+                  <Icon name="whatsapp" size={18} />
+                  {busy ? "Saving your enquiry…" : "Send on WhatsApp"}
+                </button>
+              </div>
+            </form>
+          )}
         </section>
         <section className="tf-contact-direct page-width">
           <p>

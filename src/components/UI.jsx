@@ -60,12 +60,20 @@ export function Icon({ name = "camera", size = 20 }) {
     "chevron-left": <path d="m15 5-7 7 7 7" />,
     "chevron-right": <path d="m9 5 7 7-7 7" />,
     close: <path d="M6 6l12 12M18 6 6 18" />,
+    heart: <path d="M12 20s-7-4.4-9-8.6C1.6 8.2 3.6 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.4 3.2 4 6.4C19 15.6 12 20 12 20z" />,
+    "heart-filled": <path fill="currentColor" d="M12 20s-7-4.4-9-8.6C1.6 8.2 3.6 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.4 3.2 4 6.4C19 15.6 12 20 12 20z" />,
     menu: <path d="M3 7h18M3 12h18M3 17h18" />,
     instagram: (
       <>
         <rect x="3" y="3" width="18" height="18" rx="5" />
         <circle cx="12" cy="12" r="4" />
         <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+      </>
+    ),
+    chat: (
+      <>
+        <path d="M4 5h16v11H9l-4 3v-3H4z" />
+        <path d="M8 9.5h8M8 12.5h5" />
       </>
     ),
     whatsapp: (
@@ -89,6 +97,25 @@ export function Icon({ name = "camera", size = 20 }) {
     >
       {paths[name] || paths.camera}
     </svg>
+  );
+}
+// ♡ button that saves an album as a reference for the enquiry form.
+export function SaveAlbumButton({ collection, saved, onToggle, className = "" }) {
+  return (
+    <button
+      type="button"
+      className={`save-album${saved ? " saved" : ""} ${className}`}
+      aria-pressed={saved}
+      aria-label={saved ? `Remove ${collection.title} from saved albums` : `Save ${collection.title} as a reference`}
+      onClick={(event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        onToggle(collection);
+      }}
+    >
+      <Icon name={saved ? "heart-filled" : "heart"} size={18} />
+      <span>{saved ? "Saved" : "Save"}</span>
+    </button>
   );
 }
 export function Wordmark({ light = false }) {

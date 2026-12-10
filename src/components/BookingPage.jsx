@@ -1,0 +1,495 @@
+import { useEffect, useMemo, useState } from "react";
+import { Icon, Modal, Notice } from "./UI";
+import { listCollections } from "../lib/gallery";
+import {
+  PAYMENT_LABELS,
+  STATUS_LABELS,
+  formatRM,
+  listEnquiries,
+  paymentSummary,
+  requestedDate,
+  sameDateBookings,
+  updateEnquiry,
+  updatePayment,
+} from "../lib/enquiries";
+import { albumLink, customerWhatsappLink } from "../lib/site";
+
+const FILTERS = ["all", "new", "booked", "completed", "declined"];
+
+function formatDate(value) {
+  if (!value) return "—";
+  return new Date(`${value}T00:00:00`).toLocaleDateString("en-MY", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+function firstName(name) {
+  return String(name || "").trim().split(" ")[0] || "there";
+}
+
+// Studio booking management (US06): new -> booked -> completed, or declined.
+export default function BookingPage({ client }) {
+  const [enquiries, setEnquiries] = useState([]);
+  const [albums, setAlbums] = useState({});
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+  const [filter, setFilter] = useState("all");
+  const [dialog, setDialog] = useState(null); // { kind: "book" | "deliver" | "payment", enquiry }
+  const [shootDate, setShootDate] = useState("");
+  const [notes, setNotes] = useState("");
+  const [driveLink, setDriveLink] = useState("");
+  const [payment, setPayment] = useState({ totalPrice: "", depositPaid: "", paymentStatus: "unpaid" });
+  const [busy, setBusy] = useState(false);
+  const [refresh, setRefresh] = useState(0);
+
+  useEffect(() => {
+    let alive = true;
+    Promise.all([listEnquiries(client), listCollections(client, true)])
+      .then(([rows, collections]) => {
+        if (!alive) return;
+        setEnquiries(rows);
+        setAlbums(Object.fromEntries(collections.map((c) => [c.id, c])));
+      })
+      .catch((e) => alive && setError(e.message))
+      .finally(() => alive && setLoading(false));
+    return () => {
+      alive = false;
+    };
+  }, [client, refresh]);
+
+  const counts = useMemo(() => {
+    const monthStart = new Date();
+    monthStart.setDate(1);
+    monthStart.setHours(0, 0, 0, 0);
+    return {
+      new: enquiries.filter((e) => e.status === "new").length,
+      booked: enquiries.filter((e) => e.status === "booked").length,
+      completed: enquiries.filter((e) => e.status === "completed").length,
+      month: enquiries.filter((e) => new Date(e.created_at) >= monthStart).length,
+      ...enquiries
+        .filter((e) => ["booked", "completed"].includes(e.status))
+        .map(paymentSummary)
+        .reduce((sum, m) => ({ received: sum.received + m.received, balance: sum.balance + m.balance }), {
+          received: 0,
+          balance: 0,
+        }),
+    };
+  }, [enquiries]);
+
+  const shown = filter === "all" ? enquiries : enquiries.filter((e) => e.status === filter);
+  const clash = dialog?.kind === "book" ? sameDateBookings(enquiries, dialog.enquiry, shootDate) : [];
+  // The customer chooses one date; older enquiries without a readable date
+  // let the admin type it in.
+  const fixedDate = dialog?.kind === "book" ? requestedDate(dialog.enquiry) : "";
+
+  function open(kind, enquiry) {
+    setError("");
+    setMessage("");
+    setShootDate(enquiry.shoot_date || requestedDate(enquiry));
+    setNotes(enquiry.booking_notes || "");
+    setDriveLink(enquiry.drive_link || "");
+    setPayment({
+      totalPrice: enquiry.total_price ?? enquiry.estimated_total ?? "",
+      depositPaid: enquiry.deposit_paid ? enquiry.deposit_paid : "",
+      paymentStatus: enquiry.payment_status || "unpaid",
+    });
+    setDialog({ kind, enquiry });
+  }
+
+  async function savePayment(enquiry) {
+    setBusy(true);
+    setError("");
+    try {
+      const updated = await updatePayment(client, enquiry, payment);
+      setEnquiries((list) => list.map((e) => (e.id === updated.id ? updated : e)));
+      setMessage(`Payment for ${updated.reference} saved.`);
+      setDialog(null);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const paymentFields = (
+    <>
+      <label>
+        Total price (RM)
+        <input
+          inputMode="decimal"
+          value={payment.totalPrice}
+          onChange={(e) => setPayment({ ...payment, totalPrice: e.target.value })}
+          placeholder="e.g. 3500"
+        />
+      </label>
+      <label>
+        Deposit received (RM)
+        <input
+          inputMode="decimal"
+          value={payment.depositPaid}
+          onChange={(e) => setPayment({ ...payment, depositPaid: e.target.value })}
+          placeholder="e.g. 1000"
+        />
+      </label>
+      <label>
+        Payment status
+        <select
+          value={payment.paymentStatus}
+          onChange={(e) => setPayment({ ...payment, paymentStatus: e.target.value })}
+        >
+          {Object.entries(PAYMENT_LABELS).map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </label>
+    </>
+  );
+
+  // Shown on new enquiries whose date is already taken by a booking.
+  function dateTaken(e) {
+    if (e.status !== "new") return [];
+    return sameDateBookings(enquiries, e, requestedDate(e));
+  }
+
+  async function change(enquiry, next, details) {
+    setBusy(true);
+    setError("");
+    try {
+      const updated = await updateEnquiry(client, enquiry, next, details);
+      setEnquiries((list) => list.map((e) => (e.id === updated.id ? updated : e)));
+      setMessage(`${updated.reference} is now ${STATUS_LABELS[updated.status]}.`);
+      setDialog(null);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function replyLink(e) {
+    return customerWhatsappLink(
+      e.phone,
+      `Hi ${firstName(e.name)}, thank you for your enquiry ${e.reference} with ThenFrame.`,
+    );
+  }
+
+  function photosLink(e) {
+    return customerWhatsappLink(
+      e.phone,
+      `Hi ${firstName(e.name)}, here are your photos from ThenFrame (${e.reference}): ${e.drive_link}`,
+    );
+  }
+
+  return (
+    <>
+      <div className="stat-grid">
+        <article>
+          <span>Needs follow-up</span>
+          <strong>{loading ? "—" : String(counts.new).padStart(2, "0")}</strong>
+          <small>New enquiries</small>
+        </article>
+        <article>
+          <span>Booked</span>
+          <strong>{loading ? "—" : String(counts.booked).padStart(2, "0")}</strong>
+          <small>Upcoming shoots</small>
+        </article>
+        <article>
+          <span>Completed</span>
+          <strong>{loading ? "—" : String(counts.completed).padStart(2, "0")}</strong>
+          <small>Photos delivered</small>
+        </article>
+        <article>
+          <span>This month</span>
+          <strong>{loading ? "—" : String(counts.month).padStart(2, "0")}</strong>
+          <small>Enquiries received</small>
+        </article>
+      </div>
+      <div className="stat-grid stat-grid-money">
+        <article>
+          <span>Payments received</span>
+          <strong>{loading ? "—" : formatRM(counts.received)}</strong>
+          <small>Deposits and full payments for bookings</small>
+        </article>
+        <article>
+          <span>Balance to collect</span>
+          <strong>{loading ? "—" : formatRM(counts.balance)}</strong>
+          <small>Still owed on booked and completed shoots</small>
+        </article>
+      </div>
+
+      <section className="dashboard-card">
+        <div className="section-heading">
+          <div>
+            <h2>Booking enquiries</h2>
+            <p>Reply on WhatsApp, then confirm the booking and deliver the photos.</p>
+          </div>
+          <button
+            className="button-outline small"
+            disabled={loading}
+            onClick={() => {
+              setLoading(true);
+              setRefresh((n) => n + 1);
+            }}
+          >
+            <Icon name="refresh" size={14} />
+            Refresh
+          </button>
+        </div>
+        <div className="status-filters" role="group" aria-label="Filter by status">
+          {FILTERS.map((f) => (
+            <button
+              key={f}
+              className={filter === f ? "active" : ""}
+              aria-pressed={filter === f}
+              onClick={() => setFilter(f)}
+            >
+              {f === "all" ? "All" : STATUS_LABELS[f]}
+            </button>
+          ))}
+        </div>
+        <Notice>{message}</Notice>
+        {!dialog && <Notice error>{error}</Notice>}
+        {loading ? (
+          <p role="status">Loading enquiries…</p>
+        ) : !shown.length ? (
+          <div className="empty-state">
+            <Icon name="grid" size={28} />
+            <h3>No enquiries here yet.</h3>
+            <p>New enquiries from the website will appear here.</p>
+          </div>
+        ) : (
+          <div className="table-scroll">
+            <table className="enquiry-table">
+              <thead>
+                <tr>
+                  <th>Enquiry</th>
+                  <th>Event</th>
+                  <th>Albums they like</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {shown.map((e) => (
+                  <tr key={e.id}>
+                    <td>
+                      <strong>{e.name}</strong>
+                      <small>
+                        {e.reference} · {e.phone}
+                      </small>
+                      <small>{e.email}</small>
+                      {e.message && <small className="enquiry-message">“{e.message}”</small>}
+                    </td>
+                    <td>
+                      <strong>{e.event_type}</strong>
+                      {e.service_type && <small>{e.service_type}</small>}
+                      {e.packages?.length > 0 && <small className="enquiry-package">{e.packages.join(" · ")}</small>}
+                      {e.add_ons?.length > 0 && <small>Add-ons: {e.add_ons.join(", ")}</small>}
+                      {e.estimated_total != null && <small>Estimate: {formatRM(e.estimated_total)}</small>}
+                      <small>{requestedDate(e) ? formatDate(requestedDate(e)) : e.event_dates}</small>
+                      <small>{e.venue}</small>
+                      {dateTaken(e).length > 0 && (
+                        <small className="enquiry-clash">
+                          Date already booked: {dateTaken(e).map((c) => c.reference).join(", ")}
+                        </small>
+                      )}
+                    </td>
+                    <td>
+                      {e.reference_albums?.length ? (
+                        <ul className="enquiry-albums">
+                          {e.reference_albums.map((id) => (
+                            <li key={id}>
+                              <a href={albumLink(id)} target="_blank" rel="noreferrer">
+                                {albums[id]?.title || "Album no longer available"}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        "—"
+                      )}
+                    </td>
+                    <td>
+                      <span className={`pill enquiry-status ${e.status}`}>
+                        {STATUS_LABELS[e.status]}
+                      </span>
+                      {e.shoot_date && <small>Shoot: {formatDate(e.shoot_date)}</small>}
+                      {e.booking_notes && <small>{e.booking_notes}</small>}
+                      {["booked", "completed"].includes(e.status) && (
+                        <small className={`enquiry-payment ${e.payment_status}`}>
+                          {PAYMENT_LABELS[e.payment_status] || "Unpaid"}
+                          {e.total_price != null &&
+                            ` · ${formatRM(e.total_price)} · Balance ${formatRM(paymentSummary(e).balance)}`}
+                        </small>
+                      )}
+                    </td>
+                    <td className="enquiry-actions">
+                      <a className="button-outline small" href={replyLink(e)} target="_blank" rel="noreferrer">
+                        <Icon name="whatsapp" size={14} />
+                        Reply on WhatsApp
+                      </a>
+                      {e.status === "new" && (
+                        <>
+                          <button className="small" disabled={busy} onClick={() => open("book", e)}>
+                            Confirm booking
+                          </button>
+                          <button className="text-button" disabled={busy} onClick={() => change(e, "declined")}>
+                            Decline
+                          </button>
+                        </>
+                      )}
+                      {e.status === "booked" && (
+                        <>
+                          <button className="small" disabled={busy} onClick={() => open("deliver", e)}>
+                            Mark as delivered
+                          </button>
+                          <button className="text-button" disabled={busy} onClick={() => open("payment", e)}>
+                            Update payment
+                          </button>
+                          <button className="text-button" disabled={busy} onClick={() => change(e, "new")}>
+                            Move back to New
+                          </button>
+                        </>
+                      )}
+                      {e.status === "completed" && (
+                        <>
+                          <a className="small" href={photosLink(e)} target="_blank" rel="noreferrer">
+                            Resend photos link
+                          </a>
+                          <a className="text-button" href={e.drive_link} target="_blank" rel="noreferrer">
+                            Open Drive folder
+                          </a>
+                          <button className="text-button" disabled={busy} onClick={() => open("payment", e)}>
+                            Update payment
+                          </button>
+                        </>
+                      )}
+                      {e.status === "declined" && (
+                        <button className="text-button" disabled={busy} onClick={() => change(e, "new")}>
+                          Reopen
+                        </button>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      {dialog?.kind === "book" && (
+        <Modal title={`Confirm booking · ${dialog.enquiry.reference}`} onClose={() => setDialog(null)}>
+          <form
+            className="stack-form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              change(dialog.enquiry, "booked", { shootDate, notes, ...payment });
+            }}
+          >
+            {fixedDate ? (
+              <p>
+                {dialog.enquiry.name}’s event date: <strong>{formatDate(fixedDate)}</strong>
+              </p>
+            ) : (
+              <>
+                <p>
+                  {dialog.enquiry.name} asked for: <strong>{dialog.enquiry.event_dates}</strong>
+                </p>
+                <label>
+                  Shoot date *
+                  <input type="date" value={shootDate} onChange={(e) => setShootDate(e.target.value)} required />
+                </label>
+              </>
+            )}
+            {clash.length > 0 && (
+              <Notice error>
+                This date is already booked: {clash.map((c) => `${c.reference} (${c.name})`).join(", ")}.
+                Confirm only if the studio can cover both, otherwise decline this enquiry.
+              </Notice>
+            )}
+            <label>
+              Package and notes
+              <textarea
+                rows={3}
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder="e.g. Reception, full day, 1 videographer"
+              />
+            </label>
+            {dialog.enquiry.packages?.length > 0 && (
+              <p className="muted">
+                Customer chose: {dialog.enquiry.packages.join(" · ")}
+                {dialog.enquiry.add_ons?.length > 0 && ` + ${dialog.enquiry.add_ons.join(", ")}`}. The total
+                starts from their estimate; change it to the agreed price.
+              </p>
+            )}
+            {paymentFields}
+            <Notice error>{error}</Notice>
+            <button className="primary" disabled={busy}>
+              {busy ? "Saving…" : "Confirm booking"}
+            </button>
+          </form>
+        </Modal>
+      )}
+
+      {dialog?.kind === "payment" && (
+        <Modal title={`Payment · ${dialog.enquiry.reference}`} onClose={() => setDialog(null)}>
+          <form
+            className="stack-form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              savePayment(dialog.enquiry);
+            }}
+          >
+            <p>
+              Record what {dialog.enquiry.name} has paid. Payment itself is still
+              taken outside the website.
+            </p>
+            {paymentFields}
+            <Notice error>{error}</Notice>
+            <button className="primary" disabled={busy}>
+              {busy ? "Saving…" : "Save payment"}
+            </button>
+          </form>
+        </Modal>
+      )}
+
+      {dialog?.kind === "deliver" && (
+        <Modal title={`Mark as delivered · ${dialog.enquiry.reference}`} onClose={() => setDialog(null)}>
+          <form
+            className="stack-form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              change(dialog.enquiry, "completed", { driveLink });
+            }}
+          >
+            <p>
+              Paste the Google Drive link you sent to {dialog.enquiry.name}. It is
+              saved here so you can resend it if they lose it.
+            </p>
+            <label>
+              Google Drive link *
+              <input
+                type="url"
+                value={driveLink}
+                onChange={(e) => setDriveLink(e.target.value)}
+                placeholder="https://drive.google.com/…"
+                required
+              />
+            </label>
+            <Notice error>{error}</Notice>
+            <button className="primary" disabled={busy}>
+              {busy ? "Saving…" : "Mark as delivered"}
+            </button>
+          </form>
+        </Modal>
+      )}
+    </>
+  );
+}

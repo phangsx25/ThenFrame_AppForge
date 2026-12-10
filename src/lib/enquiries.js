@@ -1,0 +1,202 @@
+import { packageChoice } from "./packages";
+
+// Booking enquiries (US05, US06). Guests submit through the submit_enquiry
+// database function; only the studio admin can read or update enquiries.
+export const ENQUIRY_STATUSES = ["new", "booked", "completed", "declined"];
+export const STATUS_LABELS = {
+  new: "New",
+  booked: "Booked",
+  completed: "Completed",
+  declined: "Declined",
+};
+export const PAYMENT_LABELS = {
+  unpaid: "Unpaid",
+  deposit: "Deposit paid",
+  paid: "Fully paid",
+};
+// Customers can tick every saved album; this cap only blocks abuse.
+export const MAX_REFERENCE_ALBUMS = 20;
+
+const required = (result) => {
+  if (result.error) throw result.error;
+  return result.data;
+};
+
+export function enquiryValues(form) {
+  const text = (value) => String(value || "").trim();
+  const values = {
+    name: text(form.name),
+    phone: text(form.phone),
+    email: text(form.email).toLowerCase(),
+    serviceType: text(form.serviceType),
+    eventType: text(form.eventType),
+    date: text(form.date),
+    venue: text(form.venue),
+    heard: text(form.heard),
+    message: text(form.message),
+  };
+  if (!values.name) throw new Error("Enter your name.");
+  if (values.phone.replace(/\D/g, "").length < 7)
+    throw new Error("Enter a phone number with at least 7 digits.");
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(values.email))
+    throw new Error("Enter a valid email address.");
+  if (!["Photography", "Videography", "Combo Photo & Video"].includes(values.serviceType))
+    throw new Error("Choose the service you need.");
+  if (!values.eventType) throw new Error("Choose your event type.");
+  if (!values.date) throw new Error("Enter the date of your event.");
+  if (!values.venue) throw new Error("Enter the venue.");
+  if (!values.heard) throw new Error("Tell us how you heard about us.");
+  if (values.message.length > 2000)
+    throw new Error("Keep your message under 2000 characters.");
+  return values;
+}
+
+// Saves the enquiry and returns its reference, e.g. "TF-0012".
+export async function submitEnquiry(client, form, albumIds = [], addOnIds = []) {
+  const v = enquiryValues(form);
+  const choice = packageChoice(form, addOnIds);
+  if (albumIds.length > MAX_REFERENCE_ALBUMS)
+    throw new Error(`Choose at most ${MAX_REFERENCE_ALBUMS} reference albums.`);
+  return required(
+    await client.rpc("submit_enquiry", {
+      p_name: v.name,
+      p_phone: v.phone,
+      p_email: v.email,
+      p_event_type: v.eventType,
+      p_event_dates: v.date,
+      p_venue: v.venue,
+      p_heard_from: v.heard,
+      p_message: v.message,
+      p_reference_albums: albumIds,
+      p_service_type: v.serviceType,
+      p_packages: choice.packages,
+      p_add_ons: choice.addOns,
+      p_estimated_total: choice.total,
+    }),
+  );
+}
+
+export async function listEnquiries(client) {
+  return required(
+    await client
+      .from("enquiries")
+      .select("*")
+      .order("created_at", { ascending: false }),
+  );
+}
+
+// Moves an enquiry along new -> booked -> completed (or new -> declined).
+export function statusChange(enquiry, next, details = {}) {
+  const allowed = {
+    new: ["booked", "declined"],
+    booked: ["completed", "new"],
+    declined: ["new"],
+    completed: [],
+  };
+  if (!allowed[enquiry.status]?.includes(next))
+    throw new Error(`An enquiry cannot move from ${STATUS_LABELS[enquiry.status]} to ${STATUS_LABELS[next]}.`);
+  const patch = { status: next };
+  if (next === "booked") {
+    if (!details.shootDate) throw new Error("Choose the shoot date.");
+    patch.shoot_date = details.shootDate;
+    patch.booking_notes = String(details.notes || "").trim().slice(0, 1000);
+    Object.assign(patch, paymentPatch(details));
+  }
+  if (next === "completed") {
+    const link = String(details.driveLink || "").trim();
+    if (!/^https:\/\/\S+$/.test(link))
+      throw new Error("Paste the Google Drive link (starting with https://).");
+    patch.drive_link = link;
+  }
+  if (next === "new") {
+    patch.shoot_date = null;
+  }
+  return patch;
+}
+
+export async function updateEnquiry(client, enquiry, next, details) {
+  const patch = statusChange(enquiry, next, details);
+  return required(
+    await client
+      .from("enquiries")
+      .update(patch)
+      .eq("id", enquiry.id)
+      .select()
+      .single(),
+  );
+}
+
+// The customer's event date as "2027-03-12". New enquiries store it that way;
+// older ones hold text such as "12 Mar 2027, 13 Mar 2027" (first date used).
+export function requestedDate(enquiry) {
+  const text = String(enquiry?.event_dates || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return text;
+  const parsed = new Date(text.split(",")[0].trim());
+  if (Number.isNaN(parsed.getTime())) return "";
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${parsed.getFullYear()}-${pad(parsed.getMonth() + 1)}-${pad(parsed.getDate())}`;
+}
+
+// Checks the payment fields typed by the admin and returns the columns to save.
+export function paymentPatch(details = {}) {
+  const status = details.paymentStatus || "unpaid";
+  if (!PAYMENT_LABELS[status]) throw new Error("Choose a payment status.");
+  const money = (value, label) => {
+    const text = String(value ?? "").trim();
+    if (!text) return null;
+    const amount = Number(text);
+    if (!Number.isFinite(amount) || amount < 0)
+      throw new Error(`Enter the ${label} as a number, e.g. 3500.`);
+    return Math.round(amount * 100) / 100;
+  };
+  const total = money(details.totalPrice, "total price");
+  const deposit = money(details.depositPaid, "deposit") ?? 0;
+  if (status !== "unpaid" && total === null)
+    throw new Error("Enter the total price first.");
+  if (total !== null && deposit > total)
+    throw new Error("The deposit cannot be more than the total price.");
+  if (status === "deposit" && !deposit)
+    throw new Error("Enter the deposit received.");
+  return { total_price: total, deposit_paid: deposit, payment_status: status };
+}
+
+// Money received so far and still to collect for one booking.
+export function paymentSummary(enquiry) {
+  const total = Number(enquiry.total_price ?? 0);
+  const received =
+    enquiry.payment_status === "paid"
+      ? total
+      : enquiry.payment_status === "deposit"
+        ? Number(enquiry.deposit_paid || 0)
+        : 0;
+  return { total, received, balance: Math.max(total - received, 0) };
+}
+
+export function formatRM(amount) {
+  return `RM ${Number(amount || 0).toLocaleString("en-MY", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
+export async function updatePayment(client, enquiry, details) {
+  return required(
+    await client
+      .from("enquiries")
+      .update(paymentPatch(details))
+      .eq("id", enquiry.id)
+      .select()
+      .single(),
+  );
+}
+
+// Other booked or completed enquiries on the same shoot date.
+export function sameDateBookings(enquiries, enquiry, date = enquiry.shoot_date) {
+  if (!date) return [];
+  return enquiries.filter(
+    (e) =>
+      e.id !== enquiry.id &&
+      ["booked", "completed"].includes(e.status) &&
+      e.shoot_date === date,
+  );
+}

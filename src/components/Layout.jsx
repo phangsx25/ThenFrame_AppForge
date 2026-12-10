@@ -2,12 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { Icon, Wordmark } from "./UI";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, SITE_LINKS } from "../lib/site";
 import { accountName } from "../lib/account";
+import { useSavedAlbums } from "../lib/savedAlbums";
 // Public header: wordmark plus a "Menu" button that opens a full-screen menu.
 // `overlay` places it transparently over a full-bleed hero image.
 export function Header({ auth, overlay = false }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const toggleRef = useRef(null);
+  const savedCount = useSavedAlbums().length;
   // The header stays fixed at the top; once the page scrolls it gains a solid
   // background so the ThenFrame wordmark is always readable.
   useEffect(() => {
@@ -39,6 +41,15 @@ export function Header({ auth, overlay = false }) {
       <div className="site-header-bar">
         <Wordmark />
         <div className="site-header-actions">
+          <a
+            className="account-link saved-link"
+            href="#/saved"
+            aria-label={`Saved albums (${savedCount})`}
+            title="Saved albums"
+          >
+            <Icon name={savedCount ? "heart-filled" : "heart"} size={18} />
+            {savedCount > 0 && <span className="saved-count">{savedCount}</span>}
+          </a>
           {auth.isAdmin ? (
             <a className="account-link" href="#/admin">
               <Icon name="user" size={16} />
@@ -137,7 +148,7 @@ export function Workspace({
           ))}
           <a
             className={active === "Heritage" ? "active" : ""}
-            href="#/heritage"
+            href="#/admin/heritage"
           >
             <Icon name="photo" size={18} />
             Heritage
