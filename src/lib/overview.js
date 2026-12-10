@@ -58,11 +58,3 @@ export function studioOverview(enquiries, today = new Date()) {
     upcoming: upcoming.slice(0, LIST_SIZE).map((e) => ({ ...e, ...paymentSummary(e) })),
   };
 }
-
-// Published and draft heritage sections, for the Overview's heritage card.
-export async function heritageCounts(client) {
-  const { data, error } = await client.from("heritage_sections").select("published");
-  if (error) throw error;
-  const published = data.filter((row) => row.published).length;
-  return { published, drafts: data.length - published };
-}

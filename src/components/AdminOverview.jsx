@@ -1,26 +1,20 @@
 import { useEffect, useMemo, useState } from "react";
 import { Icon, Notice } from "./UI";
 import { PAYMENT_LABELS, formatRM, listEnquiries } from "../lib/enquiries";
-import { formatDay, heritageCounts, packageName, studioOverview } from "../lib/overview";
+import { formatDay, packageName, studioOverview } from "../lib/overview";
 
 const two = (n) => String(n).padStart(2, "0");
 
-// The studio's main dashboard: bookings first, then the portfolio and the
-// heritage guide at a glance.
+// The studio's main dashboard: bookings first, then the portfolio at a glance.
 export default function AdminOverview({ client, collections, collectionsLoading }) {
   const [enquiries, setEnquiries] = useState([]),
-    [heritage, setHeritage] = useState(null),
     [loading, setLoading] = useState(true),
     [error, setError] = useState("");
 
   useEffect(() => {
     let alive = true;
-    Promise.all([listEnquiries(client), heritageCounts(client).catch(() => null)])
-      .then(([rows, counts]) => {
-        if (!alive) return;
-        setEnquiries(rows);
-        setHeritage(counts);
-      })
+    listEnquiries(client)
+      .then((rows) => alive && setEnquiries(rows))
       .catch((e) => alive && setError(e.message || "The studio overview could not be loaded."))
       .finally(() => alive && setLoading(false));
     return () => {
@@ -157,20 +151,6 @@ export default function AdminOverview({ client, collections, collectionsLoading 
               <div>
                 <dt>Latest</dt>
                 <dd title={latest?.title}>{collectionsLoading ? "—" : latest?.title || "None yet"}</dd>
-              </div>
-            </dl>
-          </section>
-
-          <section className="dashboard-card">
-            <h2>Heritage guide</h2>
-            <dl className="overview-facts">
-              <div>
-                <dt>Published sections</dt>
-                <dd>{heritage ? heritage.published : "—"}</dd>
-              </div>
-              <div>
-                <dt>Drafts</dt>
-                <dd>{heritage ? heritage.drafts : "—"}</dd>
               </div>
             </dl>
           </section>
