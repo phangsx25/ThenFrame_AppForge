@@ -14,7 +14,7 @@ import BookingPage from "./components/BookingPage";
 import SavedPage from "./components/SavedPage";
 import ChatComingSoon from "./components/ChatComingSoon";
 import { Header, Workspace } from "./components/Layout";
-import { Notice } from "./components/UI";
+import { LaterCard, Notice } from "./components/UI";
 import "./App.css";
 import "./naq-theme.css";
 
@@ -75,7 +75,7 @@ export default function App({ client = supabase }) {
   }, [route]);
   let page;
   if (
-    ["/admin", "/account", "/booking"].includes(route)
+    ["/admin", "/account", "/admin/heritage", "/booking"].includes(route)
   ) {
     if (!client)
       page = (
@@ -145,11 +145,11 @@ export default function App({ client = supabase }) {
       );
     else
       page =
-        route === "/booking" ? (
+        ["/admin/heritage", "/booking"].includes(route) ? (
           <Workspace
             auth={auth}
             admin
-            active="Booking"
+            active={route === "/admin/heritage" ? "Heritage" : "Booking"}
             onSection={(section) => {
               // Open the admin page on the section chosen in the sidebar.
               sessionStorage.setItem("tf-admin-section", section);
@@ -157,9 +157,17 @@ export default function App({ client = supabase }) {
             }}
           >
             <div className="dashboard-heading">
-              <h1>Booking</h1>
+              <h1>{route === "/admin/heritage" ? "Heritage" : "Booking"}</h1>
             </div>
-            <BookingPage client={client} />
+            {route === "/booking" ? (
+              <BookingPage client={client} />
+            ) : (
+              <LaterCard title="Heritage guide editor">
+                The public guide is live at <a href="#/heritage">Heritage</a>. For
+                now, sections are checked and published in Supabase: a section
+                can only be published once it has a source and a reviewer.
+              </LaterCard>
+            )}
           </Workspace>
         ) : route === "/account" ? (
           <AccountSettings client={client} auth={auth} />
