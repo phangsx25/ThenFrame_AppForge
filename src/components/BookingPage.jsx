@@ -69,13 +69,16 @@ export default function BookingPage({ client }) {
       booked: enquiries.filter((e) => e.status === "booked").length,
       completed: enquiries.filter((e) => e.status === "completed").length,
       month: enquiries.filter((e) => new Date(e.created_at) >= monthStart).length,
-      ...enquiries
+      // Revenue is money earned: completed shoots, which are always paid in full.
+      revenue: enquiries
+        .filter((e) => e.status === "completed")
+        .reduce((sum, e) => sum + paymentSummary(e).received, 0),
+      received: enquiries
         .filter((e) => ["booked", "completed"].includes(e.status))
-        .map(paymentSummary)
-        .reduce((sum, m) => ({ received: sum.received + m.received, balance: sum.balance + m.balance }), {
-          received: 0,
-          balance: 0,
-        }),
+        .reduce((sum, e) => sum + paymentSummary(e).received, 0),
+      balance: enquiries
+        .filter((e) => e.status === "booked")
+        .reduce((sum, e) => sum + paymentSummary(e).balance, 0),
     };
   }, [enquiries]);
 
@@ -212,18 +215,18 @@ export default function BookingPage({ client }) {
       <div className="stat-grid stat-grid-money">
         <article>
           <span>Total revenue</span>
-          <strong>{loading ? "—" : formatRM(counts.received + counts.balance)}</strong>
-          <small>Value of booked and completed shoots</small>
+          <strong>{loading ? "—" : formatRM(counts.revenue)}</strong>
+          <small>Completed shoots, paid in full</small>
         </article>
         <article>
           <span>Payments received</span>
           <strong>{loading ? "—" : formatRM(counts.received)}</strong>
-          <small>Deposits and full payments for bookings</small>
+          <small>Deposits and full payments so far</small>
         </article>
         <article>
           <span>Balance to collect</span>
           <strong>{loading ? "—" : formatRM(counts.balance)}</strong>
-          <small>Still owed on booked and completed shoots</small>
+          <small>Still owed on upcoming booked shoots</small>
         </article>
       </div>
 
@@ -369,9 +372,6 @@ export default function BookingPage({ client }) {
                           <a className="text-button" href={e.drive_link} target="_blank" rel="noreferrer">
                             Open Drive folder
                           </a>
-                          <button className="text-button" disabled={busy} onClick={() => open("payment", e)}>
-                            Update payment
-                          </button>
                         </>
                       )}
                       {e.status === "declined" && (
@@ -474,6 +474,15 @@ export default function BookingPage({ client }) {
               change(dialog.enquiry, "completed", { driveLink });
             }}
           >
+            {dialog.enquiry.payment_status !== "paid" && (
+              <div className="notice error" role="alert">
+                {formatRM(paymentSummary(dialog.enquiry).balance)} is still to collect. A booking can only be
+                marked as delivered once it is paid in full.{" "}
+                <button type="button" className="text-button" onClick={() => open("payment", dialog.enquiry)}>
+                  Update payment
+                </button>
+              </div>
+            )}
             <p>
               Paste the Google Drive link you sent to {dialog.enquiry.name}. It is
               saved here so you can resend it if they lose it.
@@ -489,7 +498,7 @@ export default function BookingPage({ client }) {
               />
             </label>
             <Notice error>{error}</Notice>
-            <button className="primary" disabled={busy}>
+            <button className="primary" disabled={busy || dialog.enquiry.payment_status !== "paid"}>
               {busy ? "Saving…" : "Mark as delivered"}
             </button>
           </form>

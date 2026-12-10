@@ -103,6 +103,9 @@ export function statusChange(enquiry, next, details = {}) {
     Object.assign(patch, paymentPatch(details));
   }
   if (next === "completed") {
+    // A shoot is only done once it is paid in full: completed jobs never owe money.
+    if (enquiry.payment_status !== "paid")
+      throw new Error("Record the full payment before marking this booking as delivered.");
     const link = String(details.driveLink || "").trim();
     if (!/^https:\/\/\S+$/.test(link))
       throw new Error("Paste the Google Drive link (starting with https://).");

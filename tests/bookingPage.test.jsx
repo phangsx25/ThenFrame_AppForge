@@ -14,10 +14,10 @@ function client() {
 }
 
 describe("booking page money cards (US06)", () => {
-  it("shows total revenue, payments received and the balance", async () => {
+  it("counts revenue from completed shoots only, and the balance from booked ones", async () => {
     render(<BookingPage client={client()} />);
     const revenue = (await screen.findByText("Total revenue")).closest("article");
-    expect(revenue).toHaveTextContent("RM 6,750");
+    expect(revenue).toHaveTextContent("RM 1,850");
     expect(screen.getByText("Payments received").closest("article")).toHaveTextContent("RM 2,750");
     expect(screen.getByText("Balance to collect").closest("article")).toHaveTextContent("RM 4,000");
   });

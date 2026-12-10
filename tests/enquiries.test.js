@@ -110,8 +110,15 @@ describe("enquiry status (US06)", () => {
     expect(() => statusChange(enquiry, "booked", {})).toThrow("Choose the shoot date.");
   });
 
+  it("completes only when fully paid", () => {
+    const booked = { ...enquiry, status: "booked", payment_status: "deposit" };
+    expect(() => statusChange(booked, "completed", { driveLink: "https://drive.google.com/x" })).toThrow(
+      "Record the full payment",
+    );
+  });
+
   it("completes only with a Drive link", () => {
-    const booked = { ...enquiry, status: "booked" };
+    const booked = { ...enquiry, status: "booked", payment_status: "paid" };
     expect(() => statusChange(booked, "completed", { driveLink: "drive" })).toThrow("Google Drive link");
     expect(statusChange(booked, "completed", { driveLink: "https://drive.google.com/x" })).toEqual({
       status: "completed",
