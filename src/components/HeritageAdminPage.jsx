@@ -1,6 +1,12 @@
-
-import { useEffect, useState } from "react";
-import { HERITAGE_CATEGORIES } from "../lib/heritage";
+import { useCallback, useEffect, useState } from "react";
+import { Icon, Modal, Notice } from "./UI";
+import {
+  HERITAGE_CATEGORIES,
+  deleteHeritage,
+  heritageValues,
+  listHeritage,
+  saveHeritage,
+} from "../lib/heritage";
 
 const emptyForm = {
   category: HERITAGE_CATEGORIES[0],
@@ -14,213 +20,211 @@ const emptyForm = {
   published: false,
 };
 
+// US07: the studio adds, edits, publishes and deletes heritage sections.
+// Built by Munif; a section is only published once it has a source and a
+// checker, so the public guide stays accurate.
 export function HeritageAdminPage({ client }) {
-  const [sections, setSections] = useState([]);
-  const [form, setForm] = useState(emptyForm);
-  const [editingId, setEditingId] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
+  const [sections, setSections] = useState([]),
+    [form, setForm] = useState(emptyForm),
+    [editing, setEditing] = useState(null),
+    [removing, setRemoving] = useState(null),
+    [loading, setLoading] = useState(true),
+    [saving, setSaving] = useState(false),
+    [error, setError] = useState(""),
+    [message, setMessage] = useState("");
 
-  async function loadSections() {
-    setLoading(true);
-    const { data, error } = await client
-      .from("heritage_sections")
-      .select("*")
-      .order("category")
-      .order("sort_order");
-
-    if (error) setError(error.message);
-    else setSections(data || []);
-
-    setLoading(false);
-  }
-
-  useEffect(() => {
-    loadSections();
+  const load = useCallback(async () => {
+    setSections(await listHeritage(client, { includeDrafts: true }));
   }, [client]);
 
-  function updateField(event) {
+  useEffect(() => {
+    let alive = true;
+    listHeritage(client, { includeDrafts: true })
+      .then((rows) => alive && setSections(rows))
+      .catch((e) => alive && setError(e.message))
+      .finally(() => alive && setLoading(false));
+    return () => {
+      alive = false;
+    };
+  }, [client]);
+
+  function update(event) {
     const { name, value, type, checked } = event.target;
-    setForm((current) => ({
-      ...current,
-      [name]: type === "checkbox" ? checked : value,
-    }));
+    setForm((current) => ({ ...current, [name]: type === "checkbox" ? checked : value }));
   }
 
-  function editSection(section) {
-    setEditingId(section.id);
+  function edit(section) {
+    setEditing(section);
     setForm({
       ...emptyForm,
       ...section,
+      body: section.body || "",
       image_url: section.image_url || "",
+      source: section.source || "",
       reviewed_by: section.reviewed_by || "",
     });
     setError("");
     setMessage("");
   }
 
-  function resetForm() {
-    setEditingId(null);
+  function reset() {
+    setEditing(null);
     setForm(emptyForm);
   }
 
-  async function handleSubmit(event) {
+  async function submit(event) {
     event.preventDefault();
     setError("");
     setMessage("");
-
-    if (form.published && (!form.source.trim() || !form.reviewed_by.trim())) {
-      setError("A source and reviewer are required before publishing.");
-      return;
-    }
-
-    if (form.image_url && !form.image_url.startsWith("https://")) {
-      setError("Image URL must begin with https://");
-      return;
-    }
-
     setSaving(true);
-
-    const payload = {
-      ...form,
-      title: form.title.trim(),
-      summary: form.summary.trim(),
-      body: form.body.trim(),
-      image_url: form.image_url.trim() || null,
-      sort_order: Number(form.sort_order),
-      source: form.source.trim(),
-      reviewed_by: form.reviewed_by.trim() || null,
-      reviewed_at: form.published ? new Date().toISOString() : null,
-    };
-
-    const result = editingId
-      ? await client.from("heritage_sections").update(payload).eq("id", editingId)
-      : await client.from("heritage_sections").insert(payload);
-
-    if (result.error) {
-      setError(result.error.message);
-    } else {
-      setMessage("Heritage section saved successfully.");
-      resetForm();
-      await loadSections();
-    }
-
-    setSaving(false);
-  }
-
-  async function deleteSection(id) {
-    if (!window.confirm("Delete this heritage section?")) return;
-
-    const { error } = await client
-      .from("heritage_sections")
-      .delete()
-      .eq("id", id);
-
-    if (error) setError(error.message);
-    else {
-      setMessage("Heritage section deleted.");
-      await loadSections();
+    try {
+      const values = heritageValues(form, editing);
+      await saveHeritage(client, values, editing?.id);
+      setMessage(`${values.title} is saved${values.published ? " and published" : " as a draft"}.`);
+      reset();
+      await load();
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setSaving(false);
     }
   }
+
+  async function confirmDelete() {
+    setSaving(true);
+    setError("");
+    try {
+      await deleteHeritage(client, removing.id);
+      setMessage(`${removing.title} is deleted.`);
+      if (editing?.id === removing.id) reset();
+      setRemoving(null);
+      await load();
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  const published = sections.filter((s) => s.published).length;
 
   return (
-    <div className="heritage-admin">
-      <section className="heritage-admin-form">
-        <h2>{editingId ? "Edit section" : "Add a heritage section"}</h2>
+    <>
+      <Notice error>{error}</Notice>
+      <Notice>{message}</Notice>
+      <div className="heritage-admin">
+        <section className="dashboard-card">
+          <h2>{editing ? `Edit ${editing.title}` : "Add a heritage section"}</h2>
+          <p>A section shows on the public guide only when it is published.</p>
+          <form className="heritage-admin-form" onSubmit={submit}>
+            <label>
+              Topic
+              <select name="category" value={form.category} onChange={update}>
+                {HERITAGE_CATEGORIES.map((category) => (
+                  <option key={category}>{category}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Title
+              <input name="title" value={form.title} onChange={update} required maxLength={120} />
+            </label>
+            <label>
+              Summary
+              <textarea name="summary" value={form.summary} onChange={update} required maxLength={300} rows={3} />
+            </label>
+            <label>
+              Full description <small>(optional)</small>
+              <textarea name="body" value={form.body} onChange={update} maxLength={3000} rows={4} />
+            </label>
+            <div className="heritage-admin-row">
+              <label>
+                Image link <small>(optional)</small>
+                <input name="image_url" value={form.image_url} onChange={update} placeholder="https://…" />
+              </label>
+              <label>
+                Order
+                <input name="sort_order" type="number" min="0" value={form.sort_order} onChange={update} />
+              </label>
+            </div>
+            <label>
+              Source
+              <input name="source" value={form.source} onChange={update} placeholder="Book, website or person" />
+            </label>
+            <label>
+              Checked by
+              <input name="reviewed_by" value={form.reviewed_by} onChange={update} />
+            </label>
+            <label className="heritage-admin-check">
+              <input type="checkbox" name="published" checked={form.published} onChange={update} />
+              Publish on the heritage guide
+            </label>
+            <div className="heritage-admin-actions">
+              <button className="primary" disabled={saving}>
+                {saving ? "Saving…" : editing ? "Save changes" : "Add section"}
+              </button>
+              {editing && (
+                <button type="button" className="button-outline" onClick={reset} disabled={saving}>
+                  Cancel
+                </button>
+              )}
+            </div>
+          </form>
+        </section>
 
-        {error && <p role="alert">{error}</p>}
-        {message && <p role="status">{message}</p>}
-
-        <form onSubmit={handleSubmit}>
-          <label>
-            Category
-            <select name="category" value={form.category} onChange={updateField}>
-              {HERITAGE_CATEGORIES.map((category) => (
-                <option key={category} value={category}>{category}</option>
+        <section className="dashboard-card">
+          <h2>Sections</h2>
+          <p>
+            {loading ? "Loading…" : `${published} published · ${sections.length - published} drafts`}
+          </p>
+          {!loading && !sections.length ? (
+            <p className="overview-empty">No heritage sections yet. Add the first one.</p>
+          ) : (
+            <ul className="heritage-admin-list">
+              {sections.map((s) => (
+                <li key={s.id} className={editing?.id === s.id ? "is-editing" : ""}>
+                  <div>
+                    <strong>{s.title}</strong>
+                    <small>
+                      {s.category} · <span className={`heritage-state ${s.published ? "live" : "draft"}`}>
+                        {s.published ? "Published" : "Draft"}
+                      </span>
+                    </small>
+                  </div>
+                  <button type="button" className="button-outline small" onClick={() => edit(s)}>
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    className="button-outline small danger"
+                    aria-label={`Delete ${s.title}`}
+                    onClick={() => setRemoving(s)}
+                  >
+                    <Icon name="trash" size={14} />
+                  </button>
+                </li>
               ))}
-            </select>
-          </label>
-
-          <label>
-            Title
-            <input name="title" value={form.title} onChange={updateField} required />
-          </label>
-
-          <label>
-            Summary
-            <textarea name="summary" value={form.summary} onChange={updateField} required maxLength={300} />
-          </label>
-
-          <label>
-            Full description
-            <textarea name="body" value={form.body} onChange={updateField} maxLength={3000} />
-          </label>
-
-          <label>
-            Image URL (optional)
-            <input name="image_url" value={form.image_url} onChange={updateField} placeholder="https://..." />
-          </label>
-
-          <label>
-            Display order
-            <input name="sort_order" type="number" value={form.sort_order} onChange={updateField} />
-          </label>
-
-          <label>
-            Information source
-            <input name="source" value={form.source} onChange={updateField} required={form.published} />
-          </label>
-
-          <label>
-            Checked by
-            <input name="reviewed_by" value={form.reviewed_by} onChange={updateField} required={form.published} />
-          </label>
-
-          <label>
-            <input type="checkbox" name="published" checked={form.published} onChange={updateField} />
-            Publish this section
-          </label>
-
-          <button type="submit" disabled={saving}>
-            {saving ? "Saving..." : editingId ? "Update section" : "Add section"}
-          </button>
-
-          {editingId && (
-            <button type="button" onClick={resetForm}>
-              Cancel editing
-            </button>
+            </ul>
           )}
-        </form>
-      </section>
+        </section>
+      </div>
 
-      <section className="heritage-admin-list">
-        <h2>Existing sections</h2>
-
-        {loading ? (
-          <p>Loading sections...</p>
-        ) : sections.length === 0 ? (
-          <p>No heritage sections found.</p>
-        ) : (
-          sections.map((section) => (
-            <article key={section.id} className="heritage-admin-item">
-              <div>
-                <strong>{section.title}</strong>
-                <p>{section.category} · {section.published ? "Published" : "Draft"}</p>
-              </div>
-
-              <button type="button" onClick={() => editSection(section)}>
-                Edit
-              </button>
-
-              <button type="button" onClick={() => deleteSection(section.id)}>
-                Delete
-              </button>
-            </article>
-          ))
-        )}
-      </section>
-    </div>
+      {removing && (
+        <Modal title="Delete this section?" onClose={() => !saving && setRemoving(null)}>
+          <p>
+            <strong>{removing.title}</strong> ({removing.category}) will be removed
+            {removing.published ? " from the public guide" : ""}. This cannot be undone.
+          </p>
+          <div className="heritage-admin-actions">
+            <button className="primary danger-fill" onClick={confirmDelete} disabled={saving}>
+              {saving ? "Deleting…" : "Delete section"}
+            </button>
+            <button className="button-outline" onClick={() => setRemoving(null)} disabled={saving}>
+              Keep it
+            </button>
+          </div>
+        </Modal>
+      )}
+    </>
   );
 }

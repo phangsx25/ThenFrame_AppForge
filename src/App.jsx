@@ -15,7 +15,7 @@ import BookingPage from "./components/BookingPage";
 import SavedPage from "./components/SavedPage";
 import ChatComingSoon from "./components/ChatComingSoon";
 import { Header, Workspace } from "./components/Layout";
-import { LaterCard, Notice } from "./components/UI";
+import { Notice } from "./components/UI";
 import "./App.css";
 import "./naq-theme.css";
 

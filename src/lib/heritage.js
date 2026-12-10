@@ -33,3 +33,46 @@ export function groupHeritage(sections) {
   })).filter((group) => group.sections.length);
 }
 
+
+// Checks the admin's heritage form and returns the row to save. A section
+// can only be published with a source and the name of who checked it (AC7);
+// the review date is set when it is published and kept on later edits.
+export function heritageValues(form, previous = null, now = new Date()) {
+  const text = (value) => String(value ?? "").trim();
+  const values = {
+    category: form.category,
+    title: text(form.title),
+    summary: text(form.summary),
+    body: text(form.body),
+    image_url: text(form.image_url) || null,
+    sort_order: Number(form.sort_order) || 0,
+    source: text(form.source),
+    reviewed_by: text(form.reviewed_by) || null,
+    published: Boolean(form.published),
+  };
+  if (!HERITAGE_CATEGORIES.includes(values.category)) throw new Error("Choose a topic.");
+  if (!values.title) throw new Error("Add a title.");
+  if (values.title.length > 120) throw new Error("Keep the title under 120 characters.");
+  if (!values.summary) throw new Error("Add a short summary.");
+  if (values.summary.length > 300) throw new Error("Keep the summary under 300 characters.");
+  if (values.body.length > 3000) throw new Error("Keep the full description under 3000 characters.");
+  if (values.image_url && !values.image_url.startsWith("https://"))
+    throw new Error("The image link must start with https://");
+  if (values.published && (!values.source || !values.reviewed_by))
+    throw new Error("Add the source and who checked it before publishing.");
+  values.reviewed_at = values.reviewed_by
+    ? previous?.reviewed_at && previous.reviewed_by === values.reviewed_by
+      ? previous.reviewed_at
+      : now.toISOString()
+    : null;
+  return values;
+}
+
+export async function saveHeritage(client, values, id) {
+  const table = client.from("heritage_sections");
+  return required(await (id ? table.update(values).eq("id", id) : table.insert(values)).select().single());
+}
+
+export async function deleteHeritage(client, id) {
+  return required(await client.from("heritage_sections").delete().eq("id", id));
+}
