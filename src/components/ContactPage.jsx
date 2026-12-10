@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Footer, Icon, Notice, PhotoSlot } from "./UI";
 import { Header } from "./Layout";
+import { DatePicker } from "./DatePicker";
+import { localToday } from "../lib/calendar";
 import {
   EVENT_OPTIONS,
   HEARD_OPTIONS,
@@ -24,7 +26,6 @@ import { readSavedAlbums, toggleSavedAlbum, useSavedAlbums } from "../lib/savedA
 // Client photograph still pending. Set to an image URL to replace the banner.
 const CONTACT_BANNER_IMAGE = null;
 
-const today = () => new Date().toISOString().slice(0, 10);
 // "2027-03-12" -> "12 Mar 2027" for the WhatsApp message and the studio.
 function readableDate(value) {
   return new Date(`${value}T00:00:00`).toLocaleDateString("en-GB", {
@@ -407,28 +408,28 @@ export function ContactPage({ client, auth, preselectId = null }) {
                   </label>
                 ))}
               </fieldset>
-              <label className="tf-field">
-                <span>Date of event *</span>
-                <input
-                  type="date"
-                  name="date"
-                  min={today()}
+              <div className="tf-field">
+                <label htmlFor="event-date">Date of event *</label>
+                <DatePicker
+                  id="event-date"
                   value={form.date}
-                  onChange={change}
-                  required
-                  aria-invalid={dateTaken || undefined}
-                  aria-describedby={dateTaken ? "date-taken" : undefined}
+                  onChange={(date) => setForm({ ...form, date })}
+                  min={localToday()}
+                  booked={bookedDates}
+                  invalid={dateTaken}
+                  describedBy={dateTaken ? "date-taken date-hint" : "date-hint"}
                 />
                 {dateTaken && (
                   <small id="date-taken" className="tf-field-error" role="alert">
                     {DATE_TAKEN_MESSAGE}
                   </small>
                 )}
-                <small className="tf-field-hint">
+                <small id="date-hint" className="tf-field-hint">
                   Celebrating over more than one day? Choose the first day and
-                  list the other dates in your message.
+                  list the other dates in your message. Greyed-out dates are
+                  already booked.
                 </small>
-              </label>
+              </div>
               <TextField
                 label="Venue of the event(s)"
                 name="venue"

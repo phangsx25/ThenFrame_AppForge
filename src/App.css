@@ -4547,3 +4547,116 @@ a.tf-strip-frame {
     grid-template-columns: 1fr;
   }
 }
+
+/* Enquiry date picker: booked days are greyed out (US05). */
+.tf-field > label {
+  padding: 0;
+  color: var(--wine-dark);
+  font: 14px var(--serif);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.tf-datepicker {
+  position: relative;
+}
+.tf-datepicker-toggle {
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 20px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #e3d3d2;
+  background: var(--cream);
+  color: var(--wine-dark);
+  font: 17px var(--serif);
+  text-align: left;
+  cursor: pointer;
+}
+.tf-datepicker-toggle[aria-invalid="true"] {
+  border-color: #b3261e;
+}
+.tf-datepicker-placeholder {
+  color: #9a7480;
+}
+.tf-datepicker-panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  width: min(340px, 100%);
+  padding: 14px;
+  border: 1px solid #e3d3d2;
+  background: #fff;
+  box-shadow: 0 12px 30px rgb(75 13 11 / 14%);
+}
+.tf-datepicker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: var(--wine-dark);
+  font: 16px var(--serif);
+}
+.tf-datepicker-head button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  color: var(--wine-dark);
+  font-size: 24px;
+  cursor: pointer;
+}
+.tf-datepicker-head button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.tf-datepicker-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.tf-datepicker-weekday {
+  padding: 4px 0;
+  color: #9a7480;
+  font: 12px var(--sans);
+  text-align: center;
+}
+.tf-datepicker-day {
+  height: 40px;
+  border: 0;
+  background: none;
+  color: var(--wine-dark);
+  font: 15px var(--sans);
+  cursor: pointer;
+}
+.tf-datepicker-day:hover:not(:disabled) {
+  background: #faf5f4;
+}
+.tf-datepicker-day.is-selected {
+  background: var(--wine);
+  color: #fff;
+}
+.tf-datepicker-day:disabled {
+  color: #c9bcbd;
+  cursor: not-allowed;
+}
+.tf-datepicker-day.is-booked {
+  background: #ece7e7;
+  color: #a89a9b;
+  text-decoration: line-through;
+}
+.tf-datepicker-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  color: #756770;
+  font: 12px var(--sans);
+}
+.tf-datepicker-key {
+  width: 14px;
+  height: 14px;
+  background: #ece7e7;
+}
