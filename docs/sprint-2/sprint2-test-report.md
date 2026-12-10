@@ -1,7 +1,7 @@
 # Sprint 2 — Test Report
 
 **Scope:** US05–US08, 19 November–9 December 2026.
-**Status:** All automated checks pass (8 December 2026): 8 acceptance criteria passed by automated checks. 20 criteria were tested manually on the live site on 10 December 2026 and all passed (reported by Phang): US05 [#85](https://github.com/phangsx25/ThenFrame_AppForge/issues/85), US06 [#90](https://github.com/phangsx25/ThenFrame_AppForge/issues/90), US07 [#95](https://github.com/phangsx25/ThenFrame_AppForge/issues/95), US08 [#105](https://github.com/phangsx25/ThenFrame_AppForge/issues/105).
+**Status:** All automated checks pass (re-run on `main` on 10 December 2026; first run 8 December): 8 acceptance criteria passed by automated checks. 20 criteria were tested manually on the live site on 10 December 2026 and all passed (reported by Phang): US05 [#85](https://github.com/phangsx25/ThenFrame_AppForge/issues/85), US06 [#90](https://github.com/phangsx25/ThenFrame_AppForge/issues/90), US07 [#95](https://github.com/phangsx25/ThenFrame_AppForge/issues/95), US08 [#105](https://github.com/phangsx25/ThenFrame_AppForge/issues/105).
 **Requirements:** [Sprint 2 stories](sprint2-user-story.md). US05 and US06 criteria follow the 29 November and 4 December 2026 revisions; Product Owner confirmation is pending. Existing historical checks and their limits remain in [VERIFICATION.md](../VERIFICATION.md).
 
 Work progress and responsibility are recorded in the [shared daily log](../daily-log.md). This report records test steps, actual outcomes, defects and retest evidence.
@@ -13,15 +13,15 @@ Work progress and responsibility are recorded in the [shared daily log](../daily
 | Who runs them | The computer: Vitest, the burndown script tests, lint, build and audit | A person, in a real browser or on a phone |
 | What they check | Form validation, enquiry and status logic, payment sums, package totals, heritage page behaviour | What a customer, admin or visitor sees and does on the site, with the real database |
 | Where results are recorded | [Automated tests](#automated-tests) | The manual test tables under each user story |
-| Current result | All checks pass; 8 acceptance criteria passed | 20 criteria passed (10 December 2026) |
+| Current result | All checks pass (141 tests, 10 December 2026); 8 acceptance criteria passed | 20 criteria passed (10 December 2026) |
 
 ## Test session
 
 | | Automated tests | Manual tests |
 | --- | --- | --- |
-| Date | 8 December 2026 | 10 December 2026 |
-| Tester | Phang | Phang (planned: Awwab, QA): US05 [#85](https://github.com/phangsx25/ThenFrame_AppForge/issues/85), US06 [#90](https://github.com/phangsx25/ThenFrame_AppForge/issues/90), US07 [#95](https://github.com/phangsx25/ThenFrame_AppForge/issues/95), US08 [#105](https://github.com/phangsx25/ThenFrame_AppForge/issues/105) |
-| Where | Local machine, branch `feat/sprint2-booking-enquiries` at `10da6ec` | Live site https://then-frame-app-forge.vercel.app (`main`, 10 December 2026) |
+| Date | 8 December 2026; re-run 10 December 2026 | 10 December 2026 |
+| Tester | Phang (10 December re-run by a Claude Code session for Phang) | Phang (planned: Awwab, QA): US05 [#85](https://github.com/phangsx25/ThenFrame_AppForge/issues/85), US06 [#90](https://github.com/phangsx25/ThenFrame_AppForge/issues/90), US07 [#95](https://github.com/phangsx25/ThenFrame_AppForge/issues/95), US08 [#105](https://github.com/phangsx25/ThenFrame_AppForge/issues/105) |
+| Where | Local machine, branch `feat/sprint2-booking-enquiries` at `10da6ec`; re-run on `main` at `14125f6` | Live site https://then-frame-app-forge.vercel.app (`main`, 10 December 2026) |
 | Browser / device | Node.js with jsdom | Desktop browser and a phone |
 | Test data | Mocked Supabase client; no live records created | Test enquiries with dummy names and phone numbers, then decline or delete them so the demo shows no test data |
 
@@ -35,13 +35,15 @@ Run by the computer, no person clicking through the site.
 
 | Command / check | Actual date and commit | Result | Evidence |
 | --- | --- | --- | --- |
-| npm run lint | 8 December 2026, `10da6ec` | Pass | Local execution |
-| npm test (Vitest) | 8 December 2026, `10da6ec` | Pass — 122 tests across 12 files | Local execution |
-| npm test (burndown script, node --test) | 8 December 2026, `10da6ec` | Pass — 5 tests | Local execution |
-| npm run build | 8 December 2026, `10da6ec` | Pass — production/PWA build | Local execution; Vercel preview build succeeded |
-| npm audit --omit=dev | 8 December 2026, `10da6ec` | Pass — 0 vulnerabilities | Local execution |
+| npm run lint | 10 December 2026, `main` `14125f6` | Pass | Cloud session run |
+| npm test (Vitest) | 10 December 2026, `main` `14125f6` | Pass — 141 tests across 16 files | Cloud session run |
+| npm test (burndown script, node --test) | 10 December 2026, `main` `14125f6` | Pass — 5 tests | Cloud session run |
+| npm run build | 10 December 2026, `main` `14125f6` | Pass — production/PWA build | Cloud session run; Vercel production build succeeded |
+| npm audit --omit=dev | 10 December 2026, `main` `14125f6` | Pass — 0 vulnerabilities | Cloud session run |
 
-New Sprint 2 test files: `enquiries.test.js` (36 tests), `packages.test.js` (6), `savedAlbums.test.js` (3), `savedPage.test.jsx` (2), `chatComingSoon.test.jsx` (2) and `heritage.test.jsx` (6). The Sprint 1 tests still pass.
+New Sprint 2 test files: `enquiries.test.js` (32 tests), `packages.test.js` (6), `savedAlbums.test.js` (3), `savedPage.test.jsx` (2), `chatComingSoon.test.jsx` (2), `heritage.test.jsx` (7), `heritageAdmin.test.jsx` (5, US08 admin heritage editor), `overview.test.js` (5, admin dashboard), `datePicker.test.jsx` (4, booked dates on the enquiry calendar) and `bookingPage.test.jsx` (1). The Sprint 1 tests still pass.
+
+Earlier run: on 8 December 2026 on `feat/sprint2-booking-enquiries` at `10da6ec`, lint, 122 Vitest tests across 12 files, 5 burndown tests, the build and the audit passed. The count rose to 141 as the US08 editor, the admin dashboard and the enquiry calendar were added and tested.
 
 Previous record: on 18 November 2026 lint, 74 Vitest tests, 5 burndown tests, the build and the audit passed (see the [Sprint 1 test report](../sprint-1/sprint1-test-report.md#code-checks)).
 
