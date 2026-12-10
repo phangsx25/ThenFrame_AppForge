@@ -12,7 +12,8 @@ import {
   validateImage,
 } from "../lib/gallery";
 import { Workspace } from "./Layout";
-import { Icon, LaterCard, Modal, Notice } from "./UI";
+import { Icon, Modal, Notice } from "./UI";
+import AdminOverview from "./AdminOverview";
 
 function formatSize(bytes) {
   return bytes < 1024 * 1024
@@ -375,10 +376,8 @@ export default function AdminDashboard({ auth, client }) {
       setBusy(false);
     }
   }
-  const published = collections.filter((c) => c.visibility === "public").length;
   const overview = section === "Overview";
-  const shownCollections = overview ? collections.slice(0, 3) : collections;
-  const latest = collections[0];
+  const shownCollections = collections;
   const viewable = photos.filter((photo) => photo.url);
   const invalidCount = chosen.filter((item) => item.problem).length,
     validCount = chosen.length - invalidCount;
@@ -389,7 +388,7 @@ export default function AdminDashboard({ auth, client }) {
           <h1>{overview ? "Welcome to ThenFrame Studio" : "Gallery management"}</h1>
           <p>
             {overview
-              ? "A quick look at your studio and its newest collections."
+              ? "What needs your attention today: enquiries, shoots and payments."
               : "Create collections, upload photographs and choose what is shared."}
           </p>
         </div>
@@ -401,55 +400,22 @@ export default function AdminDashboard({ auth, client }) {
       <Notice error>{error}</Notice>
       <Notice>{message}</Notice>
       {overview && (
-      <div className="stat-grid">
-        <article>
-          <span>Gallery collections</span>
-          <strong>
-            {loading ? "—" : collections.length.toString().padStart(2, "0")}
-          </strong>
-          <small>In your studio</small>
-        </article>
-        <article>
-          <span>Public collections</span>
-          <strong>
-            {loading ? "—" : published.toString().padStart(2, "0")}
-          </strong>
-          <small>Portfolio visibility</small>
-        </article>
-        <article>
-          <span>Private collections</span>
-          <strong>
-            {loading
-              ? "—"
-              : (collections.length - published).toString().padStart(2, "0")}
-          </strong>
-          <small>Not shared publicly</small>
-        </article>
-        <article>
-          <span>Latest collection</span>
-          <strong className="stat-text" title={latest?.title}>
-            {loading || !latest ? "—" : latest.title}
-          </strong>
-          <small>
-            {loading
-              ? "Loading…"
-              : latest
-                ? latest.style || "No event type"
-                : "No collections yet"}
-          </small>
-        </article>
-      </div>
+        <AdminOverview
+          client={client}
+          collections={collections}
+          collectionsLoading={loading}
+          onGallery={() => setSection("Gallery management")}
+        />
       )}
-      <div className={overview ? "admin-columns" : undefined}>
+      {!overview && (
+      <div>
         <div>
           <section className="dashboard-card">
             <div className="section-heading">
               <div>
-                <h2>{overview ? "Recent collections" : "Portfolio collections"}</h2>
+                <h2>Portfolio collections</h2>
                 <p>
-                  {overview
-                    ? "Your newest collections. Open one to manage its photographs."
-                    : "Review your collections and manage their visibility."}
+                  Review your collections and manage their visibility.
                 </p>
               </div>
               <button
@@ -508,17 +474,8 @@ export default function AdminDashboard({ auth, client }) {
                 </table>
               </div>
             )}
-            {overview && !loading && collections.length > 0 && (
-              <button
-                className="text-button"
-                onClick={() => setSection("Gallery management")}
-              >
-                View all {collections.length} collections
-                <Icon name="arrow" size={14} />
-              </button>
-            )}
           </section>
-          {!overview && selected && (
+          {selected && (
             <section className="dashboard-card selected-gallery">
               <div className="section-heading">
                 <div>
@@ -767,43 +724,8 @@ export default function AdminDashboard({ auth, client }) {
             </section>
           )}
         </div>
-        {overview && (
-        <aside>
-          <section className="dashboard-card">
-            <h2>Portfolio uploads</h2>
-            <p>Add new story frames to the public portfolio.</p>
-            <ol className="workflow-list">
-              <li>
-                <span>01</span>Create a collection
-              </li>
-              <li>
-                <span>02</span>Upload & caption
-              </li>
-              <li>
-                <span>03</span>Review & publish
-              </li>
-            </ol>
-            <p className="small-text muted">
-              New content starts private. Photo previews renew their links
-              automatically when they expire.
-            </p>
-          </section>
-          <LaterCard title="Bookings & consultations">
-            Booking management is planned for a later sprint. This dashboard
-            shows real gallery data only.
-          </LaterCard>
-          <LaterCard title="Private client albums">
-            Client assignment, proof selection and final delivery are planned
-            for a later sprint.
-          </LaterCard>
-          <LaterCard title="AI enquiry / booking summaries & FAQ chatbot">
-            AI summaries of customer enquiries and booking requests, plus an FAQ
-            chatbot for packages and studio information, are planned for later
-            sprints. These features are not available yet.
-          </LaterCard>
-        </aside>
-        )}
       </div>
+      )}
       {editor && (
         <Modal
           title={editor.id ? "Edit collection" : "A new collection"}
