@@ -539,3 +539,122 @@ export function PortfolioPage({ client, auth, selectedId }) {
     </>
   );
 }
+
+const heritageAttire = [
+  {
+    title: "Songket",
+    description:
+      "A traditional woven textile featuring decorative patterns, often worn during important celebrations and wedding ceremonies.",
+    image: "image 1-songket",
+  },
+  {
+    title: "Baju Kurung",
+    description:
+      "A traditional Malay outfit commonly worn by women. Its designs and styles vary across regions and occasions.",
+    image: "image 2-baju kurung",
+  },
+  {
+    title: "Baju Melayu",
+    description:
+      "A traditional outfit worn by Malay men, often paired with a sampin and songkok for wedding ceremonies.",
+    image: "image 3-baju melayu",
+  },
+];
+
+const heritageCustoms = [
+  {
+    title: "Akad Nikah",
+    description:
+      "The marriage solemnisation ceremony in which the marriage contract is formally completed according to Islamic practice.",
+    image: "image 4-akad nikah",
+  },
+  {
+    title: "Bersanding",
+    description:
+      "A wedding tradition where the bride and groom sit together on a decorated dais called the pelamin as guests offer their congratulations.",
+    image: "image 5-bersanding",
+  },
+  {
+    title: "Berinai",
+    description:
+      "A pre-wedding tradition involving the application of henna, often associated with celebration and preparation for the wedding.",
+    image: "image 6-berinai",
+  },
+];
+
+export function HeritagePage({ auth }) {
+  return (
+    <>
+      <Header auth={auth} />
+
+      <main id="main-content" className="heritage-page">
+        <section className="heritage-hero page-width">
+          <span className="eyebrow">ROOTED IN TRADITION / THENFRAME</span>
+          <h1>
+            The beauty of
+            <br />
+            <em>Malay wedding heritage</em>
+          </h1>
+          <p>
+            Discover the traditional attire, meaningful customs, and cultural
+            stories that make Malay weddings special.
+          </p>
+        </section>
+
+        <section className="heritage-content page-width">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">TRADITIONAL ATTIRE</span>
+              <h2>Worn with meaning.</h2>
+            </div>
+          </div>
+
+          <div className="heritage-grid">
+            {heritageAttire.map((item) => (
+              <article className="heritage-card" key={item.title}>
+                <Placeholder arch label={item.image} />
+                <div className="heritage-card-content">
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="heritage-content page-width">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">WEDDING CUSTOMS</span>
+              <h2>Stories behind the celebration.</h2>
+            </div>
+          </div>
+
+          <div className="heritage-grid">
+            {heritageCustoms.map((item) => (
+              <article className="heritage-card" key={item.title}>
+                <Placeholder arch label={item.image} />
+                <div className="heritage-card-content">
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="heritage-closing">
+          <span className="eyebrow">PRESERVING OUR HERITAGE</span>
+          <h2>Every tradition carries a story.</h2>
+          <p>
+            Understanding our traditions helps us appreciate the culture,
+            meaning, and memories behind every celebration.
+          </p>
+        </section>
+      </main>
+
+      <Footer />
+    </>
+  );
+}
+
