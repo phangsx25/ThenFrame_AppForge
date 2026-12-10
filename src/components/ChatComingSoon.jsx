@@ -3,7 +3,7 @@ import { WHATSAPP_URL } from "../lib/site";
 import { Icon } from "./UI";
 
 // One floating button, bottom right. Hovering (or tapping on a phone) shows
-// two choices: chat with the ThenFrame Assistant (US11, planned for Sprint 3,
+// two choices: chat with the ThenFrame Assistant (US09, planned for Sprint 3,
 // so it says "coming soon" for now) or book now (the enquiry form).
 export default function ChatComingSoon() {
   const [menu, setMenu] = useState(false);

@@ -1,6 +1,6 @@
 # Development status and record
 
-Current planning follows the [refined story mapping](PRODUCT_BACKLOG.md#backlog-refinement-and-story-mapping): consultations are in US06, heritage is US07, the original private albums/download (US08–US09) are retired, and since 4 December 2026 US08 is the AI FAQ assistant, US09 AI help writing the enquiry message and US10 customer ratings and feedback. Historical entries below retain the IDs used when recorded; they do not supersede the current backlog.
+Current planning follows the [refined story mapping](PRODUCT_BACKLOG.md#backlog-refinement-and-story-mapping): consultations are in US06, heritage is US07, the original private albums/download (US08–US09) are retired, and since 10 December 2026 US08 is admin heritage management, US09 the AI FAQ assistant, US10 AI help writing the enquiry message and US11 customer ratings and feedback. Historical entries below retain the IDs used when recorded; they do not supersede the current backlog.
 
 ## Username login implementation
 

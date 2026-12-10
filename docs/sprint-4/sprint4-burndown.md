@@ -1,6 +1,6 @@
 # Sprint 4 — Burndown Planning Template
 
-**Sprint:** 24 December 2026–6 January 2027 · US10.
+**Sprint:** 24 December 2026–6 January 2027 · US11.
 **Status:** Template — no actual observations or chart generated.
 
 | Planning field | Value |

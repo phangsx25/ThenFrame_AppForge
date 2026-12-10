@@ -2,15 +2,39 @@
 
 AI Help Writing the Enquiry Message and AI FAQ Assistant
 
-- Stories: US08–US09
+- Stories: US08–US10
 - Planned dates: 10–23 December 2026.
 - Basis: contributor-supplied refined backlog; [story mapping and approval status](../PRODUCT_BACKLOG.md#backlog-refinement-and-story-mapping).
-- Status: US09 has proposed acceptance criteria; US08 is a template. No implementation or acceptance is claimed.
-- Numbering: US08–US09 were renumbered on 4 December 2026. The original US08–US09 (private albums) were retired on 19 November 2026; see the [story mapping](../PRODUCT_BACKLOG.md#backlog-refinement-and-story-mapping).
+- Status: US10 has proposed acceptance criteria; US09 is a template. No implementation or acceptance is claimed.
+- Numbering: renumbered on 10 December 2026: US08 is the new admin heritage management story (split from US07); the AI FAQ assistant is now US09 and AI help writing the enquiry message US10. The original US08–US09 (private albums) were retired on 19 November 2026; see the [story mapping](../PRODUCT_BACKLOG.md#backlog-refinement-and-story-mapping).
 
-## US08 — AI FAQ assistant
+## US08 — Admin heritage content management
 
-**Test results:** [US08 test report](sprint3-test-report.md#us08--ai-faq-assistant). Expected evidence remains in the task table; record actual outcomes in the linked report.
+**Test results:** [US08 test report](sprint3-test-report.md#us08--admin-heritage-content-management).
+
+**User story:** As the ThenFrame studio admin, I want to add, edit and delete heritage guide sections, so that the guide stays accurate and up to date without changing code.
+
+**Priority:** Should · **Estimate:** 2 points · **Planned sprint:** 3 · **Evidence:** SULAM01 · **New:** 10 December 2026, split from US07 (US07 covers only the visitor view; its AC7 moved here as AC3)
+
+### Acceptance criteria
+
+1. Only a logged-in admin can open Heritage in the studio menu (`#/admin/heritage`).
+2. The admin can add a section with a topic, title, summary, body, image link and order.
+3. A section cannot be published without a source and a "Checked by" name.
+4. The admin can edit a section, and the change shows on `#/heritage` after saving.
+5. The admin can delete a section after confirming, and it no longer shows on `#/heritage`.
+6. Unpublished (draft) sections are not shown to visitors.
+
+### Tasks
+
+| Task | Responsible member(s) | Completion evidence |
+| --- | --- | --- |
+| Build the admin heritage editor (add, edit, delete) | Munif, Phang | Working editor on `#/admin/heritage` |
+| Test the editor and the publishing rules | Awwab | Test results |
+
+## US09 — AI FAQ assistant
+
+**Test results:** [US09 test report](sprint3-test-report.md#us09--ai-faq-assistant). Expected evidence remains in the task table; record actual outcomes in the linked report.
 
 **User story:** As a newlywed couple or visitor, I want to interact with an AI assistant to get instant answers to common questions (FAQ) about packages and studio information, so that I can get quick information anytime without waiting for manual replies.
 
@@ -31,7 +55,7 @@ AI Help Writing the Enquiry Message and AI FAQ Assistant
 
 | ID | Given | When | Then |
 | --- | --- | --- | --- |
-| US08-AC01 | TBD | TBD | TBD |
+| US09-AC01 | TBD | TBD | TBD |
 
 ### Tasks — template
 
@@ -49,9 +73,9 @@ AI Help Writing the Enquiry Message and AI FAQ Assistant
 - Product Owner review and decision: TBD (not recorded).
 - Open questions / risks: TBD.
 
-## US09 — AI help writing the enquiry message
+## US10 — AI help writing the enquiry message
 
-**Test results:** [US09 test report](sprint3-test-report.md#us09--ai-help-writing-the-enquiry-message). Expected evidence remains in the task table; record actual outcomes in the linked report.
+**Test results:** [US10 test report](sprint3-test-report.md#us10--ai-help-writing-the-enquiry-message). Expected evidence remains in the task table; record actual outcomes in the linked report.
 
 **User story:** As a customer, I want the AI to write my enquiry message from the albums and package I chose, so that I can describe my preferred style to the studio even if I don't know how to put it into words.
 

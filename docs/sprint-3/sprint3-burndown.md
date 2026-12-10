@@ -1,6 +1,6 @@
 # Sprint 3 — Burndown Planning Template
 
-**Sprint:** 10–23 December 2026 · US08–US09.
+**Sprint:** 10–23 December 2026 · US08–US10.
 **Status:** Template — no actual observations or chart generated.
 
 | Planning field | Value |

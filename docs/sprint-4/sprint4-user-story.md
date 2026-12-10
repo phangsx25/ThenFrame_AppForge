@@ -2,15 +2,15 @@
 
 Customer Ratings and Feedback
 
-- Stories: US10
+- Stories: US11
 - Planned dates: 24 December 2026–6 January 2027.
 - Basis: contributor-supplied refined backlog; [story mapping and approval status](../PRODUCT_BACKLOG.md#backlog-refinement-and-story-mapping).
 - Status: detail template only; no implementation or acceptance is claimed.
-- Numbering: US10 was renumbered on 4 December 2026 (previously US12). The previous US10 (AI enquiry summaries) was replaced and the AI FAQ assistant moved to Sprint 3 as US08; see the [story mapping](../PRODUCT_BACKLOG.md#backlog-refinement-and-story-mapping).
+- Numbering: US11 since 10 December 2026 (US10 from 4 December 2026, originally US12). The previous US10 (AI enquiry summaries) was replaced and the AI FAQ assistant moved to Sprint 3 as US08; see the [story mapping](../PRODUCT_BACKLOG.md#backlog-refinement-and-story-mapping).
 
-## US10 — Customer ratings and feedback
+## US11 — Customer ratings and feedback
 
-**Test results:** [US10 test report](sprint4-test-report.md#us10--customer-ratings-and-feedback). Expected evidence remains in the task table; record actual outcomes in the linked report.
+**Test results:** [US11 test report](sprint4-test-report.md#us11--customer-ratings-and-feedback). Expected evidence remains in the task table; record actual outcomes in the linked report.
 
 **User story:** As a newlywed couple, I want to submit ratings and feedback after our photo session, so that I can share my experience and help improve future services.
 
@@ -31,7 +31,7 @@ Customer Ratings and Feedback
 
 | ID | Given | When | Then |
 | --- | --- | --- | --- |
-| US10-AC01 | TBD | TBD | TBD |
+| US11-AC01 | TBD | TBD | TBD |
 
 ### Tasks — template
 
