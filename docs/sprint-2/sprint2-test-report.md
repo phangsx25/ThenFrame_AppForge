@@ -43,7 +43,7 @@ Run by the computer, no person clicking through the site.
 
 New Sprint 2 test files: `enquiries.test.js` (32 tests), `packages.test.js` (6), `savedAlbums.test.js` (3), `savedPage.test.jsx` (2), `chatComingSoon.test.jsx` (2), `heritage.test.jsx` (7), `heritageAdmin.test.jsx` (5, US08 admin heritage editor), `overview.test.js` (5, admin dashboard), `datePicker.test.jsx` (4, booked dates on the enquiry calendar) and `bookingPage.test.jsx` (1). The Sprint 1 tests still pass.
 
-Earlier run: on 8 December 2026 on `feat/sprint2-booking-enquiries` at `10da6ec`, lint, 122 Vitest tests across 12 files, 5 burndown tests, the build and the audit passed. The count rose to 141 as the US08 editor, the admin dashboard and the enquiry calendar were added and tested; some enquiry tests were merged into the new files.
+Earlier run: on 8 December 2026 on `feat/sprint2-booking-enquiries` at `10da6ec`, lint, 122 Vitest tests across 12 files, 5 burndown tests, the build and the audit passed. The count rose to 141 as the US08 editor, the admin dashboard and the enquiry calendar were added and tested.
 
 Previous record: on 18 November 2026 lint, 74 Vitest tests, 5 burndown tests, the build and the audit passed (see the [Sprint 1 test report](../sprint-1/sprint1-test-report.md#code-checks)).
 
