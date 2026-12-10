@@ -18,7 +18,7 @@ describe("booking page money cards (US06)", () => {
     render(<BookingPage client={client()} />);
     const revenue = (await screen.findByText("Total revenue")).closest("article");
     expect(revenue).toHaveTextContent("RM 1,850");
-    expect(screen.getByText("Payments received").closest("article")).toHaveTextContent("RM 2,750");
+    expect(screen.getByText("Deposits received").closest("article")).toHaveTextContent("RM 900");
     expect(screen.getByText("Balance to collect").closest("article")).toHaveTextContent("RM 4,000");
   });
 });

@@ -73,8 +73,8 @@ export default function BookingPage({ client }) {
       revenue: enquiries
         .filter((e) => e.status === "completed")
         .reduce((sum, e) => sum + paymentSummary(e).received, 0),
-      received: enquiries
-        .filter((e) => ["booked", "completed"].includes(e.status))
+      deposits: enquiries
+        .filter((e) => e.status === "booked")
         .reduce((sum, e) => sum + paymentSummary(e).received, 0),
       balance: enquiries
         .filter((e) => e.status === "booked")
@@ -219,9 +219,9 @@ export default function BookingPage({ client }) {
           <small>Completed shoots, paid in full</small>
         </article>
         <article>
-          <span>Payments received</span>
-          <strong>{loading ? "—" : formatRM(counts.received)}</strong>
-          <small>Deposits and full payments so far</small>
+          <span>Deposits received</span>
+          <strong>{loading ? "—" : formatRM(counts.deposits)}</strong>
+          <small>Paid upfront for upcoming shoots</small>
         </article>
         <article>
           <span>Balance to collect</span>
