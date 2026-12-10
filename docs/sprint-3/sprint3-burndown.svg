@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1020" height="510" viewBox="0 0 1020 510" role="img" aria-labelledby="title desc">
 <title id="title">ThenFrame Sprint 3 Burndown</title>
-<desc id="desc">13 story points across US09 to US11 (US12 not yet estimated), burned as subtasks close. Dashed ideal line is a calendar-day reference.</desc>
+<desc id="desc">13 story points across US09 to US11 (US12–US13 not yet estimated), burned as subtasks close. Dashed ideal line is a calendar-day reference.</desc>
 <rect width="1020" height="510" rx="16" fill="#fffaf8"/>
 <g font-family="Arial, sans-serif" fill="#35262c">
 <text x="45" y="42" font-size="25" font-weight="bold">ThenFrame / Sprint 3 Burndown</text>
-<text x="45" y="68" font-size="14">10–23 Dec 2026 · 13 points · 14 subtasks · US12 not yet estimated · Kuala Lumpur time</text>
+<text x="45" y="68" font-size="14">10–23 Dec 2026 · 13 points · 14 subtasks · US12–US13 not yet estimated · Kuala Lumpur time</text>
 <line x1="85" y1="370.00" x2="925" y2="370.00" stroke="#e7dddf"/>
 <text x="69" y="375.00" font-size="13" text-anchor="end">0</text>
 <line x1="85" y1="330.00" x2="925" y2="330.00" stroke="#e7dddf"/>
