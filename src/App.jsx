@@ -10,6 +10,7 @@ import AdminDashboard from "./components/AdminDashboard";
 import { Home, PackagesPage, PortfolioPage } from "./components/PublicPages";
 import { ContactPage } from "./components/ContactPage";
 import { HeritagePage } from "./components/HeritagePage";
+import { HeritageAdminPage } from "./components/HeritageAdminPage";
 import BookingPage from "./components/BookingPage";
 import SavedPage from "./components/SavedPage";
 import ChatComingSoon from "./components/ChatComingSoon";
@@ -162,11 +163,7 @@ export default function App({ client = supabase }) {
             {route === "/booking" ? (
               <BookingPage client={client} />
             ) : (
-              <LaterCard title="Heritage guide editor">
-                The public guide is live at <a href="#/heritage">Heritage</a>. For
-                now, sections are checked and published in Supabase: a section
-                can only be published once it has a source and a reviewer.
-              </LaterCard>
+              <HeritageAdminPage client={client} />
             )}
           </Workspace>
         ) : route === "/account" ? (

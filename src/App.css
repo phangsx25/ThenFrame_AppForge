@@ -4431,5 +4431,58 @@ a.tf-strip-frame {
     align-items: flex-start;
     text-align: left;
     width: 100%;
+@media (max-width: 640px) {
+  .tf-heritage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.heritage-admin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.heritage-admin-form,
+.heritage-admin-list {
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.heritage-admin-form form {
+  display: grid;
+  gap: 1rem;
+}
+
+.heritage-admin-form label {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.heritage-admin-form input,
+.heritage-admin-form textarea,
+.heritage-admin-form select {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.heritage-admin-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+@media (max-width: 768px) {
+  .heritage-admin {
+    grid-template-columns: 1fr;
   }
 }
