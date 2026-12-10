@@ -42,6 +42,16 @@ describe("heritage guide (US07)", () => {
     await screen.findByRole("button", { name: "All" });
     for (const tab of ["All", "Before the wedding", "The ceremony", "The celebration", "Attire"])
       expect(screen.getByRole("button", { name: tab })).toBeVisible();
+    expect(await screen.findByText("These stories are still being written.")).toBeVisible();
+  });
+
+  it("says so when the chosen topic has no published sections", async () => {
+    const { client } = clientWith(rows);
+    render(<HeritagePage client={client} auth={{ session: null }} />);
+    await screen.findByRole("heading", { name: "Merisik" });
+    fireEvent.click(screen.getByRole("button", { name: "Attire" }));
+    expect(screen.getByText("Nothing in this topic yet.")).toBeVisible();
+    expect(screen.queryByText("These stories are still being written.")).not.toBeInTheDocument();
   });
 
   it("filters by topic", async () => {
