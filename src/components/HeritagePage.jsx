@@ -6,10 +6,6 @@ import { HERITAGE_CATEGORIES, groupHeritage, listHeritage } from "../lib/heritag
 // Studio photograph still pending. Set to an image URL to replace the banner.
 const HERITAGE_HERO_IMAGE = null;
 
-function reviewedOn(value) {
-  return new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-}
-
 // US07: public guide to traditional Malay wedding customs and attire. Only
 // sections an admin has checked and published are shown.
 export function HeritagePage({ client, auth }) {
@@ -105,10 +101,6 @@ export function HeritagePage({ client, auth }) {
                         <h3>{s.title}</h3>
                         <p className="tf-heritage-summary">{s.summary}</p>
                         {s.body && <p>{s.body}</p>}
-                        <p className="tf-heritage-source">
-                          Source: {s.source}
-                          {s.reviewed_by && ` · Checked by ${s.reviewed_by}, ${reviewedOn(s.reviewed_at)}`}
-                        </p>
                       </div>
                     </article>
                   ))}

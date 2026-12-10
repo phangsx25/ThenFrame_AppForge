@@ -28,12 +28,12 @@ describe("heritage guide (US07)", () => {
     expect(groups[0].sections.map((s) => s.title)).toEqual(["Berinai", "Merisik"]);
   });
 
-  it("shows the sections with their source and reviewer, without logging in", async () => {
+  it("shows the sections without logging in, and keeps the source off the page", async () => {
     const { client } = clientWith(rows);
     render(<HeritagePage client={client} auth={{ session: null }} />);
     expect(await screen.findByRole("heading", { name: "Merisik" })).toBeVisible();
     expect(screen.getByRole("heading", { name: "Before the wedding" })).toBeVisible();
-    expect(screen.getByText(/Source: JAKIM · Checked by Studio/)).toBeVisible();
+    expect(screen.queryByText(/Source:/)).toBeNull();
   });
 
   it("keeps the topic tabs when nothing is published yet", async () => {
