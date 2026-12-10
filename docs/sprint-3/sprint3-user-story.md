@@ -2,7 +2,7 @@
 
 AI Help Writing the Enquiry Message and AI FAQ Assistant
 
-- Stories: US08–US09
+- Stories: US08–US09, US11 (added 10 December 2026)
 - Planned dates: 10–23 December 2026.
 - Basis: contributor-supplied refined backlog; [story mapping and approval status](../PRODUCT_BACKLOG.md#backlog-refinement-and-story-mapping).
 - Status: US09 has proposed acceptance criteria; US08 is a template. No implementation or acceptance is claimed.
@@ -86,6 +86,30 @@ AI Help Writing the Enquiry Message and AI FAQ Assistant
 | Build the AI draft function (album photos and package to Gemini) | TBD on Kanban | Working function |
 | Add limits, privacy checks and AI usage logging | TBD on Kanban | Logs and limit checks |
 | Test drafts, editing, failures and privacy | TBD on Kanban | Test results |
+
+## US11 — Admin heritage content management
+
+**Test results:** [US11 test report](sprint3-test-report.md#us11--admin-heritage-content-management).
+
+**User story:** As the ThenFrame studio admin, I want to add, edit and delete heritage guide sections, so that the guide stays accurate and up to date without changing code.
+
+**Priority:** Should · **Estimate:** 2 points · **Planned sprint:** 3 · **Evidence:** SULAM01 · **New:** 10 December 2026, split from US07 (US07 covers only the visitor view; its AC7 moved here as AC3)
+
+### Acceptance criteria
+
+1. Only a logged-in admin can open Heritage in the studio menu (`#/admin/heritage`).
+2. The admin can add a section with a topic, title, summary, body, image link and order.
+3. A section cannot be published without a source and a "Checked by" name.
+4. The admin can edit a section, and the change shows on `#/heritage` after saving.
+5. The admin can delete a section after confirming, and it no longer shows on `#/heritage`.
+6. Unpublished (draft) sections are not shown to visitors.
+
+### Tasks
+
+| Task | Responsible member(s) | Completion evidence |
+| --- | --- | --- |
+| Build the admin heritage editor (add, edit, delete) | Munif, Phang | Working editor on `#/admin/heritage` |
+| Test the editor and the publishing rules | Awwab | Test results |
 
 ## Refinement and completion
 

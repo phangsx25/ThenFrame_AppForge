@@ -100,15 +100,14 @@ Requirements: [US07 acceptance criteria](sprint2-user-story.md#us07--traditional
 
 Already passed by automated checks: US07-AC04, US07-AC06 (see [Automated tests](#automated-tests)).
 
-US07-AC02, AC03 and AC07 need the heritage content from [#93](https://github.com/phangsx25/ThenFrame_AppForge/issues/93) to be entered and reviewed first.
+US07-AC02 and AC03 were blocked by [#93](https://github.com/phangsx25/ThenFrame_AppForge/issues/93); #93 is done, so they can be tested. AC07 moved to [US11](../sprint-3/sprint3-test-report.md#us11--admin-heritage-content-management) on 10 December 2026.
 
 | Test ID | Steps | Expected result | Actual result | Evidence | Status | Tester | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | US07-AC01 | Without logging in, open `#/heritage`. | Visitors can open the heritage guide without logging in. | Not recorded | - | Not run | Awwab | TBD |
-| US07-AC02 | Browse the attire and customs sections. | Visitors can browse information about traditional Malay wedding attire and customs. | Not recorded | - | Not run (blocked by #93) | Awwab | TBD |
-| US07-AC03 | Read each tradition's description. | Descriptions explain the meaning of each tradition. | Not recorded | - | Not run (blocked by #93) | Awwab | TBD |
+| US07-AC02 | Browse the attire and customs sections. | Visitors can browse information about traditional Malay wedding attire and customs. | Not recorded | - | Not run | Awwab | TBD |
+| US07-AC03 | Read each tradition's description. | Descriptions explain the meaning of each tradition. | Not recorded | - | Not run | Awwab | TBD |
 | US07-AC05 | Open the guide on a phone and on a laptop. | Text and images display correctly on both. | Not recorded | - | Not run | Awwab | TBD |
-| US07-AC07 | In `#/admin/heritage`, try to publish a section without a source or reviewer, then with both. | Publishing is refused until a source and reviewer are entered; published content has been checked. | Not recorded | - | Not run (blocked by #93) | Awwab | TBD |
 
 ## Defects and retesting
 

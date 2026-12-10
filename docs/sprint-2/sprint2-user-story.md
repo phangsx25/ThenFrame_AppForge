@@ -109,7 +109,8 @@ The previous US07 consultation story is merged into US06. Current US07 is herita
 4. The content is organized into clear sections for easy browsing.
 5. Text and images display correctly on mobile and desktop devices.
 6. The system displays an appropriate message if no heritage content is available.
-7. Heritage information is checked for accuracy before publication.
+
+*AC7 (heritage checked before publication) moved to [US11](../sprint-3/sprint3-user-story.md#us11--admin-heritage-content-management) on 10 December 2026, because it is an admin task.*
 
 **Dependencies and risks:**
 
