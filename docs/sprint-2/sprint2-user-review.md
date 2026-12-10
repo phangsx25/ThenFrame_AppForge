@@ -1,6 +1,6 @@
 # Sprint 2 — User Review and Feedback
 
-**Sprint:** 19 November–9 December 2026 · US05–US07.
+**Sprint:** 19 November–9 December 2026 · US05–US08.
 **Status:** Template — actual review date and feedback pending.
 
 | Session field | Value |

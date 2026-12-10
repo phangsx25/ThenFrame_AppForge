@@ -25,8 +25,8 @@ Partner: ThenFrame Photography Studio; contact: Encik Izzudin, studio owner, via
 Detailed stories and refinement templates by sprint:
 
 - [Sprint 1 — US01–US04](sprint-1/sprint1-user-story.md): acceptance criteria and task allocation.
-- [Sprint 2 — US05–US07](sprint-2/sprint2-user-story.md): refined stories, acceptance criteria and tasks.
-- [Sprint 3 — US08–US10](sprint-3/sprint3-user-story.md): admin heritage management, the AI FAQ assistant and AI help writing the enquiry message.
+- [Sprint 2 — US05–US08](sprint-2/sprint2-user-story.md): refined stories, acceptance criteria and tasks.
+- [Sprint 3 — US09–US10](sprint-3/sprint3-user-story.md): the AI FAQ assistant and AI help writing the enquiry message.
 - [Sprint 4 — US11](sprint-4/sprint4-user-story.md): customer ratings and feedback template.
 
 Estimates use Fibonacci story points (1, 2, 3, 5, 8, 13), representing relative effort, complexity and uncertainty, not hours. Sprint allocation is a forecast and may change with progress and partner feedback.
@@ -40,7 +40,7 @@ Estimates use Fibonacci story points (1, 2, 3, 5, 8, 13), representing relative 
 | 5 / US05 | Booking enquiry form | Must | 8 | 2 | INT01 |
 | 6 / US06 | Enquiry list and status | Must | 8 | 2 | INT01 |
 | 7 / US07 | Traditional Malay wedding heritage guide | Should | 3 | 2 | SULAM01 |
-| 8 / US08 | Admin heritage content management (**new 10 Dec 2026**; split from US07) | Should | 2 | 3 | SULAM01 |
+| 8 / US08 | Admin heritage content management (**new 10 Dec 2026**; split from US07) | Should | 2 | 2 | SULAM01 |
 | 9 / US09 | AI FAQ assistant (previously US11) | Could | 5 | 3 | ASM01 |
 | 10 / US10 | AI help writing the enquiry message (**new 4 Dec 2026**; replaces AI booking enquiry summaries) | Could | 5 | 3 | ASM01 |
 | 11 / US11 | Customer ratings and feedback (previously US12) | Could | 3 | 4 | ASM01 |
@@ -49,7 +49,7 @@ Estimates use Fibonacci story points (1, 2, 3, 5, 8, 13), representing relative 
 
 **Refined forecast (4 December 2026):** 10 story IDs; active stories total 48 points: Sprint 1 = 16, Sprint 2 = 19, Sprint 3 = 10 (US08, US09), Sprint 4 = 3 (US10). These are planned estimates, not completed or committed work. US01's 3 points stay in the Sprint 1 total as historical work; it is retired and will not be developed further.
 
-**Update 10 December 2026:** US08 admin heritage management added (2 points); active stories total 50 points: Sprint 3 = 12 (US08–US10), Sprint 4 = 3 (US11).
+**Update 10 December 2026:** US08 admin heritage management added to Sprint 2 (2 points); active stories total 50 points: Sprint 2 = 21 (US05–US08), Sprint 3 = 10 (US09–US10), Sprint 4 = 3 (US11).
 
 ### User stories
 
@@ -301,7 +301,7 @@ US05–US07 follow the supplied refinement. Approval and task allocation remain 
 
 **Retired:** US01 (18 November 2026), the original US08–US09 (19 November 2026) at the studio's request, and the original US10 AI enquiry summaries (4 December 2026, replaced). Their numbers US08–US10 are reused (see mapping).
 
-**Deferred beyond MVP:** US08 (admin heritage management), US09 (FAQ assistant) and US10 (AI help writing the enquiry message) in Sprint 3, and US11 (ratings/feedback) in Sprint 4. Deferred does not mean removed from the backlog.
+**Deferred beyond MVP:** US09 (FAQ assistant) and US10 (AI help writing the enquiry message) in Sprint 3, and US11 (ratings/feedback) in Sprint 4. Deferred does not mean removed from the backlog.
 
 | Success measure | Proposed target | Method |
 | --- | --- | --- |
@@ -325,8 +325,8 @@ Sprint 2 includes a one-week holiday extension. Sprints 3 and 4 each run for two
 | Sprint | Current dates | Stories | Usable increment / review |
 | --- | --- | --- | --- |
 | 1 | 5–18 November 2026 | US01–US04 | Admin login, upload/collections and public portfolio; customer registration built, then retired after the review. |
-| 2 | 19 November–9 December 2026 | US05–US07 | Enquiries, booking/consultation management and heritage education. |
-| 3 | 10–23 December 2026 | US08–US10 | Admin heritage management, AI FAQ assistant and AI help writing the enquiry message (story numbers from 10 December 2026). |
+| 2 | 19 November–9 December 2026 | US05–US08 | Enquiries, booking/consultation management, heritage education and admin heritage management. |
+| 3 | 10–23 December 2026 | US09–US10 | AI FAQ assistant and AI help writing the enquiry message (story numbers from 10 December 2026). |
 | 4 | 24 December 2026–6 January 2027 | US11 | Customer ratings and feedback. |
 
 ## Sprint 1 calendar and completion rules
@@ -400,7 +400,7 @@ Customers and admins use a unique username and password. Usernames have 3–40 c
 - **Partner validation:** the 17 November review is done; confirm the OBS01 observation and use findings to refine the backlog.
 - **Studio follow-up (19 November 2026):** enquiries go to the studio's WhatsApp through the contact form (email optional later); booking management stays simple; booking tracking by reference number is not needed; US08–US09 retired. See [Refinement 3](sprint-1/sprint1-refinement.md#refinement-3--19-november-2026-studio-follow-up).
 - **Customer feedback without accounts (US10, previously US12):** decide at Sprint 2 planning how customers leave feedback without an account.
-- **Sprint 3 scope:** agreed on 4 December 2026 as the two AI stories (now US09–US10); US08 admin heritage management added on 10 December 2026; confirm with the Product Owner.
+- **Sprint 3 scope:** agreed on 4 December 2026 as the two AI stories (now US09–US10); confirm with the Product Owner.
 
 Record approved scope changes and their reasons in the relevant sprint refinement document.
 
@@ -431,7 +431,7 @@ The contributor supplied a refined backlog dated 11 November 2026. Local documen
 
 | Previous story | New story | Change |
 | --- | --- | --- |
-| US07 AC7 (heritage checked before publication) | US08 | New: admin heritage management; 2 points, Should, Sprint 3. |
+| US07 AC7 (heritage checked before publication) | US08 | New: admin heritage management; 2 points, Should, Sprint 2. |
 | US08 (AI FAQ assistant) | US09 | Sprint 3; 5 points, Could. |
 | US09 (AI help writing the enquiry message) | US10 | Sprint 3; 5 points, Could. |
 | US10 (customer ratings and feedback) | US11 | Sprint 4; 3 points, Could. |

@@ -2,7 +2,7 @@
 
 Booking Enquiry Form, Enquiry List and Status, and Heritage Education
 
-- Stories: US05–US07
+- Stories: US05–US08 (US08 added 10 December 2026)
 - Planned dates: 19 November 2026 – 9 December 2026 (including the agreed holiday extension).
 - Source: contributor-supplied refined backlog dated 11 November 2026.
 - Reference: [Product backlog](../PRODUCT_BACKLOG.md).
@@ -110,7 +110,7 @@ The previous US07 consultation story is merged into US06. Current US07 is herita
 5. Text and images display correctly on mobile and desktop devices.
 6. The system displays an appropriate message if no heritage content is available.
 
-*AC7 (heritage checked before publication) moved to [US08](../sprint-3/sprint3-user-story.md#us08--admin-heritage-content-management) on 10 December 2026, because it is an admin task.*
+*AC7 (heritage checked before publication) moved to [US08](#us08--admin-heritage-content-management) on 10 December 2026, because it is an admin task.*
 
 **Dependencies and risks:**
 
@@ -128,6 +128,30 @@ The previous US07 consultation story is merged into US06. Current US07 is herita
 | Develop the heritage guide | TBD on Kanban | Working heritage guide |
 | Add educational content and approved images | TBD on Kanban | Displayed heritage content |
 | Review accuracy and test responsiveness | TBD on Kanban | Review and test results |
+
+## US08 — Admin heritage content management
+
+**Test results:** [US08 test report](sprint2-test-report.md#us08--admin-heritage-content-management).
+
+**User story:** As the ThenFrame studio admin, I want to add, edit and delete heritage guide sections, so that the guide stays accurate and up to date without changing code.
+
+**Priority:** Should · **Estimate:** 2 points · **Planned sprint:** 2 (added at the end of Sprint 2) · **Evidence:** SULAM01 · **New:** 10 December 2026, split from US07 (US07 covers only the visitor view; its AC7 moved here as AC3)
+
+### Acceptance criteria
+
+1. Only a logged-in admin can open Heritage in the studio menu (`#/admin/heritage`).
+2. The admin can add a section with a topic, title, summary, body, image link and order.
+3. A section cannot be published without a source and a "Checked by" name.
+4. The admin can edit a section, and the change shows on `#/heritage` after saving.
+5. The admin can delete a section after confirming, and it no longer shows on `#/heritage`.
+6. Unpublished (draft) sections are not shown to visitors.
+
+### Tasks
+
+| Task | Responsible member(s) | Completion evidence |
+| --- | --- | --- |
+| Build the admin heritage editor (add, edit, delete) | Munif, Phang | Working editor on `#/admin/heritage` |
+| Test the editor and the publishing rules | Awwab | Test results |
 
 ## Evidence context
 

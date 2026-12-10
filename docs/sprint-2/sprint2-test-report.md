@@ -1,6 +1,6 @@
 # Sprint 2 — Test Report
 
-**Scope:** US05–US07, 19 November–9 December 2026.
+**Scope:** US05–US08, 19 November–9 December 2026.
 **Status:** All automated checks pass (8 December 2026): 8 acceptance criteria passed by automated checks. 15 criteria need manual tests on the preview site; none run yet. QA (Awwab) runs the manual tests: US05 [#85](https://github.com/phangsx25/ThenFrame_AppForge/issues/85), US06 [#90](https://github.com/phangsx25/ThenFrame_AppForge/issues/90), US07 [#95](https://github.com/phangsx25/ThenFrame_AppForge/issues/95).
 **Requirements:** [Sprint 2 stories](sprint2-user-story.md). US05 and US06 criteria follow the 29 November and 4 December 2026 revisions; Product Owner confirmation is pending. Existing historical checks and their limits remain in [VERIFICATION.md](../VERIFICATION.md).
 
@@ -100,7 +100,7 @@ Requirements: [US07 acceptance criteria](sprint2-user-story.md#us07--traditional
 
 Already passed by automated checks: US07-AC04, US07-AC06 (see [Automated tests](#automated-tests)).
 
-US07-AC02 and AC03 were blocked by [#93](https://github.com/phangsx25/ThenFrame_AppForge/issues/93); #93 is done, so they can be tested. AC07 moved to [US08](../sprint-3/sprint3-test-report.md#us08--admin-heritage-content-management) on 10 December 2026.
+US07-AC02 and AC03 were blocked by [#93](https://github.com/phangsx25/ThenFrame_AppForge/issues/93); #93 is done, so they can be tested. AC07 moved to [US08](#us08--admin-heritage-content-management) on 10 December 2026.
 
 | Test ID | Steps | Expected result | Actual result | Evidence | Status | Tester | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -108,6 +108,21 @@ US07-AC02 and AC03 were blocked by [#93](https://github.com/phangsx25/ThenFrame_
 | US07-AC02 | Browse the attire and customs sections. | Visitors can browse information about traditional Malay wedding attire and customs. | Not recorded | - | Not run | Awwab | TBD |
 | US07-AC03 | Read each tradition's description. | Descriptions explain the meaning of each tradition. | Not recorded | - | Not run | Awwab | TBD |
 | US07-AC05 | Open the guide on a phone and on a laptop. | Text and images display correctly on both. | Not recorded | - | Not run | Awwab | TBD |
+
+## US08 — Admin heritage content management
+
+Requirements: [US08 acceptance criteria](sprint2-user-story.md#us08--admin-heritage-content-management). Added 10 December 2026 (split from US07). Delete the test section afterwards.
+
+### Manual tests
+
+| Test ID | Steps | Expected result | Actual result | Evidence | Status | Tester | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| US08-AC01 | Without logging in, open `#/admin/heritage`; then log in as admin and open Heritage. | Logged out, the editor does not open; as admin it does. | Not recorded | - | Not run | Awwab | TBD |
+| US08-AC02 | Add a section with every field filled, without ticking Publish, and save. | The section is saved and listed as a draft. | Not recorded | - | Not run | Awwab | TBD |
+| US08-AC03 | Tick Publish with Source or "Checked by" empty; then fill both in. | Publishing is refused until both are filled; then it saves and shows on `#/heritage`. | Not recorded | - | Not run | Awwab | TBD |
+| US08-AC04 | Edit the published section's title and save; open `#/heritage`. | The new title shows on `#/heritage`. | Not recorded | - | Not run | Awwab | TBD |
+| US08-AC05 | Delete the test section and confirm; open `#/heritage`. | The section is gone from `#/heritage`. | Not recorded | - | Not run | Awwab | TBD |
+| US08-AC06 | Save a draft, then open `#/heritage` logged out. | The draft is not shown. | Not recorded | - | Not run | Awwab | TBD |
 
 ## Defects and retesting
 

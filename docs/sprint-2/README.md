@@ -1,8 +1,8 @@
 # Sprint 2 Documentation
 
-**Period:** 19 November–9 December 2026 · **Stories:** US05–US07.
+**Period:** 19 November–9 December 2026 · **Stories:** US05–US08.
 
-- [User stories and plan](sprint2-user-story.md) — refined US05–US07: enquiries, combined booking/consultation management and heritage education; approval pending.
+- [User stories and plan](sprint2-user-story.md) — refined US05–US08: enquiries, combined booking/consultation management, heritage education and admin heritage management; approval pending.
 - [Test report](sprint2-test-report.md)
 - [User review and feedback](sprint2-user-review.md)
 - [Burndown](sprint2-burndown.md)

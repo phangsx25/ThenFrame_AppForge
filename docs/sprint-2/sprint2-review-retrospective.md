@@ -1,6 +1,6 @@
 # Sprint 2 — Review and Retrospective
 
-**Sprint:** 19 November–9 December 2026 · US05–US07.
+**Sprint:** 19 November–9 December 2026 · US05–US08.
 **Status:** Pre-filled on 8 December 2026 from the repository and test results; meeting outcomes and decisions to be recorded after the review.
 
 ## Sprint Review
