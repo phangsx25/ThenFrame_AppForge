@@ -24,10 +24,10 @@ Each story's points are split evenly across its subtasks. When a subtask issue i
 | US09 | 5 | To do | 0/5 | 0 |
 | US10 | 3 | Review / Test | 3/4 | 2.25 |
 | US11 | 2 | Done | 5/5 | 2 |
-| US12 | 3 | To do | 0/4 | 0 |
-| **Total** | **13** | | **8/18** | **4.25** |
+| US12 | 3 | Done | 4/4 | 3 |
+| **Total** | **13** | | **12/18** | **7.25** |
 
-**Remaining: 8.75 points.** US11 is done. US10 waits for its testing subtask (#122) until US10-AC04 (private review) is run. US09 and US12 are built and live but not yet tested, so their subtasks are still open.
+**Remaining: 5.75 points.** US11 and US12 are done. US10 waits for its testing subtask (#122) until US10-AC04 (private review) is run. US09 is built and live but not yet tested, so its subtasks are still open.
 
 ## Daily values
 
@@ -44,7 +44,7 @@ Each story's points are split evenly across its subtasks. When a subtask issue i
 | 2026-12-18 | 0/18 | 0 | 13 |
 | 2026-12-19 | 0/18 | 0 | 13 |
 | 2026-12-20 | 0/18 | 0 | 13 |
-| 2026-12-21 | 8/18 | 4.25 | 8.75 |
+| 2026-12-21 | 12/18 | 7.25 | 5.75 |
 
 Values come from the dates subtasks were closed on GitHub, so they show when the board was updated, which can be later than when the work was done. The dashed ideal line declines linearly from 13 to 0 over calendar days, including weekends; it is a reference, not reported work.
 

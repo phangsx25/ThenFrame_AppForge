@@ -1,12 +1,12 @@
 # Sprint 3 — Test Report
 
 **Sprint:** 10–23 December 2026 · US09–US12 (13 points).
-**Status:** US10 and US11 manually tested on the live site on 21 December 2026 (US10-AC04 still to run). US09 and US12 not run yet.
+**Status:** US10, US11 and US12 manually tested on the live site on 21 December 2026 (US10-AC04 still to run). US09 not run yet.
 **Requirements:** [Sprint stories](sprint3-user-story.md).
 
 | Session field | Value |
 | --- | --- |
-| Actual date / tester(s) | 21 December 2026 · phangsx25 (US10, US11) |
+| Actual date / tester(s) | 21 December 2026 · phangsx25 (US10, US11, US12) |
 | Branch / commit / deployment | `main` at 7e0aac1 · https://then-frame-app-forge.vercel.app |
 | Browser / device / viewport | Desktop browser |
 | Account roles and test data | Studio admin; visitor through a personal feedback link for booking TF-0005; review "cc", 5 stars, public |
@@ -67,12 +67,12 @@ Requirements: [US12 acceptance criteria](sprint3-user-story.md#us12--most-loved-
 
 | Test ID | AC no. | Steps / test data | Expected result | Actual result | Status | Tester | Execution date | Evidence / defect |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| US12-AC01 | 1 | TBD | When a visitor saves an album, its save count goes up by 1. When they unsave it, the count goes down by 1, never below 0. | Not recorded | Not run | TBD | TBD | TBD |
-| US12-AC02 | 2 | TBD | The home page has Latest and Most Loved tabs. | Not recorded | Not run | TBD | TBD | TBD |
-| US12-AC03 | 3 | TBD | The Most Loved tab shows up to 6 published collections with the most saves, highest first, each with its ❤️ count. | Not recorded | Not run | TBD | TBD | TBD |
-| US12-AC04 | 4 | TBD | Clicking a collection opens it, the same as in the portfolio. | Not recorded | Not run | TBD | TBD | TBD |
-| US12-AC05 | 5 | TBD | When fewer than 3 collections have saves, only the Latest tab is shown. | Not recorded | Not run | TBD | TBD | TBD |
-| US12-AC06 | 6 | TBD | The section works on phone and desktop. | Not recorded | Not run | TBD | TBD | TBD |
+| US12-AC01 | 1 | Note an album's count in admin Portfolio; save it, then unsave it | When a visitor saves an album, its save count goes up by 1. When they unsave it, the count goes down by 1, never below 0. | Count goes up by 1, then down by 1, never below 0 | Pass | phangsx25 | 2026-12-21 | Live site; database `collection_saves` |
+| US12-AC02 | 2 | Open the home page | The home page has Latest and Most Loved tabs. | Latest and Most Loved tabs shown above Latest Work | Pass | phangsx25 | 2026-12-21 | Live site |
+| US12-AC03 | 3 | Click Most Loved | The Most Loved tab shows up to 6 published collections with the most saves, highest first, each with its ❤️ count. | Up to 6 published collections, most saves first, each with its save count | Pass | phangsx25 | 2026-12-21 | Live site |
+| US12-AC04 | 4 | Click a collection in Most Loved | Clicking a collection opens it, the same as in the portfolio. | It opens the same as from the portfolio | Pass | phangsx25 | 2026-12-21 | Live site |
+| US12-AC05 | 5 | Unsave until fewer than 3 collections have saves | When fewer than 3 collections have saves, only the Latest tab is shown. | Only the Latest view is shown; tabs return after saving again | Pass | phangsx25 | 2026-12-21 | Live site |
+| US12-AC06 | 6 | Check the home and portfolio tabs on phone and desktop | The section works on phone and desktop. | Section displays and works on both | Pass | phangsx25 | 2026-12-21 | Live site |
 
 ## Session outcome and follow-up
 
