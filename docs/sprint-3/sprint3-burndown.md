@@ -21,13 +21,13 @@ Each story's points are split evenly across its subtasks. When a subtask issue i
 
 | Story | Points | Kanban status | Subtasks closed | Points burned |
 | --- | --- | --- | --- | --- |
-| US09 | 5 | To do | 0/5 | 0 |
+| US09 | 5 | Review / Test | 4/5 | 4 |
 | US10 | 3 | Review / Test | 3/4 | 2.25 |
 | US11 | 2 | Done | 5/5 | 2 |
 | US12 | 3 | Done | 4/4 | 3 |
-| **Total** | **13** | | **12/18** | **7.25** |
+| **Total** | **13** | | **16/18** | **11.25** |
 
-**Remaining: 5.75 points.** US11 and US12 are done. US10 waits for its testing subtask (#122) until US10-AC04 (private review) is run. US09 is built and live but not yet tested, so its subtasks are still open.
+**Remaining: 1.75 points.** US11 and US12 are done. US10 waits for its testing subtask (#122) until US10-AC04 (private review) is run. US09 is built and live; only its testing subtask (#111) is open.
 
 ## Daily values
 
@@ -44,7 +44,7 @@ Each story's points are split evenly across its subtasks. When a subtask issue i
 | 2026-12-18 | 0/18 | 0 | 13 |
 | 2026-12-19 | 0/18 | 0 | 13 |
 | 2026-12-20 | 0/18 | 0 | 13 |
-| 2026-12-21 | 12/18 | 7.25 | 5.75 |
+| 2026-12-21 | 16/18 | 11.25 | 1.75 |
 
 Values come from the dates subtasks were closed on GitHub, so they show when the board was updated, which can be later than when the work was done. The dashed ideal line declines linearly from 13 to 0 over calendar days, including weekends; it is a reference, not reported work.
 
