@@ -1,8 +1,8 @@
 // US09: what the ThenFrame Assistant may answer from. Anything outside this
 // text and the package list is handed to the studio on WhatsApp.
 //
-// DRAFT (task #107): replace with the studio's own FAQ answers once
-// Naqyuddin collects and the studio approves them.
+// Studio answers added 21 Dec 2026 (task #107). The rest is drafted from the
+// website and should still be checked by the studio.
 import { ADD_ONS, PHOTO_EXTRAS, PHOTO_PACKAGES, TERMS, VIDEO_EXTRAS, VIDEO_PACKAGES } from "./packages.js";
 
 export const STUDIO_FAQ = `
@@ -19,6 +19,20 @@ HOW TO BOOK
 - Dates that are already booked cannot be picked in the calendar.
 - No account is needed.
 - The date is confirmed once the deposit is paid.
+
+BOOKING AND PAYMENT (answers from the studio)
+- How far ahead to book: at least 6 months before the wedding.
+- Paying the balance in instalments: yes, this is possible. Arrange the instalments with the studio on WhatsApp.
+- Cancelling or postponing: yes, you can, but the deposit is non-refundable.
+- Changing the package after paying the deposit: it depends on the studio. Ask the studio on WhatsApp (handoff).
+
+COVERAGE AND STYLE (answers from the studio)
+- Requesting specific shots or a shot list: yes.
+- Candid or posed photos: both.
+- Family group photos: yes.
+
+OTHER EVENTS
+- Packages for other events (for example aqiqah, birthday, convocation): ask the studio on WhatsApp (handoff).
 
 AFTER THE WEDDING
 - Photos are ready in 1 to 6 weeks and delivered as a softcopy link. Videos are sent via Google Drive.
