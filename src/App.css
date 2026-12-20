@@ -4921,6 +4921,9 @@ a.tf-strip-frame {
 }
 
 /* Portfolio filter bar: event type no longer fills the whole row */
-.tf-filters label:first-child {
-  flex: 0 1 360px;
+@media (min-width: 761px) {
+  .filters.tf-filters > label {
+    flex: 0 1 360px;
+    max-width: 360px;
+  }
 }
