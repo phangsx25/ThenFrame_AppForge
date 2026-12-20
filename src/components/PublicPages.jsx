@@ -746,7 +746,7 @@ export function PortfolioPage({ client, auth, selectedId }) {
                 peek at some of the stories we have been trusted to keep.
               </p>
               <p className="tf-note">
-                P/S: Open a collection to see every photograph from the day.
+                Tip: click an album to see all its photos.
               </p>
             </section>
           </>
