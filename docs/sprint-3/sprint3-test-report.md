@@ -1,7 +1,7 @@
 # Sprint 3 — Test Report
 
 **Sprint:** 10–23 December 2026 · US09–US12 (13 points).
-**Status:** US10, US11 and US12 manually tested on the live site on 21 December 2026 (US10-AC04 still to run). US09 not run yet.
+**Status:** US10, US11 and US12 manually tested on the live site on 21 December 2026 . US09 not run yet.
 **Requirements:** [Sprint stories](sprint3-user-story.md).
 
 | Session field | Value |
@@ -39,7 +39,7 @@ Requirements: [US10 acceptance criteria](sprint3-user-story.md#us10--customer-re
 | US10-AC01 | 1 | Review link for TF-0005 → name "cc", 5 stars, comment, Send review | The couple can submit a review with a display name, a rating from 1 to 5 stars and a comment (up to 500 characters), without an account. | Saved without an account; review "cc" stored with 5 stars | Pass | phangsx25 | 2026-12-21 | Screenshot: thank-you page |
 | US10-AC02 | 2 | Open the review form | The form has a "Show my review on the website" checkbox, unticked by default. | "Show my review on the website" starts unticked (form default `showPublic: false`) | Pass | phangsx25 | 2026-12-21 | `src/components/ReviewsPage.jsx` |
 | US10-AC03 | 3 | Tick the box and send; open home page and Reviews | If the box is ticked, the review appears in the public reviews section straight away. | Review "cc" shown in the public reviews section straight away | Pass | phangsx25 | 2026-12-21 | Database: show_public = true, hidden = false |
-| US10-AC04 | 4 | Send a review through a second personal link with the box unticked | If the box is not ticked, the review is sent to the studio but is not shown on the website. | Not recorded | Not run | TBD | TBD | TBD |
+| US10-AC04 | 4 | Send a review through a second personal link with the box unticked (booking TF-0003, review "aa") | If the box is not ticked, the review is sent to the studio but is not shown on the website. | "Your review has been sent to the studio. It won't be shown on the website."; not on the home or Reviews page; listed as Private in admin Reviews | Pass | phangsx25 | 2026-12-21 | Screenshot: thank-you page; database show_public = false |
 | US10-AC05 | 5 | Send a valid review | After submitting, the couple sees a thank-you message. | "Thank you, cc! Your review is now on our website." | Pass | phangsx25 | 2026-12-21 | Screenshot: thank-you page |
 | US10-AC06 | 6 | Send with no name; then with no star rating | A missing rating, an empty comment or an over-long comment shows a clear error and nothing is saved. | "Add the name to show with your review." and "Choose a rating from 1 to 5 stars."; nothing saved | Pass | phangsx25 | 2026-12-21 | Screenshots: form errors |
 | US10-AC07 | 7 | Open Reviews page | The public reviews section shows public reviews newest first, with the average rating and the number of reviews. | Public reviews newest first with average rating and count | Pass | phangsx25 | 2026-12-21 | Live site |
