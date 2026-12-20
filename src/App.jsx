@@ -15,7 +15,7 @@ import BookingPage from "./components/BookingPage";
 import SavedPage from "./components/SavedPage";
 import { ReviewFormPage, ReviewsPage } from "./components/ReviewsPage";
 import ReviewsAdminPage from "./components/ReviewsAdminPage";
-import ChatComingSoon from "./components/ChatComingSoon";
+import ChatAssistant from "./components/ChatAssistant";
 import { Header, Workspace } from "./components/Layout";
 import { Notice } from "./components/UI";
 import "./App.css";
@@ -252,7 +252,7 @@ export default function App({ client = supabase }) {
         Skip to content
       </a>
       {page}
-      {isPublicRoute(route) && <ChatComingSoon />}
+      {isPublicRoute(route) && <ChatAssistant client={client} />}
     </>
   );
 }
