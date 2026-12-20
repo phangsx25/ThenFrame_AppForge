@@ -1,92 +1,164 @@
 # Sprint 3 — User Story Details
 
-AI Help Writing the Enquiry Message and AI FAQ Assistant
+AI FAQ Assistant, Customer Reviews and Most Loved
 
-- Stories: US09–US10
 - Planned dates: 10–23 December 2026.
-- Basis: contributor-supplied refined backlog; [story mapping and approval status](../PRODUCT_BACKLOG.md#backlog-refinement-and-story-mapping).
-- Status: US10 has proposed acceptance criteria; US09 is a template. No implementation or acceptance is claimed.
-- Numbering: renumbered on 10 December 2026: US08 is the new admin heritage management story (split from US07, Sprint 2); the AI FAQ assistant is now US09 and AI help writing the enquiry message US10. The original US08–US09 (private albums) were retired on 19 November 2026; see the [story mapping](../PRODUCT_BACKLOG.md#backlog-refinement-and-story-mapping).
+- Total: 13 points.
+- Status: acceptance criteria proposed, pending Product Owner approval. No implementation or acceptance is claimed.
+- Basis: the team's Sprint 3 plan, refined on 21 December 2026; [story mapping](../PRODUCT_BACKLOG.md#backlog-refinement-and-story-mapping).
+- Numbering: on 10 December 2026 the team re-planned Sprint 3. US09 is the AI FAQ assistant, US10 customer reviews (moved from Sprint 4), US11 the admin side of reviews and save counts (21 December, replacing admin collection stats) and US12 the Most Loved section. The AI enquiry message story was dropped. Issues on GitHub keep their numbers.
+
+| US | Story | User | Priority | Points |
+| --- | --- | --- | --- | --- |
+| US09 | AI FAQ assistant | Visitor / couple | Could | 5 |
+| US10 | Customer reviews (customer chooses whether to show) | Couple | Could | 3 |
+| US11 | Admin feedback link, review hiding and save counts | Admin | Could | 2 |
+| US12 | "Most Loved" section | Visitor / couple | Could | 3 |
+| Task | Custom domain / DNS | — | — | — |
 
 ## US09 — AI FAQ assistant
 
-**Test results:** [US09 test report](sprint3-test-report.md#us09--ai-faq-assistant). Expected evidence remains in the task table; record actual outcomes in the linked report.
+**User story:** As a newlywed couple or visitor, I want to ask an AI assistant common questions about packages and the studio, so that I get quick answers anytime without waiting for a reply.
 
-**User story:** As a newlywed couple or visitor, I want to interact with an AI assistant to get instant answers to common questions (FAQ) about packages and studio information, so that I can get quick information anytime without waiting for manual replies.
-
-**Priority:** Could · **Estimate:** 5 points · **Planned sprint:** 3 · **Evidence:** ASM01 · **Previously:** US11
-
-### Scope — template
-
-- In scope: TBD.
-- Out of scope: TBD.
-- Permissions, data rules and failure handling: TBD.
-
-**Dependencies and risks:**
-
-- Dependencies: TBD.
-- Risks: TBD.
-
-### Acceptance criteria — template
-
-| ID | Given | When | Then |
-| --- | --- | --- | --- |
-| US09-AC01 | TBD | TBD | TBD |
-
-### Tasks — template
-
-| Task | Responsible member(s) | Completion evidence |
-| --- | --- | --- |
-| TBD | TBD on Kanban | TBD |
-
-### Verification and review — template
-
-- Happy path: TBD.
-- Invalid input / failure cases: TBD.
-- Unauthorized access cases: TBD.
-- Phone and desktop checks: TBD.
-- Test / staging evidence: TBD.
-- Product Owner review and decision: TBD (not recorded).
-- Open questions / risks: TBD.
-
-## US10 — AI help writing the enquiry message
-
-**Test results:** [US10 test report](sprint3-test-report.md#us10--ai-help-writing-the-enquiry-message). Expected evidence remains in the task table; record actual outcomes in the linked report.
-
-**User story:** As a customer, I want the AI to write my enquiry message from the albums and package I chose, so that I can describe my preferred style to the studio even if I don't know how to put it into words.
-
-**Priority:** Could · **Estimate:** 5 points · **Planned sprint:** 3 · **Evidence:** ASM01
+**Priority:** Could · **Estimate:** 5 points · **User:** Visitor / couple · **Evidence:** ASM01
 
 ### Scope
 
-- In scope: a "Help me describe my style" button on the US05 enquiry form that drafts the message from the ticked saved albums (a few photos each) and the chosen service, package and event type; editing and redrafting; usage limits; logging AI use for evidence.
-- Out of scope: sending anything automatically; AI on the admin side.
-- Data rules: only album photos and the package choice are sent to the AI (Gemini free tier); never the customer's name, phone number or email.
+- **In scope:** the floating chat button opens the ThenFrame Assistant (it replaces "coming soon"). It answers questions about packages, prices, services, add-ons, booking steps and studio details, using only the studio's FAQ and the package data on the site. It replies in English or Malay. When it can't answer, it offers a WhatsApp button.
+- **Out of scope:** taking bookings or payments in the chat, checking date availability, remembering chats between visits.
+- **Data rules:** it does not ask for or store names, phone numbers or emails. The Gemini API key stays in a Supabase Edge Function, never in the website code.
 
-**Dependencies and risks:**
+### Dependencies and risks
 
-- Depends on US05 (enquiry form, saved albums and packages).
-- The AI may describe a style inaccurately; the customer always reviews the draft before sending.
-- Free-tier limits and availability; the form must work without the AI.
+- Needs the studio's FAQ list (Naqyuddin to ask the studio) and the package data from US05.
+- The AI could give wrong answers. To reduce this, it answers only from the FAQ, says when it's not sure, and never makes up prices.
+- The Gemini free tier has limits. The site and the WhatsApp button must still work without the AI.
 
-### Acceptance criteria (proposed 4 December 2026, pending Product Owner approval)
+### Acceptance criteria
 
-1. In the enquiry form, the customer can press "Help me describe my style" once they have ticked at least one saved album.
-2. The AI writes a short draft into the message box, based on photos from the ticked albums and the chosen service, package and event type.
-3. The customer can edit the draft, ask for a new one, or send it unchanged; it is included in the WhatsApp message.
-4. The customer's name, phone number and email are never sent to the AI.
-5. If the AI is unavailable or the limit is reached, a clear message appears and the form still works without it.
-6. Drafts are limited per visit and per day.
+1. On any public page, the visitor can open the ThenFrame Assistant from the floating chat button, on phone and desktop.
+2. When the visitor asks about packages, prices, services or studio details, the assistant answers from the studio's FAQ and package information, in English or Malay to match the question.
+3. If the question is outside the FAQ or the assistant is not sure, it says so and shows a "Chat with the studio on WhatsApp" button. It never invents a price or date.
+4. The assistant does not ask for the visitor's name, phone number or email.
+5. If the assistant is unavailable, the visitor sees a clear message and the WhatsApp button, and the rest of the site still works.
+6. If the visitor sends too many messages, they see a message to continue on WhatsApp.
 
 ### Tasks
 
-| Task | Responsible member(s) | Completion evidence |
-| --- | --- | --- |
-| Design the draft button and states on the enquiry form | TBD on Kanban | UI screenshots |
-| Build the AI draft function (album photos and package to Gemini) | TBD on Kanban | Working function |
-| Add limits, privacy checks and AI usage logging | TBD on Kanban | Logs and limit checks |
-| Test drafts, editing, failures and privacy | TBD on Kanban | Test results |
+| Task | Evidence |
+| --- | --- |
+| Collect the studio's FAQ and get the answers approved | FAQ list confirmed by the studio |
+| Build the Gemini Edge Function, grounded on the FAQ and packages | Working function; API key not in Git |
+| Build the chat window (replace "coming soon") | Phone and desktop screenshots |
+| Add the message limit, the WhatsApp fallback and AI usage logging | Limit and failure checks |
+| Test answers, out-of-scope questions, failures and privacy | Test report results |
+
+## US10 — Customer reviews (customer chooses whether to show)
+
+**User story:** As a newlywed couple, I want to submit a rating and review after our photo session and choose whether it is shown on the website, so that I can share my experience and help future couples decide.
+
+**Priority:** Could · **Estimate:** 3 points · **User:** Couple · **Evidence:** ASM01 · Moved from Sprint 4 on 10 Dec; mechanism changed on 21 Dec
+
+### Scope
+
+- **In scope:** a review form with no account needed (display name, a 1–5 star rating, a comment, and a "Show my review on the website" checkbox). Public reviews appear straight away in a reviews section, with the average rating.
+- **Out of scope:** admin approval before showing, AI filtering, customer accounts, replying to reviews.
+- **Data rules:** no phone numbers or emails are shown. Visitors can add reviews and read public reviews only.
+
+### Dependencies and risks
+
+- The couple reaches the form through the feedback link from US11.
+- Spam or rude reviews appear immediately. To reduce this, submissions are rate-limited, comments have a length limit, and the admin can hide a review (US11).
+
+### Acceptance criteria
+
+1. The couple can submit a review with a display name, a rating from 1 to 5 stars and a comment (up to 500 characters), without an account.
+2. The form has a "Show my review on the website" checkbox, unticked by default.
+3. If the box is ticked, the review appears in the public reviews section straight away.
+4. If the box is not ticked, the review is sent to the studio but is not shown on the website.
+5. After submitting, the couple sees a thank-you message.
+6. A missing rating, an empty comment or an over-long comment shows a clear error and nothing is saved.
+7. The public reviews section shows public reviews newest first, with the average rating and the number of reviews.
+
+### Tasks
+
+| Task | Evidence |
+| --- | --- |
+| Create the reviews table and row-level security rules | Migration; access checks |
+| Build the review form, checkbox and validation | UI screenshots |
+| Show public reviews and the average rating | Public page screenshot |
+| Test submission, public and private choice, and errors | Test report results |
+
+## US11 — Admin feedback link, review hiding and save counts
+
+**User story:** As the studio admin, I want to send couples the feedback link, hide inappropriate reviews and see how many people saved each collection, so that I can collect genuine reviews, keep the website professional and know which styles are popular.
+
+**Priority:** Could · **Estimate:** 2 points · **User:** Admin · **Evidence:** INT01 (the studio uses WhatsApp)
+
+### Scope
+
+- **In scope:** a "Send feedback link" button and a copy-link button on bookings, an admin list of all reviews with Hide and Unhide, and a save count next to each collection in the admin collection list.
+- **Out of scope:** automatic sending, email, deleting reviews, a full statistics page.
+
+### Dependencies and risks
+
+- Depends on US06 (bookings and the couple's phone number), US10 (reviews) and US12 (save counts).
+- The test WhatsApp number must be changed to the studio's real number before launch.
+
+### Acceptance criteria
+
+1. On a booking, the admin can press "Send feedback link", which opens WhatsApp to the couple's number with a ready-made message containing the review form link.
+2. The admin can also copy the feedback link to share it another way.
+3. In the admin dashboard, the admin sees all reviews, both public and private, newest first, with the name, rating, comment, date and whether it is public.
+4. The admin can hide a public review so it disappears from the website straight away, and can unhide it.
+5. The admin collection list shows the number of saves for each collection.
+6. Only the logged-in admin can see the reviews list, hide or unhide reviews, and see the save counts.
+
+### Tasks
+
+| Task | Evidence |
+| --- | --- |
+| Add the "Send feedback link" and copy-link buttons on bookings | UI screenshots; test WhatsApp message |
+| Build the admin reviews list with Hide and Unhide | UI screenshots |
+| Show the save count in the admin collection list | UI screenshot |
+| Add security rules so only the admin can hide reviews and read private reviews | Access checks |
+| Test sending the link, hiding, unhiding, save counts and access | Test report results |
+
+## US12 — "Most Loved" section
+
+**User story:** As a visitor or newlywed couple, I want to see the studio's most loved collections, so that I can quickly find the styles other couples liked.
+
+**Priority:** Could · **Estimate:** 3 points · **User:** Visitor / couple · **Evidence:** ASM01
+
+### Scope
+
+- **In scope:** recording each save and unsave in the database (anonymous count only), plus Latest / Most Loved tabs on the home page showing up to 6 collections each.
+- **Out of scope:** recording views, a statistics page, personalised recommendations.
+- **Data rules:** only the collection and its count are stored, with no visitor details.
+
+### Dependencies and risks
+
+- Depends on US04 (collections) and US05 (saving albums). Saves are currently kept only in the visitor's browser, so a count in the database is needed.
+- Counts start from release day, so Most Loved stays hidden until there's enough data.
+
+### Acceptance criteria
+
+1. When a visitor saves an album, its save count goes up by 1. When they unsave it, the count goes down by 1, never below 0.
+2. The home page has Latest and Most Loved tabs.
+3. The Most Loved tab shows up to 6 published collections with the most saves, highest first, each with its ❤️ count.
+4. Clicking a collection opens it, the same as in the portfolio.
+5. When fewer than 3 collections have saves, only the Latest tab is shown.
+6. The section works on phone and desktop.
+
+### Tasks
+
+| Task | Evidence |
+| --- | --- |
+| Create the save-count table, security rules and the "top saved" query | Migration; access checks |
+| Update the count when an album is saved or unsaved | Count visible in Supabase |
+| Build the Latest / Most Loved tabs on the home page | Phone and desktop screenshots |
+| Test counting, ordering, the hidden state and layouts | Test report results |
 
 ## Refinement and completion
 
-Replace TBD entries during refinement. Apply the [Definition of Done](../PRODUCT_BACKLOG.md#definition-of-done), using Vitest and appropriate actual integration/manual checks. Record decisions without treating proposals as acceptance.
+Apply the [Definition of Done](../PRODUCT_BACKLOG.md#definition-of-done), using Vitest and appropriate actual integration/manual checks. Record decisions without treating proposals as acceptance.
