@@ -108,6 +108,38 @@ export default function ChatAssistant({ client }) {
               ×
             </button>
           </header>
+          <details className="tf-chat-about">
+            <summary>About this assistant &amp; terms of use</summary>
+            <div>
+              <p>
+                <strong>What it's for.</strong> Quick answers about ThenFrame's packages, prices, add-ons, payment
+                terms, delivery and how to book. It answers only from the studio's FAQ and the Packages page, in
+                English or Bahasa Melayu.
+              </p>
+              <p>
+                <strong>What it can't do.</strong> It can't check whether a date is free, take a booking or payment,
+                give discounts or custom quotes, or change an existing booking. For these, and anything it isn't sure
+                about, it will point you to the studio on WhatsApp.
+              </p>
+              <p>
+                <strong>Terms of use.</strong>
+              </p>
+              <ul>
+                <li>The assistant is an AI and can make mistakes. Its answers are a guide only.</li>
+                <li>
+                  Prices, dates and terms are confirmed only by the studio on WhatsApp. A date is booked only once the
+                  deposit is paid.
+                </li>
+                <li>
+                  Your questions are sent to Google Gemini to write the answer. The studio keeps a copy of each
+                  question, with phone numbers and emails removed, to check and improve the assistant.
+                </li>
+                <li>Please don't share names, phone numbers, emails or other personal details in the chat.</li>
+                <li>Each visit is limited to {QUESTIONS_PER_VISIT} questions, and the assistant may be unavailable at busy times.</li>
+                <li>By using the assistant you agree to these terms.</li>
+              </ul>
+            </div>
+          </details>
           <div className="tf-chat-list" ref={listRef} aria-live="polite">
             {messages.map((m, i) => (
               <div key={i} className={`tf-chat-msg ${m.role}${m.failed ? " failed" : ""}`}>
@@ -160,7 +192,7 @@ export default function ChatAssistant({ client }) {
                 Send
               </button>
             </div>
-            <small>Please don't share personal details here. Powered by Google Gemini.</small>
+            <small>AI may make mistakes. Please don't share personal details here. Powered by Google Gemini.</small>
           </form>
         </section>
       )}

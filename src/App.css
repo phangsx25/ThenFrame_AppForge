@@ -5076,3 +5076,31 @@ a.tf-strip-frame {
   align-items: center;
   gap: 6px;
 }
+
+.tf-chat-about {
+  border-bottom: 1px solid var(--border);
+  background: var(--cream, #faf6f1);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.tf-chat-about summary {
+  padding: 8px 16px;
+  cursor: pointer;
+  color: var(--wine);
+  font-weight: 600;
+}
+.tf-chat-about > div {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 0 16px 12px;
+}
+.tf-chat-about p {
+  margin: 6px 0;
+}
+.tf-chat-about ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+.tf-chat-about li {
+  margin-bottom: 4px;
+}

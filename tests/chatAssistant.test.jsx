@@ -79,3 +79,17 @@ describe("ThenFrame Assistant (US09)", () => {
     ]);
   });
 });
+
+describe("ChatAssistant terms", () => {
+  it("shows what the assistant is for, what it can't do and the terms of use", async () => {
+    const { default: ChatAssistant } = await import("../src/components/ChatAssistant.jsx");
+    const { render, screen, fireEvent } = await import("@testing-library/react");
+    render(<ChatAssistant client={{ functions: { invoke: async () => ({ data: null, error: null }) } }} />);
+    fireEvent.mouseEnter(document.querySelector(".tf-chat"));
+    fireEvent.click(screen.getByRole("button", { name: /chat with our assistant/i }));
+    expect(screen.getByText(/About this assistant/)).toBeInTheDocument();
+    expect(screen.getByText(/can't check whether a date is free/)).toBeInTheDocument();
+    expect(screen.getByText(/can make mistakes/)).toBeInTheDocument();
+    expect(screen.getByText(/sent to Google Gemini/)).toBeInTheDocument();
+  });
+});
