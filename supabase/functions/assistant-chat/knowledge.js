@@ -23,7 +23,9 @@ HOW TO BOOK
 BOOKING AND PAYMENT (answers from the studio)
 - How far ahead to book: at least 6 months before the wedding.
 - Paying the balance in instalments: yes, this is possible. Arrange the instalments with the studio on WhatsApp.
-- Cancelling or postponing: yes, you can, but the deposit is non-refundable.
+  The full balance must still be paid 7 days before the event date.
+- Cancelling or postponing: yes, you can, but the deposit is non-refundable. When postponing, the deposit may be
+  carried forward to the new date (subject to availability) or used for a different type of shoot.
 - Changing the package after paying the deposit: it depends on the studio. Ask the studio on WhatsApp (handoff).
 
 COVERAGE AND STYLE (answers from the studio)
@@ -64,5 +66,6 @@ export const PACKAGE_INFO = [
   "TERMS",
   TERMS.map((t) => `${t.title}:\n${t.points.map((p) => `- ${p}`).join("\n")}`).join("\n"),
   "",
+  "All package prices exclude transport (transport is free within Kota Bharu; see Transportation above).",
   "Prices are a guide; the studio confirms the final price on WhatsApp.",
 ].join("\n");
