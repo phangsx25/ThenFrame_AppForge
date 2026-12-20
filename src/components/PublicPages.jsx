@@ -401,6 +401,7 @@ export function PortfolioSection({
           )}
         </div>
       )}
+      {fullPortfolio && showTabs && lovedTabs}
       {fullPortfolio && (
         <div className="filters tf-filters">
           <label>
@@ -430,7 +431,6 @@ export function PortfolioSection({
           <button className="text-button" onClick={reload}>
             Refresh portfolio ↻
           </button>
-          {showTabs && lovedTabs}
         </div>
       )}
       {!client ? (

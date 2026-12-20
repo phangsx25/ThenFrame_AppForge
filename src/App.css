@@ -4909,3 +4909,13 @@ a.tf-strip-frame {
   margin-left: 8px;
   vertical-align: middle;
 }
+
+/* Selected chip (Latest / Most Loved, heritage topics) */
+.tf-chip.is-active {
+  background: var(--wine-dark);
+  border-color: var(--wine-dark);
+  color: var(--cream);
+}
+.tf-portfolio > .tf-loved-tabs {
+  margin: 0 0 20px;
+}
