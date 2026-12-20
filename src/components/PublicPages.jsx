@@ -578,7 +578,12 @@ function PublicCollection({
           <h3>{collection.title}</h3>
           <span>
             {collection.style || "ThenFrame stories"}
-            {saves != null && <span className="tf-loved-count">❤️ {saves}</span>}
+            {saves != null && (
+              <span className="tf-loved-count" aria-label={`Saved ${saves} ${saves === 1 ? "time" : "times"}`}>
+                <Icon name="heart-filled" size={13} />
+                {saves}
+              </span>
+            )}
           </span>
         </a>
         {saveButton}
@@ -616,7 +621,8 @@ function PublicCollection({
           </span>
           {saves != null && (
             <span className="tf-loved-count" aria-label={`Saved ${saves} ${saves === 1 ? "time" : "times"}`}>
-              ❤️ {saves}
+              <Icon name="heart-filled" size={13} />
+              {saves}
             </span>
           )}
           <h3>

@@ -5121,3 +5121,17 @@ a.tf-strip-frame {
 .tf-chat-starters button {
   border-radius: 999px;
 }
+
+/* Save count heart in ThenFrame wine, not the emoji */
+.tf-loved-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.tf-loved-count svg {
+  color: var(--wine);
+}
+.tf-review-form .tf-field-error {
+  display: block;
+  margin-top: 6px;
+}

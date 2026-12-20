@@ -40,7 +40,7 @@ describe("Most Loved on the portfolio (US12)", () => {
     const titles = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
     expect(titles).toEqual(expect.arrayContaining(["Three", "One", "Four"]));
     expect(titles).not.toContain("Two");
-    expect(screen.getByText("❤️ 5")).toBeInTheDocument();
+    expect(screen.getByLabelText("Saved 5 times")).toBeInTheDocument();
   });
 
   it("hides the tabs until three albums have saves", async () => {

@@ -104,3 +104,24 @@ describe("home page reviews", () => {
     expect(screen.getByRole("link", { name: "Manage reviews" })).toHaveAttribute("href", "#/admin/reviews");
   });
 });
+
+describe("review form errors", () => {
+  it("lists every missing field at once", async () => {
+    const { reviewErrors } = await import("../src/lib/reviews.js");
+    const errors = reviewErrors({ displayName: "", rating: 0, comment: "" });
+    expect(Object.keys(errors).sort()).toEqual(["comment", "displayName", "rating"]);
+    expect(reviewErrors({ displayName: "A", rating: 5, comment: "Lovely" })).toEqual({});
+  });
+});
+
+describe("review form shows all errors together", () => {
+  it("shows the name, rating and comment errors in one go", async () => {
+    const { ReviewFormPage } = await import("../src/components/ReviewsPage.jsx");
+    const status = { data: "valid", error: null };
+    const c = { rpc: async (fn) => (fn === "feedback_link_status" ? status : { data: null, error: null }) };
+    render(<ReviewFormPage client={c} auth={{}} token="11111111-1111-4111-8111-111111111111" />);
+    await screen.findByLabelText(/Your name/);
+    fireEvent.click(screen.getByRole("button", { name: "Send review" }));
+    expect(screen.getAllByRole("alert")).toHaveLength(3);
+  });
+});

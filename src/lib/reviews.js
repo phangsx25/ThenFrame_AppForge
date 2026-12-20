@@ -9,6 +9,21 @@ const required = (result) => {
   return result.data;
 };
 
+// Every problem with the review form at once, so the couple can fix them all
+// in one go (US10 AC6).
+export function reviewErrors(form) {
+  const name = String(form.displayName ?? "").trim();
+  const rating = Number(form.rating) || 0;
+  const comment = String(form.comment ?? "").trim();
+  const errors = {};
+  if (!name) errors.displayName = "Add the name to show with your review.";
+  else if (name.length > MAX_NAME) errors.displayName = `Keep your name under ${MAX_NAME} characters.`;
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) errors.rating = "Choose a rating from 1 to 5 stars.";
+  if (!comment) errors.comment = "Write a short comment about your experience.";
+  else if (comment.length > MAX_COMMENT) errors.comment = `Keep your comment to ${MAX_COMMENT} characters or fewer.`;
+  return errors;
+}
+
 // Checks the review form and returns the row to insert (US10 AC1, AC2, AC6).
 export function reviewValues(form) {
   const values = {

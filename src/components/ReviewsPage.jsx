@@ -7,7 +7,7 @@ import {
   feedbackLinkStatus,
   listPublicReviews,
   reviewSummary,
-  reviewValues,
+  reviewErrors,
   submitReview,
 } from "../lib/reviews";
 
@@ -154,18 +154,20 @@ export function ReviewFormPage({ client, auth, token }) {
     };
   }, [client, token]);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(null);
+  const change = (key, value) => {
+    setForm({ ...form, [key]: value });
+    if (fieldErrors[key]) setFieldErrors({ ...fieldErrors, [key]: undefined });
+  };
 
   async function submit(event) {
     event.preventDefault();
     setError("");
-    try {
-      reviewValues(form);
-    } catch (e) {
-      setError(e.message);
-      return;
-    }
+    const problems = reviewErrors(form);
+    setFieldErrors(problems);
+    if (Object.values(problems).some(Boolean)) return;
     setBusy(true);
     try {
       setSent(await submitReview(client, token, form));
@@ -220,11 +222,11 @@ export function ReviewFormPage({ client, auth, token }) {
               <input
                 value={form.displayName}
                 maxLength={MAX_NAME}
-                onChange={(e) =>
-                  setForm({ ...form, displayName: e.target.value })
-                }
+                onChange={(e) => change("displayName", e.target.value)}
                 placeholder="e.g. Aina & Hakim"
+                aria-invalid={Boolean(fieldErrors.displayName)}
               />
+              {fieldErrors.displayName && <small className="tf-field-error" role="alert">{fieldErrors.displayName}</small>}
             </label>
             <fieldset className="tf-field tf-star-input">
               <legend>Your rating *</legend>
@@ -236,20 +238,22 @@ export function ReviewFormPage({ client, auth, token }) {
                       name="rating"
                       value={n}
                       checked={form.rating === n}
-                      onChange={() => setForm({ ...form, rating: n })}
+                      onChange={() => change("rating", n)}
                       aria-label={`${n} ${n === 1 ? "star" : "stars"}`}
                     />
                     <span aria-hidden="true">★</span>
                   </label>
                 ))}
               </div>
+              {fieldErrors.rating && <small className="tf-field-error" role="alert">{fieldErrors.rating}</small>}
             </fieldset>
             <label className="tf-field">
               <span>Your comment *</span>
               <textarea
                 rows={5}
                 value={form.comment}
-                onChange={(e) => setForm({ ...form, comment: e.target.value })}
+                onChange={(e) => change("comment", e.target.value)}
+                aria-invalid={Boolean(fieldErrors.comment)}
                 aria-describedby="comment-count"
               />
               <small
@@ -262,6 +266,7 @@ export function ReviewFormPage({ client, auth, token }) {
               >
                 {form.comment.trim().length}/{MAX_COMMENT}
               </small>
+              {fieldErrors.comment && <small className="tf-field-error" role="alert">{fieldErrors.comment}</small>}
             </label>
             <label className="tf-review-public">
               <input
