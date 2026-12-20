@@ -299,8 +299,7 @@ export function PortfolioSection({
   const [collections, setCollections] = useState([]),
     [loading, setLoading] = useState(true),
     [error, setError] = useState("");
-  const [query, setQuery] = useState(""),
-    [eventType, setEventType] = useState(""),
+  const [eventType, setEventType] = useState(""),
     [refresh, setRefresh] = useState(0);
   // US12: Latest / Most Loved tabs on the home page and the portfolio.
   const [ranking, setRanking] = useState([]),
@@ -334,17 +333,8 @@ export function PortfolioSection({
       active = false;
     };
   }, [client, refresh]);
-  const matches = (c) =>
-    (!eventType || c.style === eventType) &&
-    `${c.title} ${c.description || ""}`.toLowerCase().includes(query.toLowerCase());
-  const filtered = collections.filter(
-    (c) =>
-      (!selectedId || c.id === selectedId) &&
-      (!eventType || c.style === eventType) &&
-      `${c.title} ${c.description || ""}`
-        .toLowerCase()
-        .includes(query.toLowerCase()),
-  );
+  const matches = (c) => !eventType || c.style === eventType;
+  const filtered = collections.filter((c) => (!selectedId || c.id === selectedId) && matches(c));
   const fullPortfolio = !preview && !selectedId;
   const loved = selectedId ? [] : mostLovedCollections(ranking, collections);
   const showTabs = loved.length >= MOST_LOVED_MIN;
@@ -405,15 +395,6 @@ export function PortfolioSection({
       {fullPortfolio && (
         <div className="filters tf-filters">
           <label>
-            Find a story
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search collections"
-              type="search"
-            />
-          </label>
-          <label>
             Event type
             <select
               aria-label="Event type"
@@ -452,13 +433,13 @@ export function PortfolioSection({
         <div className="empty-state">
           <Icon name="photo" size={30} />
           <h3>
-            {query || eventType
-              ? "No stories match your search."
+            {eventType
+              ? "No stories of this event type yet."
               : "Every story begins with a frame."}
           </h3>
           <p>
-            {query || eventType
-              ? "Try another title or event type."
+            {eventType
+              ? "Try another event type."
               : "The studio has not published any collections yet. Come back soon."}
           </p>
         </div>
