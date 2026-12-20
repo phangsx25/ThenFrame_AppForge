@@ -13,6 +13,7 @@ import {
   updatePayment,
 } from "../lib/enquiries";
 import { albumLink, customerWhatsappLink } from "../lib/site";
+import { feedbackLink, feedbackMessage } from "../lib/reviews";
 
 const FILTERS = ["all", "new", "booked", "completed", "declined"];
 
@@ -179,6 +180,21 @@ export default function BookingPage({ client }) {
       e.phone,
       `Hi ${firstName(e.name)}, thank you for your enquiry ${e.reference} with ThenFrame.`,
     );
+  }
+
+  // US11: send the couple the review form link on WhatsApp, or copy it.
+  function reviewRequestLink(e) {
+    return customerWhatsappLink(e.phone, feedbackMessage(e.name, feedbackLink()));
+  }
+
+  async function copyFeedbackLink() {
+    setError("");
+    try {
+      await navigator.clipboard.writeText(feedbackLink());
+      setMessage("Feedback link copied.");
+    } catch {
+      setError(`Copy this link: ${feedbackLink()}`);
+    }
   }
 
   function photosLink(e) {
@@ -372,6 +388,17 @@ export default function BookingPage({ client }) {
                           <a className="text-button" href={e.drive_link} target="_blank" rel="noreferrer">
                             Open Drive folder
                           </a>
+                        </>
+                      )}
+                      {["booked", "completed"].includes(e.status) && (
+                        <>
+                          <a className="button-outline small" href={reviewRequestLink(e)} target="_blank" rel="noreferrer">
+                            <Icon name="whatsapp" size={14} />
+                            Send feedback link
+                          </a>
+                          <button type="button" className="text-button" onClick={copyFeedbackLink}>
+                            Copy feedback link
+                          </button>
                         </>
                       )}
                       {e.status === "declined" && (

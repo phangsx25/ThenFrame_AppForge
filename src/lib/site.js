@@ -26,6 +26,7 @@ export const SITE_LINKS = [
   ["Packages", "#/packages"],
   ["Saved albums", "#/saved"],
   ["Heritage", "#/heritage"],
+  ["Reviews", "#/reviews"],
   ["Our story", "#/#our-story"],
   ["Contact", "#/contact"],
 ];

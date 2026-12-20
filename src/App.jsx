@@ -13,6 +13,8 @@ import { HeritagePage } from "./components/HeritagePage";
 import { HeritageAdminPage } from "./components/HeritageAdminPage";
 import BookingPage from "./components/BookingPage";
 import SavedPage from "./components/SavedPage";
+import { ReviewFormPage, ReviewsPage } from "./components/ReviewsPage";
+import ReviewsAdminPage from "./components/ReviewsAdminPage";
 import ChatComingSoon from "./components/ChatComingSoon";
 import { Header, Workspace } from "./components/Layout";
 import { Notice } from "./components/UI";
@@ -76,7 +78,7 @@ export default function App({ client = supabase }) {
   }, [route]);
   let page;
   if (
-    ["/admin", "/account", "/admin/heritage", "/booking"].includes(route)
+    ["/admin", "/account", "/admin/heritage", "/admin/reviews", "/booking"].includes(route)
   ) {
     if (!client)
       page = (
@@ -146,11 +148,11 @@ export default function App({ client = supabase }) {
       );
     else
       page =
-        ["/admin/heritage", "/booking"].includes(route) ? (
+        ["/admin/heritage", "/admin/reviews", "/booking"].includes(route) ? (
           <Workspace
             auth={auth}
             admin
-            active={route === "/admin/heritage" ? "Heritage" : "Booking"}
+            active={ADMIN_PAGES[route]}
             onSection={(section) => {
               // Open the admin page on the section chosen in the sidebar.
               sessionStorage.setItem("tf-admin-section", section);
@@ -158,10 +160,12 @@ export default function App({ client = supabase }) {
             }}
           >
             <div className="dashboard-heading">
-              <h1>{route === "/admin/heritage" ? "Heritage" : "Booking"}</h1>
+              <h1>{ADMIN_PAGES[route]}</h1>
             </div>
             {route === "/booking" ? (
               <BookingPage client={client} />
+            ) : route === "/admin/reviews" ? (
+              <ReviewsAdminPage client={client} />
             ) : (
               <HeritageAdminPage client={client} />
             )}
@@ -201,6 +205,8 @@ export default function App({ client = supabase }) {
   else if (route === "/packages") page = <PackagesPage auth={auth} />;
   else if (route === "/heritage") page = <HeritagePage client={client} auth={auth} />;
   else if (route === "/saved") page = <SavedPage client={client} auth={auth} />;
+  else if (route === "/reviews") page = <ReviewsPage client={client} auth={auth} />;
+  else if (route === "/review") page = <ReviewFormPage client={client} auth={auth} />;
   else if (route === "/contact" || route.startsWith("/contact/"))
     page = (
       <ContactPage
@@ -251,9 +257,11 @@ export default function App({ client = supabase }) {
 }
 
 // Pages for visitors, where the chat button is shown.
+const ADMIN_PAGES = { "/booking": "Booking", "/admin/heritage": "Heritage", "/admin/reviews": "Reviews" };
+
 function isPublicRoute(route) {
   return (
-    ["/", "/packages", "/saved", "/portfolio", "/contact", "/heritage"].includes(route) ||
+    ["/", "/packages", "/saved", "/portfolio", "/contact", "/heritage", "/reviews", "/review"].includes(route) ||
     route.startsWith("/portfolio/") ||
     route.startsWith("/contact/")
   );

@@ -137,6 +137,7 @@ export function Workspace({
             ["Booking", "grid", "#/booking"],
             ["Portfolio", "photo", null],
             ["Heritage", "photo", "#/admin/heritage"],
+            ["Reviews", "chat", "#/admin/reviews"],
           ].map(([label, icon, href]) =>
             href ? (
               <a key={label} className={active === label ? "active" : ""} href={href}>
