@@ -416,7 +416,7 @@ export default function BookingPage({ client }) {
                           </a>
                         </>
                       )}
-                      {["booked", "completed"].includes(e.status) &&
+                      {e.status === "completed" &&
                         (feedbackState(e).key === "reviewed" ? (
                           <small className="feedback-state reviewed">Reviewed</small>
                         ) : (
