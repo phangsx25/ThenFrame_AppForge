@@ -302,11 +302,11 @@ export function PortfolioSection({
   const [query, setQuery] = useState(""),
     [eventType, setEventType] = useState(""),
     [refresh, setRefresh] = useState(0);
-  // US12: Latest / Most Loved tabs in the home page preview.
+  // US12: Latest / Most Loved tabs on the home page and the portfolio.
   const [ranking, setRanking] = useState([]),
     [tab, setTab] = useState("latest");
   useEffect(() => {
-    if (!preview || !client) return;
+    if (selectedId || !client) return;
     let active = true;
     listMostLoved(client)
       .then((rows) => active && setRanking(rows))
@@ -314,7 +314,7 @@ export function PortfolioSection({
     return () => {
       active = false;
     };
-  }, [client, preview, refresh]);
+  }, [client, selectedId, refresh]);
   useEffect(() => {
     let active = true;
     if (!client) {
@@ -334,7 +334,10 @@ export function PortfolioSection({
       active = false;
     };
   }, [client, refresh]);
-  const shown = collections.filter(
+  const matches = (c) =>
+    (!eventType || c.style === eventType) &&
+    `${c.title} ${c.description || ""}`.toLowerCase().includes(query.toLowerCase());
+  const filtered = collections.filter(
     (c) =>
       (!selectedId || c.id === selectedId) &&
       (!eventType || c.style === eventType) &&
@@ -343,9 +346,29 @@ export function PortfolioSection({
         .includes(query.toLowerCase()),
   );
   const fullPortfolio = !preview && !selectedId;
-  const loved = preview ? mostLovedCollections(ranking, collections) : [];
+  const loved = selectedId ? [] : mostLovedCollections(ranking, collections);
   const showTabs = loved.length >= MOST_LOVED_MIN;
   const lovedTab = showTabs && tab === "loved";
+  // On the portfolio, search and event type also apply to Most Loved.
+  const shown = lovedTab && fullPortfolio ? loved.filter(matches) : filtered;
+  const lovedTabs = (
+    <div className="tf-chips tf-loved-tabs" role="group" aria-label="Show collections">
+      {[
+        ["latest", "Latest"],
+        ["loved", "Most Loved"],
+      ].map(([key, label]) => (
+        <button
+          key={key}
+          type="button"
+          className={`tf-chip${tab === key ? " is-active" : ""}`}
+          aria-pressed={tab === key}
+          onClick={() => setTab(key)}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
   const reload = () => {
     setLoading(true);
     setError("");
@@ -365,24 +388,7 @@ export function PortfolioSection({
             <h2>
               {preview ? (lovedTab ? "Most Loved" : "Latest Work") : "A story, in frames."}
             </h2>
-            {showTabs && (
-              <div className="tf-chips tf-loved-tabs" role="group" aria-label="Show collections">
-                {[
-                  ["latest", "Latest"],
-                  ["loved", "Most Loved"],
-                ].map(([key, label]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    className={`tf-chip${tab === key ? " is-active" : ""}`}
-                    aria-pressed={tab === key}
-                    onClick={() => setTab(key)}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            )}
+            {showTabs && preview && lovedTabs}
           </div>
           {preview ? (
             <a className="text-link" href="#/portfolio">
@@ -424,6 +430,7 @@ export function PortfolioSection({
           <button className="text-button" onClick={reload}>
             Refresh portfolio ↻
           </button>
+          {showTabs && lovedTabs}
         </div>
       )}
       {!client ? (
@@ -465,6 +472,7 @@ export function PortfolioSection({
               client={client}
               variant="masonry"
               tall={i % 5 === 2}
+              saves={lovedTab ? c.saves : null}
             />
           )}
         />
@@ -587,7 +595,10 @@ function PublicCollection({
             )}
           </div>
           <h3>{collection.title}</h3>
-          <span>{collection.style || "ThenFrame stories"}</span>
+          <span>
+            {collection.style || "ThenFrame stories"}
+            {saves != null && <span className="tf-loved-count">❤️ {saves}</span>}
+          </span>
         </a>
         {saveButton}
         <Notice error>{error}</Notice>
