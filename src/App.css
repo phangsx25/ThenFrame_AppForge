@@ -4919,3 +4919,8 @@ a.tf-strip-frame {
 .tf-portfolio > .tf-loved-tabs {
   margin: 0 0 20px;
 }
+
+/* Portfolio filter bar: event type no longer fills the whole row */
+.tf-filters label:first-child {
+  flex: 0 1 360px;
+}
