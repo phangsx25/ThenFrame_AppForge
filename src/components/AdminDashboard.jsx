@@ -11,6 +11,7 @@ import {
   uploadPhoto,
   validateImage,
 } from "../lib/gallery";
+import { listSaveCounts } from "../lib/collectionSaves";
 import { Workspace } from "./Layout";
 import { Icon, Modal, Notice } from "./UI";
 import AdminOverview from "./AdminOverview";
@@ -128,6 +129,7 @@ export default function AdminDashboard({ auth, client }) {
       return chosen === "Portfolio" ? chosen : "Overview";
     }),
     [collections, setCollections] = useState([]),
+    [saveCounts, setSaveCounts] = useState({}),
     [selected, setSelected] = useState(null);
   const [photos, setPhotos] = useState([]),
     [loading, setLoading] = useState(true),
@@ -167,7 +169,18 @@ export default function AdminDashboard({ auth, client }) {
   const refreshCollections = useCallback(async () => {
     const data = await listCollections(client, true);
     setCollections(data);
+    listSaveCounts(client).then(setSaveCounts, () => {});
     return data;
+  }, [client]);
+  // US11 AC5: how many visitors saved each collection.
+  useEffect(() => {
+    let active = true;
+    listSaveCounts(client)
+      .then((counts) => active && setSaveCounts(counts))
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
   }, [client]);
   useEffect(() => {
     let active = true;
@@ -447,6 +460,7 @@ export default function AdminDashboard({ auth, client }) {
                     <tr>
                       <th>Collection</th>
                       <th>Event type</th>
+                      <th>Saves</th>
                       <th>Status</th>
                       <th>Action</th>
                     </tr>
@@ -459,6 +473,9 @@ export default function AdminDashboard({ auth, client }) {
                           <small>{c.description || "No description yet"}</small>
                         </td>
                         <td>{c.style || "—"}</td>
+                        <td aria-label={`${saveCounts[c.id] || 0} saves`}>
+                          ♡ {saveCounts[c.id] || 0}
+                        </td>
                         <td>
                           <VisibilityPill visibility={c.visibility} />
                         </td>

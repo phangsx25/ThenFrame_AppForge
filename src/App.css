@@ -4848,3 +4848,54 @@ a.tf-strip-frame {
 .review-state.hidden {
   color: var(--muted);
 }
+
+/* Sprint 3 US12: Latest / Most Loved tabs */
+.tf-chips.tf-loved-tabs {
+  position: static;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 0;
+  background: none;
+  overflow: visible;
+}
+.tf-loved-count {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 13px;
+  color: var(--wine);
+}
+
+/* Personal feedback links and home page reviews */
+.feedback-state {
+  font-size: 12px;
+  color: var(--muted);
+}
+.feedback-state.reviewed {
+  color: #2f6b3a;
+  font-weight: 600;
+}
+.feedback-state.expired {
+  color: #b3261e;
+}
+.tf-reviews-home {
+  padding: 72px 0;
+}
+.tf-reviews-note {
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+}
+.tf-reviews-list li.is-example {
+  border-style: dashed;
+}
+.tf-example-tag {
+  justify-self: start;
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}

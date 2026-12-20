@@ -206,7 +206,8 @@ export default function App({ client = supabase }) {
   else if (route === "/heritage") page = <HeritagePage client={client} auth={auth} />;
   else if (route === "/saved") page = <SavedPage client={client} auth={auth} />;
   else if (route === "/reviews") page = <ReviewsPage client={client} auth={auth} />;
-  else if (route === "/review") page = <ReviewFormPage client={client} auth={auth} />;
+  else if (route === "/review" || route.startsWith("/review/"))
+    page = <ReviewFormPage key={route} client={client} auth={auth} token={route.split("/")[2] || ""} />;
   else if (route === "/contact" || route.startsWith("/contact/"))
     page = (
       <ContactPage
@@ -262,6 +263,7 @@ const ADMIN_PAGES = { "/booking": "Booking", "/admin/heritage": "Heritage", "/ad
 function isPublicRoute(route) {
   return (
     ["/", "/packages", "/saved", "/portfolio", "/contact", "/heritage", "/reviews", "/review"].includes(route) ||
+    route.startsWith("/review/") ||
     route.startsWith("/portfolio/") ||
     route.startsWith("/contact/")
   );

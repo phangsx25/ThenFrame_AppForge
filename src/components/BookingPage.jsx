@@ -13,7 +13,7 @@ import {
   updatePayment,
 } from "../lib/enquiries";
 import { albumLink, customerWhatsappLink } from "../lib/site";
-import { feedbackLink, feedbackMessage } from "../lib/reviews";
+import { createFeedbackLink, feedbackLink, feedbackMessage, feedbackState } from "../lib/reviews";
 
 const FILTERS = ["all", "new", "booked", "completed", "declined"];
 
@@ -182,18 +182,44 @@ export default function BookingPage({ client }) {
     );
   }
 
-  // US11: send the couple the review form link on WhatsApp, or copy it.
-  function reviewRequestLink(e) {
-    return customerWhatsappLink(e.phone, feedbackMessage(e.name, feedbackLink()));
+  // US11: each booking gets a personal link that works once and expires
+  // after 30 days. Sending again replaces it with a new link.
+  async function newFeedbackLink(e) {
+    const token = await createFeedbackLink(client, e.id);
+    const sentAt = new Date().toISOString();
+    setEnquiries((list) =>
+      list.map((x) => (x.id === e.id ? { ...x, feedback_token: token, feedback_sent_at: sentAt } : x)),
+    );
+    return feedbackLink(token);
   }
 
-  async function copyFeedbackLink() {
+  async function sendFeedbackLink(e) {
     setError("");
+    setMessage("");
+    // Open the tab first so the browser does not block it as a pop-up.
+    const tab = window.open("", "_blank");
     try {
-      await navigator.clipboard.writeText(feedbackLink());
-      setMessage("Feedback link copied.");
-    } catch {
-      setError(`Copy this link: ${feedbackLink()}`);
+      const link = await newFeedbackLink(e);
+      const url = customerWhatsappLink(e.phone, feedbackMessage(e.name, link));
+      if (tab) tab.location.href = url;
+      else window.open(url, "_blank");
+      setMessage(`Feedback link for ${e.reference} sent. It works for 30 days.`);
+    } catch (err) {
+      tab?.close();
+      setError(err.message);
+    }
+  }
+
+  async function copyFeedbackLink(e) {
+    setError("");
+    setMessage("");
+    let link = "";
+    try {
+      link = await newFeedbackLink(e);
+      await navigator.clipboard.writeText(link);
+      setMessage(`Feedback link for ${e.reference} copied. It works for 30 days.`);
+    } catch (err) {
+      setError(link ? `Copy this link: ${link}` : err.message);
     }
   }
 
@@ -390,17 +416,23 @@ export default function BookingPage({ client }) {
                           </a>
                         </>
                       )}
-                      {["booked", "completed"].includes(e.status) && (
-                        <>
-                          <a className="button-outline small" href={reviewRequestLink(e)} target="_blank" rel="noreferrer">
-                            <Icon name="whatsapp" size={14} />
-                            Send feedback link
-                          </a>
-                          <button type="button" className="text-button" onClick={copyFeedbackLink}>
-                            Copy feedback link
-                          </button>
-                        </>
-                      )}
+                      {["booked", "completed"].includes(e.status) &&
+                        (feedbackState(e).key === "reviewed" ? (
+                          <small className="feedback-state reviewed">Reviewed</small>
+                        ) : (
+                          <>
+                            <button type="button" className="button-outline small" onClick={() => sendFeedbackLink(e)}>
+                              <Icon name="whatsapp" size={14} />
+                              {e.feedback_sent_at ? "Send new feedback link" : "Send feedback link"}
+                            </button>
+                            <button type="button" className="text-button" onClick={() => copyFeedbackLink(e)}>
+                              Copy feedback link
+                            </button>
+                            {feedbackState(e).label && (
+                              <small className={`feedback-state ${feedbackState(e).key}`}>{feedbackState(e).label}</small>
+                            )}
+                          </>
+                        ))}
                       {e.status === "declined" && (
                         <button className="text-button" disabled={busy} onClick={() => change(e, "new")}>
                           Reopen

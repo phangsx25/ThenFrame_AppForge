@@ -4,6 +4,7 @@ import { Footer, Notice } from "./UI";
 import {
   MAX_COMMENT,
   MAX_NAME,
+  feedbackLinkStatus,
   listPublicReviews,
   reviewSummary,
   reviewValues,
@@ -39,7 +40,30 @@ function formatDate(value) {
 }
 
 // US10 AC7: public reviews, newest first, with the average and the count.
-export function ReviewsSection({ client }) {
+// Shown on the home page only while there are no real reviews, clearly
+// marked as examples so the layout can be seen.
+const EXAMPLE_REVIEWS = [
+  {
+    id: "example-1",
+    display_name: "Example couple",
+    rating: 5,
+    comment: "The team was calm and kind all day, and every tradition was captured beautifully.",
+  },
+  {
+    id: "example-2",
+    display_name: "Example couple",
+    rating: 5,
+    comment: "We received our photos on time and they felt just like the day itself.",
+  },
+  {
+    id: "example-3",
+    display_name: "Example couple",
+    rating: 4,
+    comment: "Easy to book on WhatsApp and very patient with our families.",
+  },
+];
+
+export function ReviewsSection({ client, home = false }) {
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(Boolean(client));
   const [error, setError] = useState("");
@@ -59,8 +83,10 @@ export function ReviewsSection({ client }) {
   }, [client]);
 
   const { count, average } = reviewSummary(reviews);
+  const examples = home && !loading && !error && !count;
+  const shown = examples ? EXAMPLE_REVIEWS : home ? reviews.slice(0, 3) : reviews;
   return (
-    <section className="tf-reviews page-width" aria-labelledby="reviews-title">
+    <section className={`tf-reviews page-width${home ? " tf-reviews-home" : ""}`} aria-labelledby="reviews-title">
       <div className="tf-pk-head">
         <span className="tf-eyebrow">Kind words</span>
         <h2 id="reviews-title">What our couples say</h2>
@@ -71,28 +97,41 @@ export function ReviewsSection({ client }) {
         </p>
       ) : error ? (
         <Notice error>{error}</Notice>
-      ) : !count ? (
+      ) : !count && !examples ? (
         <p className="tf-reviews-empty">No reviews yet.</p>
       ) : (
         <>
-          <p className="tf-reviews-summary">
-            <strong>{average.toFixed(1)}</strong>
-            <Stars rating={average} />
-            <span>
-              {count} {count === 1 ? "review" : "reviews"}
-            </span>
-          </p>
+          {examples ? (
+            <p className="tf-reviews-note">
+              Examples only. Reviews from our couples will appear here.
+            </p>
+          ) : (
+            <p className="tf-reviews-summary">
+              <strong>{average.toFixed(1)}</strong>
+              <Stars rating={average} />
+              <span>
+                {count} {count === 1 ? "review" : "reviews"}
+              </span>
+            </p>
+          )}
           <ul className="tf-reviews-list">
-            {reviews.map((r) => (
-              <li key={r.id}>
+            {shown.map((r) => (
+              <li key={r.id} className={examples ? "is-example" : ""}>
+                {examples && <span className="tf-example-tag">Example</span>}
                 <Stars rating={r.rating} />
                 <p>“{r.comment}”</p>
                 <small>
-                  {r.display_name} · {formatDate(r.created_at)}
+                  {r.display_name}
+                  {r.created_at && ` · ${formatDate(r.created_at)}`}
                 </small>
               </li>
             ))}
           </ul>
+          {home && count > 0 && (
+            <a className="text-link" href="#/reviews">
+              Read all reviews
+            </a>
+          )}
         </>
       )}
     </section>
@@ -102,8 +141,32 @@ export function ReviewsSection({ client }) {
 const EMPTY = { displayName: "", rating: 0, comment: "", showPublic: false };
 
 // US10: the review form couples open from the studio's feedback link.
-export function ReviewFormPage({ client, auth }) {
+const LINK_MESSAGES = {
+  used: ["Thank you, you've already left a review.", "Each feedback link can be used once."],
+  expired: [
+    "This feedback link has expired.",
+    "Links work for 30 days. Please contact the studio on WhatsApp for a new one.",
+  ],
+  invalid: [
+    "This feedback link isn't valid.",
+    "Please use the personal link the studio sent you on WhatsApp.",
+  ],
+};
+
+export function ReviewFormPage({ client, auth, token }) {
   const [form, setForm] = useState(EMPTY);
+  const [link, setLink] = useState(client ? "checking" : "invalid");
+
+  useEffect(() => {
+    if (!client) return;
+    let alive = true;
+    feedbackLinkStatus(client, token)
+      .then((status) => alive && setLink(status))
+      .catch(() => alive && setLink("error"));
+    return () => {
+      alive = false;
+    };
+  }, [client, token]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(null);
@@ -119,7 +182,7 @@ export function ReviewFormPage({ client, auth }) {
     }
     setBusy(true);
     try {
-      setSent(await submitReview(client, form));
+      setSent(await submitReview(client, token, form));
     } catch (e) {
       setError(e.message || "Your review could not be sent. Please try again.");
     } finally {
@@ -131,7 +194,24 @@ export function ReviewFormPage({ client, auth }) {
     <>
       <Header auth={auth} />
       <main id="main-content" className="tf-review-page page-width">
-        {sent ? (
+        {link === "checking" ? (
+          <p role="status" className="loading">
+            Opening your review form…
+          </p>
+        ) : link === "error" ? (
+          <div className="tf-review-form tf-review-thanks">
+            <h1>Something went wrong.</h1>
+            <p>The review form could not be opened. Please refresh the page.</p>
+          </div>
+        ) : LINK_MESSAGES[link] && !sent ? (
+          <div className="tf-review-form tf-review-thanks" role="status">
+            <h1>{LINK_MESSAGES[link][0]}</h1>
+            <p>{LINK_MESSAGES[link][1]}</p>
+            <a className="tf-pill" href="#/reviews">
+              Read reviews
+            </a>
+          </div>
+        ) : sent ? (
           <div className="tf-review-form tf-review-thanks" role="status">
             <h1>Thank you, {sent.display_name.split(" ")[0]}!</h1>
             <p>

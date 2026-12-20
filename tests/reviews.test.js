@@ -1,8 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   MAX_COMMENT,
+  createFeedbackLink,
   feedbackLink,
+  feedbackLinkStatus,
   feedbackMessage,
+  feedbackState,
   listPublicReviews,
   reviewSummary,
   reviewValues,
@@ -57,17 +60,21 @@ function fakeClient(result = { data: [], error: null }) {
 }
 
 describe("review requests", () => {
-  it("submits without reading the row back", async () => {
-    const { client, calls } = fakeClient({ data: null, error: null });
-    await submitReview(client, valid);
-    expect(calls).toContainEqual(["from", "reviews"]);
-    expect(calls.find((c) => c[0] === "insert")[1].show_public).toBe(true);
-    expect(calls.some((c) => c[0] === "select")).toBe(false);
+  it("submits through the personal link (US10 AC1)", async () => {
+    const rpc = vi.fn().mockResolvedValue({ data: null, error: null });
+    await submitReview({ rpc }, "tok", valid);
+    expect(rpc).toHaveBeenCalledWith("submit_review", {
+      p_token: "tok",
+      p_display_name: "Aina & Hakim",
+      p_rating: 5,
+      p_comment: "Lovely day",
+      p_show_public: true,
+    });
   });
   it("does not send an invalid review", async () => {
-    const { client, calls } = fakeClient();
-    await expect(submitReview(client, { ...valid, rating: 0 })).rejects.toThrow();
-    expect(calls).toHaveLength(0);
+    const rpc = vi.fn();
+    await expect(submitReview({ rpc }, "tok", { ...valid, rating: 0 })).rejects.toThrow();
+    expect(rpc).not.toHaveBeenCalled();
   });
   it("asks only for public, not hidden reviews, newest first (AC7)", async () => {
     const { client, calls } = fakeClient();
@@ -83,8 +90,21 @@ describe("review requests", () => {
     expect(calls).toContainEqual(["eq", "id", "r1"]);
   });
   it("passes database errors on", async () => {
-    const { client } = fakeClient({ data: null, error: new Error("Too many reviews right now.") });
-    await expect(submitReview(client, valid)).rejects.toThrow(/Too many/);
+    const rpc = vi.fn().mockResolvedValue({ data: null, error: new Error("This feedback link has expired.") });
+    await expect(submitReview({ rpc }, "tok", valid)).rejects.toThrow(/expired/);
+  });
+  it("checks a link without calling the database for a malformed code", async () => {
+    const rpc = vi.fn().mockResolvedValue({ data: "used", error: null });
+    expect(await feedbackLinkStatus({ rpc }, "not-a-code")).toBe("invalid");
+    expect(rpc).not.toHaveBeenCalled();
+    const token = "0b9c1c1e-6f4f-4c55-9d7e-0d6e7b1d2a3f";
+    expect(await feedbackLinkStatus({ rpc }, token)).toBe("used");
+    expect(rpc).toHaveBeenCalledWith("feedback_link_status", { p_token: token });
+  });
+  it("creates a booking's link (US11 AC1)", async () => {
+    const rpc = vi.fn().mockResolvedValue({ data: "tok", error: null });
+    expect(await createFeedbackLink({ rpc }, "e1")).toBe("tok");
+    expect(rpc).toHaveBeenCalledWith("admin_create_feedback_link", { p_enquiry: "e1" });
   });
 });
 
@@ -99,11 +119,18 @@ describe("summaries and links", () => {
     expect(reviewVisibility({ show_public: false, hidden: false })).toBe("Private");
   });
   it("builds the feedback link and message (US11 AC1)", () => {
-    const link = feedbackLink("https://then-frame-app-forge.vercel.app");
-    expect(link).toBe("https://then-frame-app-forge.vercel.app/#/review");
+    const link = feedbackLink("tok", "https://then-frame-app-forge.vercel.app");
+    expect(link).toBe("https://then-frame-app-forge.vercel.app/#/review/tok");
     const text = feedbackMessage("Aina Binti Ali", link);
     expect(text).toMatch(/^Hi Aina,/);
     expect(text).toContain(link);
     expect(feedbackMessage("", link)).toMatch(/^Hi there,/);
+  });
+  it("shows the link state next to the button", () => {
+    const now = new Date("2026-12-21T00:00:00Z");
+    expect(feedbackState({}, now).key).toBe("none");
+    expect(feedbackState({ feedback_used_at: "2026-12-20" }, now).label).toBe("Reviewed");
+    expect(feedbackState({ feedback_sent_at: "2026-12-01T00:00:00Z" }, now).label).toMatch(/^Link sent · expires 31 Dec/);
+    expect(feedbackState({ feedback_sent_at: "2026-11-01T00:00:00Z" }, now).key).toBe("expired");
   });
 });

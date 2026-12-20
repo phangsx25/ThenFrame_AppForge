@@ -27,12 +27,46 @@ export function reviewValues(form) {
   return values;
 }
 
-// Inserts without reading the row back: a private review is not readable by
-// the couple who wrote it.
-export async function submitReview(client, form) {
+export const LINK_DAYS = 30;
+
+// US10 AC1: submitted through the database with the booking's personal link
+// code; the link then stops working.
+export async function submitReview(client, token, form) {
   const values = reviewValues(form);
-  required(await client.from("reviews").insert(values));
+  const { error } = await client.rpc("submit_review", {
+    p_token: token,
+    p_display_name: values.display_name,
+    p_rating: values.rating,
+    p_comment: values.comment,
+    p_show_public: values.show_public,
+  });
+  if (error) throw error;
   return values;
+}
+
+// "valid", "used", "expired" or "invalid".
+export async function feedbackLinkStatus(client, token) {
+  if (!/^[0-9a-f-]{36}$/i.test(String(token || ""))) return "invalid";
+  const { data, error } = await client.rpc("feedback_link_status", { p_token: token });
+  if (error) throw error;
+  return data || "invalid";
+}
+
+// US11 AC1: a new personal link for a booked or completed booking.
+export async function createFeedbackLink(client, enquiryId) {
+  const { data, error } = await client.rpc("admin_create_feedback_link", { p_enquiry: enquiryId });
+  if (error) throw error;
+  return data;
+}
+
+// What the admin sees next to the button.
+export function feedbackState(enquiry, now = new Date()) {
+  if (enquiry.feedback_used_at) return { key: "reviewed", label: "Reviewed" };
+  if (!enquiry.feedback_sent_at) return { key: "none", label: "" };
+  const expires = new Date(new Date(enquiry.feedback_sent_at).getTime() + LINK_DAYS * 864e5);
+  if (expires <= now) return { key: "expired", label: "Link expired" };
+  const day = expires.toLocaleDateString("en-MY", { day: "numeric", month: "short" });
+  return { key: "sent", label: `Link sent · expires ${day}` };
 }
 
 export async function listPublicReviews(client) {
@@ -50,14 +84,19 @@ export async function listAllReviews(client) {
   return required(
     await client
       .from("reviews")
-      .select("id, display_name, rating, comment, show_public, hidden, created_at")
+      .select("id, display_name, rating, comment, show_public, hidden, created_at, enquiry:enquiries(reference)")
       .order("created_at", { ascending: false }),
   );
 }
 
 export async function setReviewHidden(client, id, hidden) {
   return required(
-    await client.from("reviews").update({ hidden }).eq("id", id).select().single(),
+    await client
+      .from("reviews")
+      .update({ hidden })
+      .eq("id", id)
+      .select("id, display_name, rating, comment, show_public, hidden, created_at, enquiry:enquiries(reference)")
+      .single(),
   );
 }
 
@@ -75,8 +114,8 @@ export function reviewVisibility(review) {
   return review.hidden ? "Hidden" : "Public";
 }
 
-export function feedbackLink(origin = window.location.origin) {
-  return `${origin}/#/review`;
+export function feedbackLink(token, origin = window.location.origin) {
+  return `${origin}/#/review/${token}`;
 }
 
 // US11 AC1: the ready-made WhatsApp message for a couple.

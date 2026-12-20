@@ -11,7 +11,9 @@ import {
   SaveAlbumButton,
 } from "./UI";
 import { toggleSavedAlbum, useSavedAlbums } from "../lib/savedAlbums";
+import { MOST_LOVED_MIN, listMostLoved, mostLovedCollections } from "../lib/collectionSaves";
 import { Header } from "./Layout";
+import { ReviewsSection } from "./ReviewsPage";
 import { useHorizontalGallery, useScrollReveal } from "../lib/motion";
 import {
   ADD_ONS,
@@ -282,6 +284,7 @@ export function Home({ client, auth }) {
         <section className="tf-latest">
           <PortfolioSection client={client} preview />
         </section>
+        <ReviewsSection client={client} home />
         <PackagesCarousel />
       </main>
       <Footer />
@@ -299,6 +302,19 @@ export function PortfolioSection({
   const [query, setQuery] = useState(""),
     [eventType, setEventType] = useState(""),
     [refresh, setRefresh] = useState(0);
+  // US12: Latest / Most Loved tabs in the home page preview.
+  const [ranking, setRanking] = useState([]),
+    [tab, setTab] = useState("latest");
+  useEffect(() => {
+    if (!preview || !client) return;
+    let active = true;
+    listMostLoved(client)
+      .then((rows) => active && setRanking(rows))
+      .catch(() => active && setRanking([]));
+    return () => {
+      active = false;
+    };
+  }, [client, preview, refresh]);
   useEffect(() => {
     let active = true;
     if (!client) {
@@ -327,6 +343,9 @@ export function PortfolioSection({
         .includes(query.toLowerCase()),
   );
   const fullPortfolio = !preview && !selectedId;
+  const loved = preview ? mostLovedCollections(ranking, collections) : [];
+  const showTabs = loved.length >= MOST_LOVED_MIN;
+  const lovedTab = showTabs && tab === "loved";
   const reload = () => {
     setLoading(true);
     setError("");
@@ -343,7 +362,27 @@ export function PortfolioSection({
             <span className="eyebrow">
               {preview ? "FRESH FROM THE STUDIO" : "A FEW FRAMES / OUR PORTFOLIO"}
             </span>
-            <h2>{preview ? "Latest Work" : "A story, in frames."}</h2>
+            <h2>
+              {preview ? (lovedTab ? "Most Loved" : "Latest Work") : "A story, in frames."}
+            </h2>
+            {showTabs && (
+              <div className="tf-chips tf-loved-tabs" role="group" aria-label="Show collections">
+                {[
+                  ["latest", "Latest"],
+                  ["loved", "Most Loved"],
+                ].map(([key, label]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    className={`tf-chip${tab === key ? " is-active" : ""}`}
+                    aria-pressed={tab === key}
+                    onClick={() => setTab(key)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
           {preview ? (
             <a className="text-link" href="#/portfolio">
@@ -431,12 +470,13 @@ export function PortfolioSection({
         />
       ) : (
         <div className={selectedId ? "" : "portfolio-grid"}>
-          {(preview ? shown.slice(0, 3) : shown).map((c) => (
+          {(lovedTab ? loved : preview ? shown.slice(0, 3) : shown).map((c) => (
             <PublicCollection
               key={c.id + refresh}
               collection={c}
               client={client}
               detail={Boolean(selectedId)}
+              saves={lovedTab ? c.saves : null}
             />
           ))}
         </div>
@@ -484,6 +524,7 @@ function PublicCollection({
   detail,
   variant = "card",
   tall = false,
+  saves = null,
 }) {
   const [photos, setPhotos] = useState([]),
     [error, setError] = useState(""),
@@ -581,6 +622,11 @@ function PublicCollection({
           <span className="eyebrow">
             {collection.style || "THENFRAME STORIES"}
           </span>
+          {saves != null && (
+            <span className="tf-loved-count" aria-label={`Saved ${saves} ${saves === 1 ? "time" : "times"}`}>
+              ❤️ {saves}
+            </span>
+          )}
           <h3>
             {detail ? (
               collection.title

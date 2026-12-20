@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { supabase } from "./supabase";
+import { recordAlbumSave } from "./collectionSaves";
 
 // Albums a visitor saves while browsing (♡). Kept in this browser only, so no
 // account is needed. Shown on the enquiry form as reference choices.
@@ -27,10 +29,13 @@ function write(list) {
 
 export function toggleSavedAlbum(collection) {
   const list = readSavedAlbums();
-  const next = list.some((a) => a.id === collection.id)
+  const wasSaved = list.some((a) => a.id === collection.id);
+  const next = wasSaved
     ? list.filter((a) => a.id !== collection.id)
     : [...list, { id: collection.id, title: collection.title, style: collection.style || "" }];
   write(next);
+  // US12: update the anonymous count in the background.
+  void recordAlbumSave(supabase, collection.id, !wasSaved);
   return next;
 }
 

@@ -75,6 +75,7 @@ export default function ReviewsAdminPage({ client }) {
                         year: "numeric",
                       })}{" "}
                       · <span className={`review-state ${state.toLowerCase()}`}>{state}</span>
+                      {r.enquiry?.reference && <> · {r.enquiry.reference}</>}
                     </small>
                   </div>
                   {r.show_public && (
