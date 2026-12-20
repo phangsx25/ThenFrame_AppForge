@@ -82,21 +82,46 @@ describe("assistant-chat Edge Function (US09)", () => {
   });
 
   it("stops after the daily limit (AC6)", async () => {
-    const res = await handler(fakeFetch({ used: 300 }))(request(ask("hi")));
+    const res = await handler(fakeFetch({ used: 300 }))(request(ask("How much is Akad?")));
     expect(res.status).toBe(429);
     expect((await res.json()).error).toMatch(/WhatsApp/);
   });
 
   it("explains when Gemini is busy or the key is missing (AC5)", async () => {
     const fetchImpl = fakeFetch({ geminiStatus: 429 });
-    const busy = await handler(fetchImpl)(request(ask("hi")));
+    const busy = await handler(fetchImpl)(request(ask("How much is Akad?")));
     expect(busy.status).toBe(429);
     expect(fetchImpl.logs[0].error).toMatch(/limit/);
-    const missing = await handler(fakeFetch(), { geminiKey: "" })(request(ask("hi")));
+    const missing = await handler(fakeFetch(), { geminiKey: "" })(request(ask("How much is Akad?")));
     expect(missing.status).toBe(503);
   });
 
   it("blanks emails and phone numbers", () => {
     expect(redact("mail a@b.com or +60 12-345 6789")).toBe("mail [email] or [phone]");
+  });
+});
+
+describe("assistant greetings", () => {
+  it("answers greetings and thanks instantly in the visitor's language", async () => {
+    const { quickReply } = await import("../supabase/functions/assistant-chat/handler.js");
+    expect(quickReply("Assalamualaikum")).toMatch(/^Waalaikumsalam!/);
+    expect(quickReply("salam")).toMatch(/^Waalaikumsalam!/);
+    expect(quickReply("Selamat pagi!")).toMatch(/pembantu ThenFrame/);
+    expect(quickReply("Hi")).toMatch(/^Hi there!/);
+    expect(quickReply("hello there 👋")).toMatch(/^Hi there!/);
+    expect(quickReply("Terima kasih!")).toMatch(/^Sama-sama/);
+    expect(quickReply("Thank you")).toMatch(/^You're welcome/);
+    expect(quickReply("Hi, how much is Akad?")).toBeNull();
+    expect(quickReply("Berapa harga pakej Akad?")).toBeNull();
+  });
+
+  it("does not call Gemini for a greeting", async () => {
+    const { createAssistantHandler } = await import("../supabase/functions/assistant-chat/handler.js");
+    let calls = 0;
+    const handler = createAssistantHandler({ url: "https://x.supabase.co", serviceKey: "s", geminiKey: "g", fetchImpl: async () => { calls += 1; return new Response("{}"); } });
+    const res = await handler(new Request("https://f/assistant-chat", { method: "POST", body: JSON.stringify({ messages: [{ role: "user", text: "Assalamualaikum" }] }) }));
+    expect(res.status).toBe(200);
+    expect((await res.json()).reply).toMatch(/^Waalaikumsalam!/);
+    expect(calls).toBe(0);
   });
 });

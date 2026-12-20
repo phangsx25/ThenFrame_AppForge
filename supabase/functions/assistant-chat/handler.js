@@ -32,6 +32,8 @@ export function buildInstruction() {
     "- Never ask for names, phone numbers, emails or other personal details. If the visitor shares them,",
     "  do not repeat them.",
     "- Politely decline unrelated questions (homework, coding, other businesses) and steer back to the studio.",
+    "- If the visitor greets you (hi, hello, assalamualaikum, salam, selamat pagi), greet them back warmly in",
+    "  the same language before answering. Reply to 'assalamualaikum' with 'Waalaikumsalam'.",
     "",
     "STUDIO FAQ",
     STUDIO_FAQ.trim(),
@@ -41,6 +43,32 @@ export function buildInstruction() {
     "",
     'Reply with JSON only: {"reply": string, "handoff": boolean}',
   ].join("\n");
+}
+
+// Instant replies to a message that is only a greeting or a thank-you, so
+// they work without Gemini and don't use the free quota.
+const SALAM = /^(assalamu?['’]?alaikum|assalamualaikum|asalamualaikum|salam|ass?alamualaikum w[a-z. ]*)$/;
+const MALAY_HI = /^(hai|helo|selamat (pagi|tengahari|tengah hari|petang|malam|sejahtera))$/;
+const ENGLISH_HI = /^(hi|hii+|hello|helo|hey|heya|hiya|good (morning|afternoon|evening)|hi there|hello there)$/;
+const MALAY_THANKS = /^(terima kasih|terima kasih banyak|tq|tqvm|ribuan terima kasih)$/;
+const ENGLISH_THANKS = /^(thanks|thank you|thank you so much|thanks a lot|ty|thx)$/;
+const OFFER_EN = "I'm the ThenFrame Assistant. Ask me about our packages, prices, add-ons or how to book.";
+const OFFER_MS = "Saya pembantu ThenFrame. Tanya saya tentang pakej, harga, add-on atau cara membuat tempahan.";
+
+export function quickReply(text) {
+  const t = String(text)
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}'’ ]+/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/ (thenframe|admin|there|semua)$/, "");
+  if (!t) return null;
+  if (SALAM.test(t)) return `Waalaikumsalam! ${OFFER_MS}`;
+  if (MALAY_HI.test(t)) return `Hai! ${OFFER_MS}`;
+  if (ENGLISH_HI.test(t)) return `Hi there! ${OFFER_EN}`;
+  if (MALAY_THANKS.test(t)) return "Sama-sama! Tanya lagi jika ada soalan tentang pakej atau tempahan.";
+  if (ENGLISH_THANKS.test(t)) return "You're welcome! Ask me anytime about our packages or booking.";
+  return null;
 }
 
 // Keeps only safe values from the model's reply.
@@ -111,6 +139,9 @@ export function createAssistantHandler({
     const messages = input?.messages;
     if (!validMessages(messages))
       return reply(400, { error: `Please keep each message under ${MAX_MESSAGE_CHARS} characters.` });
+
+    const quick = quickReply(messages[messages.length - 1].text);
+    if (quick) return reply(200, { reply: quick, handoff: false });
 
     const asService = { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, "Content-Type": "application/json" };
     const question = redact(messages[messages.length - 1].text.trim());
