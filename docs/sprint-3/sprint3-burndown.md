@@ -2,32 +2,50 @@
 
 ![Sprint 3 burndown](sprint3-burndown.svg)
 
-Sprint: **10–23 December 2026**. Baseline: **8 story points** from US09 AI FAQ assistant (5) and US10 Customer reviews, admin approves before showing (3; moved from Sprint 4 on 10 December). US11 (admin collection stats) and US12 (Most Loved section for customers) are also planned for this sprint but have no estimates yet; their points will be added to the baseline once the team agrees them, and the change recorded here. Sources: story status from the [GitHub Kanban](https://github.com/users/phangsx25/projects/1); subtask close dates from this repository's issues.
+Sprint: **10–23 December 2026**. Baseline: **13 story points** from US09 AI FAQ assistant (5), US10 Customer reviews, customer chooses whether to show (3), US11 Admin feedback link, review hiding and save counts (2) and US12 Most Loved section (3). The custom domain / DNS task has no points. Stories and acceptance criteria: [Sprint 3 user stories](sprint3-user-story.md). Sources: story status from the [GitHub Kanban](https://github.com/users/phangsx25/projects/1); subtask close dates from this repository's issues.
 
-Stories were renumbered on 10 December 2026 to follow the team's plan for Sprints 3 and 4. The AI enquiry message story (previously US10) was dropped the same day, because the enquiry already sends the studio the portfolio links for the chosen albums.
+The baseline was 8 points (US09 and US10) when the chart started on 10 December. On 21 December the team estimated US11 (2, replacing admin collection stats) and US12 (3), so the baseline became 13 from the start of the sprint.
 
 ## How points burn
 
-Each story's points are split evenly across its subtasks. When a subtask issue is closed, its share is burned on that day (Kuala Lumpur time). US09 has 5 points and 5 subtasks, so each closed subtask burns 1 point; US10 has 3 points and 5 subtasks, so each burns 0.6 points. The chart therefore moves as work inside a story finishes, not only when the whole story reaches Done.
+Each story's points are split evenly across its subtasks. When a subtask issue is closed, its share is burned on that day (Kuala Lumpur time).
 
-## Latest status — 2026-12-10
+| Story | Points | Subtasks | Points per subtask |
+| --- | --- | --- | --- |
+| US09 | 5 | #107–#111 (5) | 1 |
+| US10 | 3 | #142, #118, #121, #122 (4) | 0.75 |
+| US11 | 2 | #119, #120, #143, #144, #141 (5) | 0.4 |
+| US12 | 3 | #145, #146, #126, #140 (4) | 0.75 |
+
+## Latest status — 2026-12-21
 
 | Story | Points | Kanban status | Subtasks closed | Points burned |
 | --- | --- | --- | --- | --- |
 | US09 | 5 | To do | 0/5 | 0 |
-| US10 | 3 | To do | 0/5 | 0 |
-| US11 | TBC | To do | 0/3 | not counted |
-| US12 | TBC | To do | 0/2 | not counted |
-| **Total** | **8** | | **0/10** | **0** |
+| US10 | 3 | To do | 0/4 | 0 |
+| US11 | 2 | To do | 0/5 | 0 |
+| US12 | 3 | To do | 0/4 | 0 |
+| **Total** | **13** | | **0/18** | **0** |
 
-**Remaining: 8 points.** Open subtasks: US09 #107–#111, US10 #118–#122 (US11 #124, #125, #127 and US12 #126, #140 not counted until estimated).
+**Remaining: 13 points.** All 18 subtasks are open.
 
 ## Daily values
 
 | Date (Kuala Lumpur) | Subtasks closed | Completed | Remaining |
 | --- | --- | --- | --- |
-| 2026-12-10 | 0/10 | 0 | 8 |
+| 2026-12-10 | 0/18 | 0 | 13 |
+| 2026-12-11 | 0/18 | 0 | 13 |
+| 2026-12-12 | 0/18 | 0 | 13 |
+| 2026-12-13 | 0/18 | 0 | 13 |
+| 2026-12-14 | 0/18 | 0 | 13 |
+| 2026-12-15 | 0/18 | 0 | 13 |
+| 2026-12-16 | 0/18 | 0 | 13 |
+| 2026-12-17 | 0/18 | 0 | 13 |
+| 2026-12-18 | 0/18 | 0 | 13 |
+| 2026-12-19 | 0/18 | 0 | 13 |
+| 2026-12-20 | 0/18 | 0 | 13 |
+| 2026-12-21 | 0/18 | 0 | 13 |
 
-Values come from the dates subtasks were closed on GitHub, so they show when the board was updated, which can be later than when the work was done. The subtask issues were created on 10 December. The dashed ideal line declines linearly from 8 to 0 over calendar days, including weekends; it is a reference, not reported work.
+Values come from the dates subtasks were closed on GitHub, so they show when the board was updated, which can be later than when the work was done. The dashed ideal line declines linearly from 13 to 0 over calendar days, including weekends; it is a reference, not reported work.
 
-Acceptance criteria for US09–US12 are still to be agreed by the team and the Product Owner.
+Acceptance criteria for US09–US12 are proposed and pending Product Owner approval.

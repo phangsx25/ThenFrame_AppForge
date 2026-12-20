@@ -2,7 +2,7 @@
 
 ## Overview
 
-ThenFrame's product backlog covers US01–US11 (renumbered on 4 and 10 December 2026; see [story mapping](#backlog-refinement-and-story-mapping)), their priorities, estimates, dependencies and four-sprint delivery plan. The MVP includes US02–US07. US01 was retired on 18 November 2026 after the Sprint 1 review (see [Sprint 1 refinement](sprint-1/sprint1-refinement.md#refinement-2--18-november-2026-after-the-sprint-1-user-review)).
+ThenFrame's product backlog covers US01–US14 (renumbered on 4 and 10 December 2026, Sprint 3 re-planned on 21 December 2026; see [story mapping](#backlog-refinement-and-story-mapping)), their priorities, estimates, dependencies and four-sprint delivery plan. The MVP includes US02–US07. US01 was retired on 18 November 2026 after the Sprint 1 review (see [Sprint 1 refinement](sprint-1/sprint1-refinement.md#refinement-2--18-november-2026-after-the-sprint-1-user-review)).
 
 Use the sprint documents for detailed requirements and tasks (Sprint 1 tasks are role-based: Frontend — Munif, Ezz; Backend — Naqyuddin, Phang; QA — Awwab; setup [#35](https://github.com/phangsx25/ThenFrame_AppForge/issues/35)), [GitHub Projects](https://github.com/users/phangsx25/projects/1) for current ownership and status, and [VERIFICATION.md](VERIFICATION.md) for implementation and test evidence.
 
@@ -26,8 +26,8 @@ Detailed stories and refinement templates by sprint:
 
 - [Sprint 1 — US01–US04](sprint-1/sprint1-user-story.md): acceptance criteria and task allocation.
 - [Sprint 2 — US05–US08](sprint-2/sprint2-user-story.md): refined stories, acceptance criteria and tasks.
-- [Sprint 3 — US09–US10](sprint-3/sprint3-user-story.md): the AI FAQ assistant and AI help writing the enquiry message.
-- [Sprint 4 — US11](sprint-4/sprint4-user-story.md): customer ratings and feedback template.
+- [Sprint 3 — US09–US12](sprint-3/sprint3-user-story.md): AI FAQ assistant, customer reviews, admin feedback link and review hiding, and the Most Loved section.
+- [Sprint 4](sprint-4/sprint4-user-story.md): to be planned from the backlog (US13 booking reminders, US14 English/BM toggle).
 
 Estimates use Fibonacci story points (1, 2, 3, 5, 8, 13), representing relative effort, complexity and uncertainty, not hours. Sprint allocation is a forecast and may change with progress and partner feedback.
 
@@ -42,14 +42,19 @@ Estimates use Fibonacci story points (1, 2, 3, 5, 8, 13), representing relative 
 | 7 / US07 | Traditional Malay wedding heritage guide | Should | 3 | 2 | SULAM01 |
 | 8 / US08 | Admin heritage content management (**new 10 Dec 2026**; split from US07) | Should | 2 | 2 | SULAM01 |
 | 9 / US09 | AI FAQ assistant (previously US11) | Could | 5 | 3 | ASM01 |
-| 10 / US10 | AI help writing the enquiry message (**new 4 Dec 2026**; replaces AI booking enquiry summaries) | Could | 5 | 3 | ASM01 |
-| 11 / US11 | Customer ratings and feedback (previously US12) | Could | 3 | 4 | ASM01 |
+| 10 / US10 | Customer reviews, customer chooses whether to show (moved from Sprint 4; **refined 21 Dec 2026**) | Could | 3 | 3 | ASM01 |
+| 11 / US11 | Admin feedback link, review hiding and save counts (**new 21 Dec 2026**) | Could | 2 | 3 | INT01 |
+| 12 / US12 | "Most Loved" section (**new 21 Dec 2026**) | Could | 3 | 3 | ASM01 |
+| 13 / US13 | Booking reminders | — | TBC | Backlog | — |
+| 14 / US14 | English / Bahasa Melayu language toggle | — | TBC | Backlog | — |
 
 **Retired:** US01 (18 November 2026); the original US08 *private client albums and final photo delivery* and US09 *customer private album viewing, selection and download* (19 November 2026: the studio sends full-quality files directly); and the original US10 *AI booking enquiry summaries* (4 December 2026, replaced by the new US09). On 4 December 2026 the numbers US08–US10 were reused for the remaining stories; see [story mapping](#backlog-refinement-and-story-mapping).
 
 **Refined forecast (4 December 2026):** 10 story IDs; active stories total 48 points: Sprint 1 = 16, Sprint 2 = 19, Sprint 3 = 10 (US08, US09), Sprint 4 = 3 (US10). These are planned estimates, not completed or committed work. US01's 3 points stay in the Sprint 1 total as historical work; it is retired and will not be developed further.
 
 **Update 10 December 2026:** US08 admin heritage management added to Sprint 2 (2 points); active stories total 50 points: Sprint 2 = 21 (US05–US08), Sprint 3 = 10 (US09–US10), Sprint 4 = 3 (US11).
+
+**Update 21 December 2026 (Sprint 3 re-plan):** the AI enquiry message story was dropped; customer reviews moved into Sprint 3 as US10 (3 points); the admin collection stats idea was replaced by US11 admin feedback link, review hiding and save counts (2 points); US12 Most Loved section added (3 points). Sprint 3 = 13 points (US09–US12). Booking reminders (US13) and the English/BM toggle (US14) stay in the backlog. Each story covers one user's view.
 
 ### User stories
 
@@ -62,8 +67,10 @@ Estimates use Fibonacci story points (1, 2, 3, 5, 8, 13), representing relative 
 - **US07:** As a visitor or customer from any cultural background, I want to browse and learn about traditional Malay wedding attire and heritage stories on the website so that I can appreciate local Malay customs and explore traditional Malay wedding photography styles.
 - **US08:** As the ThenFrame studio admin, I want to add, edit and delete heritage guide sections, so that the guide stays accurate and up to date without changing code. *(New 10 December 2026; split from US07, which covers only the visitor view. US07 AC7 moved here as AC3.)*
 - **US09:** As a newlywed couple or visitor, I want to interact with an AI assistant to get instant answers to common questions (FAQ) about packages and studio information, so that I can get quick information anytime without waiting for manual replies. *(Previously US11. The original US08 was retired on 19 November 2026.)*
-- **US10:** As a customer, I want the AI to write my enquiry message from the albums and package I chose, so that I can describe my preferred style to the studio even if I don't know how to put it into words. *(New 4 December 2026; replaces the AI booking enquiry summaries story. The original US09 was retired on 19 November 2026.)*
-- **US11:** As a newlywed couple, I want to submit ratings and feedback after our photo session, so that I can share my experience and help improve future services. *(Previously US12.)*
+- **US10:** As a newlywed couple, I want to submit a rating and review after our photo session and choose whether it is shown on the website, so that I can share my experience and help future couples decide. *(Moved from Sprint 4 on 10 December 2026; refined 21 December 2026.)*
+- **US11:** As the studio admin, I want to send couples the feedback link, hide inappropriate reviews and see how many people saved each collection, so that I can collect genuine reviews, keep the website professional and know which styles are popular. *(New 21 December 2026; replaces the admin collection stats idea.)*
+- **US12:** As a visitor or newlywed couple, I want to see the studio's most loved collections, so that I can quickly find the styles other couples liked. *(New 21 December 2026.)*
+- **US13 (backlog):** booking reminders. **US14 (backlog):** English / Bahasa Melayu language toggle. Not yet refined.
 
 ### Epics and dependencies
 
@@ -72,8 +79,8 @@ Estimates use Fibonacci story points (1, 2, 3, 5, 8, 13), representing relative 
 | 1. Customer Experience & Booking | US01, US04, US05 | Browse, register and submit customized enquiries. |
 | 2. Studio Operations & Management | US02, US03, US06 | Secure management, galleries, requests, availability and consultations. |
 | 3. Client Photo Management and Delivery | Retired (original US08–US09) | Retired 19 November 2026: the studio delivers full-quality files directly. |
-| 4. AI-Powered Automation & Support | US09, US10 | Service FAQ answers and AI help writing the enquiry message. |
-| 5. Customer Feedback and Cultural Heritage | US07, US08, US11 | Feedback and traditional Malay wedding knowledge. |
+| 4. AI-Powered Automation & Support | US09 | Service FAQ answers. |
+| 5. Customer Feedback and Cultural Heritage | US07, US08, US10, US11, US12 | Reviews, popular collections and traditional Malay wedding knowledge. |
 
 US02 enables US03; US03 supplies US04. US05 supplies enquiries for US06; the new US10 adds AI help to the US05 enquiry form and uses the saved albums. US06 includes review, availability and booking confirmation. US07 provides the public heritage guide in Sprint 2; US09–US10 follow in Sprint 3 and US11 in Sprint 4. Risks include authentication, uploads, storage, booking conflicts, package requirements, cultural content accuracy and AI integration.
 
@@ -301,7 +308,7 @@ US05–US07 follow the supplied refinement. Approval and task allocation remain 
 
 **Retired:** US01 (18 November 2026), the original US08–US09 (19 November 2026) at the studio's request, and the original US10 AI enquiry summaries (4 December 2026, replaced). Their numbers US08–US10 are reused (see mapping).
 
-**Deferred beyond MVP:** US09 (FAQ assistant) and US10 (AI help writing the enquiry message) in Sprint 3, and US11 (ratings/feedback) in Sprint 4. Deferred does not mean removed from the backlog.
+**Deferred beyond MVP:** US09–US12 in Sprint 3 (FAQ assistant, reviews, admin feedback link, Most Loved), and US13–US14 in the backlog. Deferred does not mean removed from the backlog.
 
 | Success measure | Proposed target | Method |
 | --- | --- | --- |
@@ -326,8 +333,8 @@ Sprint 2 includes a one-week holiday extension. Sprints 3 and 4 each run for two
 | --- | --- | --- | --- |
 | 1 | 5–18 November 2026 | US01–US04 | Admin login, upload/collections and public portfolio; customer registration built, then retired after the review. |
 | 2 | 19 November–9 December 2026 | US05–US08 | Enquiries, booking/consultation management, heritage education and admin heritage management. |
-| 3 | 10–23 December 2026 | US09–US10 | AI FAQ assistant and AI help writing the enquiry message (story numbers from 10 December 2026). |
-| 4 | 24 December 2026–6 January 2027 | US11 | Customer ratings and feedback. |
+| 3 | 10–23 December 2026 | US09–US12 | AI FAQ assistant, customer reviews, admin feedback link and review hiding, Most Loved section; 13 points (re-planned 21 December 2026). |
+| 4 | 24 December 2026–6 January 2027 | TBC | To be planned from the backlog (US13, US14). |
 
 ## Sprint 1 calendar and completion rules
 
@@ -394,13 +401,13 @@ Customers and admins use a unique username and password. Usernames have 3–40 c
 ## Items to refine
 
 - **US05–US07:** refined criteria are documented; confirm remaining package, availability, consultation and heritage-content decisions before implementation.
-- **US09–US11:** US10 has proposed acceptance criteria; US09 and US11 detail templates remain pending refinement.
+- **US09–US12:** acceptance criteria proposed on 21 December 2026, pending Product Owner approval; see [Sprint 3 user stories](sprint-3/sprint3-user-story.md).
 - **US03 upload acceptance:** verify JPG/JPEG, PNG and WebP uploads at or below 8 MB, and rejection of unsupported formats and files above 8 MB.
 - **Test framework:** use Vitest and actual manual/integration checks for this React/Vite project; the earlier Pest reference is superseded.
 - **Partner validation:** the 17 November review is done; confirm the OBS01 observation and use findings to refine the backlog.
 - **Studio follow-up (19 November 2026):** enquiries go to the studio's WhatsApp through the contact form (email optional later); booking management stays simple; booking tracking by reference number is not needed; US08–US09 retired. See [Refinement 3](sprint-1/sprint1-refinement.md#refinement-3--19-november-2026-studio-follow-up).
-- **Customer feedback without accounts (US10, previously US12):** decide at Sprint 2 planning how customers leave feedback without an account.
-- **Sprint 3 scope:** agreed on 4 December 2026 as the two AI stories (now US09–US10); confirm with the Product Owner.
+- **Customer feedback without accounts (US10):** decided 21 December 2026: the admin sends a feedback link on WhatsApp (US11) and the couple submits without an account.
+- **Sprint 3 scope:** re-planned on 21 December 2026 as US09–US12 (13 points); confirm with the Product Owner.
 
 Record approved scope changes and their reasons in the relevant sprint refinement document.
 
@@ -435,6 +442,8 @@ The contributor supplied a refined backlog dated 11 November 2026. Local documen
 | US08 (AI FAQ assistant) | US09 | Sprint 3; 5 points, Could. |
 | US09 (AI help writing the enquiry message) | US10 | Sprint 3; 5 points, Could. |
 | US10 (customer ratings and feedback) | US11 | Sprint 4; 3 points, Could. |
+
+**Re-plan, 21 December 2026** (Sprint 3 not started): US10 becomes customer reviews (previously US11 customer ratings and feedback, Sprint 4); the AI enquiry message story is dropped; US11 admin feedback link and review hiding, and US12 Most Loved, are new; US13 booking reminders and US14 language toggle are in the backlog.
 
 Documents dated before 4 December 2026 use the previous numbers (for example, Sprint 1 Refinement 3's "US08–US09 retired" refers to the private album stories). Kanban issue numbers are unchanged; only their titles changed.
 
