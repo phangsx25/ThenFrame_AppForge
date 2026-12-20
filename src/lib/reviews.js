@@ -73,18 +73,22 @@ export async function listPublicReviews(client) {
   return required(
     await client
       .from("reviews")
-      .select("id, display_name, rating, comment, created_at")
+      .select("id, display_name, rating, comment, created_at, is_example")
       .eq("show_public", true)
       .eq("hidden", false)
+      .order("is_example", { ascending: true })
       .order("created_at", { ascending: false }),
   );
 }
+
+const ADMIN_COLUMNS =
+  "id, display_name, rating, comment, show_public, hidden, is_example, created_at, enquiry:enquiries(reference)";
 
 export async function listAllReviews(client) {
   return required(
     await client
       .from("reviews")
-      .select("id, display_name, rating, comment, show_public, hidden, created_at, enquiry:enquiries(reference)")
+      .select(ADMIN_COLUMNS)
       .order("created_at", { ascending: false }),
   );
 }
@@ -95,16 +99,18 @@ export async function setReviewHidden(client, id, hidden) {
       .from("reviews")
       .update({ hidden })
       .eq("id", id)
-      .select("id, display_name, rating, comment, show_public, hidden, created_at, enquiry:enquiries(reference)")
+      .select(ADMIN_COLUMNS)
       .single(),
   );
 }
 
 // Average to one decimal place and the number of reviews (US10 AC7).
+// Example reviews are left out.
 export function reviewSummary(reviews) {
-  const count = reviews.length;
+  const real = reviews.filter((r) => !r.is_example);
+  const count = real.length;
   if (!count) return { count: 0, average: null };
-  const total = reviews.reduce((sum, r) => sum + r.rating, 0);
+  const total = real.reduce((sum, r) => sum + r.rating, 0);
   return { count, average: Math.round((total / count) * 10) / 10 };
 }
 

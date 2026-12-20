@@ -65,7 +65,10 @@ export default function ReviewsAdminPage({ client }) {
               return (
                 <li key={r.id}>
                   <div>
-                    <strong>{r.display_name}</strong>
+                    <strong>
+                      {r.display_name}
+                      {r.is_example && <span className="tf-example-tag">Example</span>}
+                    </strong>
                     <Stars rating={r.rating} />
                     <p>{r.comment}</p>
                     <small>

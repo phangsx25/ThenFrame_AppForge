@@ -4899,3 +4899,13 @@ a.tf-strip-frame {
   text-transform: uppercase;
   color: var(--muted);
 }
+
+.tf-reviews-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.review-admin-list strong .tf-example-tag {
+  margin-left: 8px;
+  vertical-align: middle;
+}

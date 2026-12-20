@@ -284,7 +284,7 @@ export function Home({ client, auth }) {
         <section className="tf-latest">
           <PortfolioSection client={client} preview />
         </section>
-        <ReviewsSection client={client} home />
+        <ReviewsSection client={client} auth={auth} home />
         <PackagesCarousel />
       </main>
       <Footer />

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Header } from "./Layout";
-import { Footer, Notice } from "./UI";
+import { Footer, Icon, Notice } from "./UI";
 import {
   MAX_COMMENT,
   MAX_NAME,
@@ -40,30 +40,7 @@ function formatDate(value) {
 }
 
 // US10 AC7: public reviews, newest first, with the average and the count.
-// Shown on the home page only while there are no real reviews, clearly
-// marked as examples so the layout can be seen.
-const EXAMPLE_REVIEWS = [
-  {
-    id: "example-1",
-    display_name: "Example couple",
-    rating: 5,
-    comment: "The team was calm and kind all day, and every tradition was captured beautifully.",
-  },
-  {
-    id: "example-2",
-    display_name: "Example couple",
-    rating: 5,
-    comment: "We received our photos on time and they felt just like the day itself.",
-  },
-  {
-    id: "example-3",
-    display_name: "Example couple",
-    rating: 4,
-    comment: "Easy to book on WhatsApp and very patient with our families.",
-  },
-];
-
-export function ReviewsSection({ client, home = false }) {
+export function ReviewsSection({ client, auth, home = false }) {
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(Boolean(client));
   const [error, setError] = useState("");
@@ -83,8 +60,8 @@ export function ReviewsSection({ client, home = false }) {
   }, [client]);
 
   const { count, average } = reviewSummary(reviews);
-  const examples = home && !loading && !error && !count;
-  const shown = examples ? EXAMPLE_REVIEWS : home ? reviews.slice(0, 3) : reviews;
+  const shown = home ? reviews.slice(0, 3) : reviews;
+  const onlyExamples = shown.length > 0 && !count;
   return (
     <section className={`tf-reviews page-width${home ? " tf-reviews-home" : ""}`} aria-labelledby="reviews-title">
       <div className="tf-pk-head">
@@ -97,11 +74,11 @@ export function ReviewsSection({ client, home = false }) {
         </p>
       ) : error ? (
         <Notice error>{error}</Notice>
-      ) : !count && !examples ? (
+      ) : !shown.length ? (
         <p className="tf-reviews-empty">No reviews yet.</p>
       ) : (
         <>
-          {examples ? (
+          {onlyExamples ? (
             <p className="tf-reviews-note">
               Examples only. Reviews from our couples will appear here.
             </p>
@@ -116,23 +93,32 @@ export function ReviewsSection({ client, home = false }) {
           )}
           <ul className="tf-reviews-list">
             {shown.map((r) => (
-              <li key={r.id} className={examples ? "is-example" : ""}>
-                {examples && <span className="tf-example-tag">Example</span>}
+              <li key={r.id} className={r.is_example ? "is-example" : ""}>
+                {r.is_example && <span className="tf-example-tag">Example</span>}
                 <Stars rating={r.rating} />
                 <p>“{r.comment}”</p>
                 <small>
                   {r.display_name}
-                  {r.created_at && ` · ${formatDate(r.created_at)}`}
+                  {!r.is_example && ` · ${formatDate(r.created_at)}`}
                 </small>
               </li>
             ))}
           </ul>
-          {home && count > 0 && (
+        </>
+      )}
+      {(home || auth?.isAdmin) && !loading && (
+        <div className="tf-reviews-actions">
+          {home && (
             <a className="text-link" href="#/reviews">
-              Read all reviews
+              View all reviews <Icon name="arrow" size={16} />
             </a>
           )}
-        </>
+          {auth?.isAdmin && (
+            <a className="text-link" href="#/admin/reviews">
+              Manage reviews
+            </a>
+          )}
+        </div>
       )}
     </section>
   );
@@ -308,7 +294,7 @@ export function ReviewsPage({ client, auth }) {
     <>
       <Header auth={auth} />
       <main id="main-content" className="tf-reviews-page">
-        <ReviewsSection client={client} />
+        <ReviewsSection client={client} auth={auth} />
       </main>
       <Footer />
     </>

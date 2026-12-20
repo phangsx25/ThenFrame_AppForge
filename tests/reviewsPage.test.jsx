@@ -12,7 +12,8 @@ function client({ rows = [], link = "valid" } = {}) {
   const query = {
     select: () => query,
     eq: () => query,
-    order: () => Promise.resolve({ data: rows, error: null }),
+    order: () => query,
+    then: (resolve) => resolve({ data: rows, error: null }),
   };
   const rpc = (name, args) => {
     if (name === "feedback_link_status") return Promise.resolve({ data: link, error: null });
@@ -76,24 +77,30 @@ describe("ReviewsSection (US10 AC7)", () => {
 });
 
 describe("home page reviews", () => {
-  it("shows marked examples only while there are no real reviews", async () => {
-    render(<ReviewsSection client={client()} home />);
-    expect(await screen.findByText(/Examples only/)).toBeInTheDocument();
-    expect(screen.getAllByText("Example", { selector: ".tf-example-tag" })).toHaveLength(3);
+  const example = (n) => ({ id: `x${n}`, display_name: "Example couple", rating: 5, comment: `Example ${n}`, is_example: true });
+  const real = (n) => ({
+    id: String(n),
+    display_name: `Couple ${n}`,
+    rating: 5,
+    comment: `Review ${n}`,
+    created_at: "2026-12-20T10:00:00Z",
+    is_example: false,
   });
 
-  it("shows up to three real reviews and a link to the rest", async () => {
-    const rows = [1, 2, 3, 4].map((n) => ({
-      id: String(n),
-      display_name: `Couple ${n}`,
-      rating: 5,
-      comment: `Review ${n}`,
-      created_at: "2026-12-20T10:00:00Z",
-    }));
-    render(<ReviewsSection client={client({ rows })} home />);
+  it("marks example reviews and always offers View all reviews", async () => {
+    render(<ReviewsSection client={client({ rows: [example(1), example(2), example(3)] })} home />);
+    expect(await screen.findByText(/Examples only/)).toBeInTheDocument();
+    expect(screen.getAllByText("Example", { selector: ".tf-example-tag" })).toHaveLength(3);
+    expect(screen.getByRole("link", { name: /View all reviews/ })).toHaveAttribute("href", "#/reviews");
+    expect(screen.queryByRole("link", { name: "Manage reviews" })).toBeNull();
+  });
+
+  it("shows three reviews, counts only real ones, and links the admin to manage them", async () => {
+    const rows = [real(1), real(2), real(3), real(4), example(1)];
+    render(<ReviewsSection client={client({ rows })} auth={{ isAdmin: true }} home />);
     await screen.findByText("4 reviews");
     expect(screen.getAllByRole("listitem")).toHaveLength(3);
     expect(screen.queryByText(/Examples only/)).toBeNull();
-    expect(screen.getByRole("link", { name: "Read all reviews" })).toHaveAttribute("href", "#/reviews");
+    expect(screen.getByRole("link", { name: "Manage reviews" })).toHaveAttribute("href", "#/admin/reviews");
   });
 });

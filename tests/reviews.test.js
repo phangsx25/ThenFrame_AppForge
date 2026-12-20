@@ -81,6 +81,7 @@ describe("review requests", () => {
     await listPublicReviews(client);
     expect(calls).toContainEqual(["eq", "show_public", true]);
     expect(calls).toContainEqual(["eq", "hidden", false]);
+    expect(calls).toContainEqual(["order", "is_example", { ascending: true }]);
     expect(calls).toContainEqual(["order", "created_at", { ascending: false }]);
   });
   it("hides a review by id (US11 AC4)", async () => {
@@ -112,6 +113,7 @@ describe("summaries and links", () => {
   it("averages to one decimal and counts (AC7)", () => {
     expect(reviewSummary([])).toEqual({ count: 0, average: null });
     expect(reviewSummary([{ rating: 5 }, { rating: 4 }, { rating: 4 }])).toEqual({ count: 3, average: 4.3 });
+    expect(reviewSummary([{ rating: 1, is_example: true }, { rating: 5 }])).toEqual({ count: 1, average: 5 });
   });
   it("labels public, private and hidden reviews (US11 AC3)", () => {
     expect(reviewVisibility({ show_public: true, hidden: false })).toBe("Public");
