@@ -42,7 +42,7 @@ Requirements: [US10 acceptance criteria](sprint3-user-story.md#us10--customer-re
 | US10-AC04 | 4 | Send a review through a second personal link with the box unticked (booking TF-0003, review "aa") | If the box is not ticked, the review is sent to the studio but is not shown on the website. | "Your review has been sent to the studio. It won't be shown on the website."; not on the home or Reviews page; listed as Private in admin Reviews | Pass | phangsx25 | 2026-12-21 | Screenshot: thank-you page; database show_public = false |
 | US10-AC05 | 5 | Send a valid review | After submitting, the couple sees a thank-you message. | "Thank you, cc! Your review is now on our website." | Pass | phangsx25 | 2026-12-21 | Screenshot: thank-you page |
 | US10-AC06 | 6 | Send with no name; then with no star rating | A missing rating, an empty comment or an over-long comment shows a clear error and nothing is saved. | "Add the name to show with your review." and "Choose a rating from 1 to 5 stars."; nothing saved | Pass | phangsx25 | 2026-12-21 | Screenshots: form errors |
-| US10-AC07 | 7 | Open Reviews page | The public reviews section shows public reviews newest first, with the average rating and the number of reviews. | Public reviews newest first with average rating and count | Pass | phangsx25 | 2026-12-21 | Live site |
+| US10-AC07 | 7 | Open Reviews page | The public reviews section shows public reviews newest first. (Changed 21 Dec 2026: average rating and review count removed at the Product Owner's request.) | Public reviews shown newest first, without a rating summary | Pass | phangsx25 | 2026-12-21 | Live site |
 
 ## US11 — Admin feedback link, review hiding and save counts
 

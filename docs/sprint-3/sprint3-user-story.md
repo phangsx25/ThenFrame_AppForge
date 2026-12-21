@@ -61,7 +61,7 @@ AI FAQ Assistant, Customer Reviews and Most Loved
 
 ### Scope
 
-- **In scope:** a review form with no account needed (display name, a 1–5 star rating, a comment, and a "Show my review on the website" checkbox). Public reviews appear straight away in a reviews section, with the average rating.
+- **In scope:** a review form with no account needed (display name, a 1–5 star rating, a comment, and a "Show my review on the website" checkbox). Public reviews appear straight away in a reviews section.
 - **Out of scope:** admin approval before showing, AI filtering, customer accounts, replying to reviews.
 - **Data rules:** no phone numbers or emails are shown. Visitors can add reviews and read public reviews only.
 
@@ -78,7 +78,7 @@ AI FAQ Assistant, Customer Reviews and Most Loved
 4. If the box is not ticked, the review is sent to the studio but is not shown on the website.
 5. After submitting, the couple sees a thank-you message.
 6. A missing rating, an empty comment or an over-long comment shows a clear error and nothing is saved.
-7. The public reviews section shows public reviews newest first, with the average rating and the number of reviews.
+7. The public reviews section shows public reviews newest first.
 
 ### Tasks
 
@@ -86,7 +86,7 @@ AI FAQ Assistant, Customer Reviews and Most Loved
 | --- | --- |
 | Create the reviews table and row-level security rules | Migration; access checks |
 | Build the review form, checkbox and validation | UI screenshots |
-| Show public reviews and the average rating | Public page screenshot |
+| Show public reviews | Public page screenshot |
 | Test submission, public and private choice, and errors | Test report results |
 
 ## US11 — Admin feedback link, review hiding and save counts
