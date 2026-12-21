@@ -5204,3 +5204,36 @@ td.enquiry-actions {
 .action-stack > small {
   text-align: center;
 }
+
+/* Phone header: three even icon buttons; the Menu / Close word is kept for
+   screen readers only. */
+@media (max-width: 760px) {
+  .site-header-actions {
+    gap: 2px;
+  }
+  .site-header-actions .account-link,
+  .site-header-actions .menu-toggle {
+    width: 40px;
+    min-height: 40px;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+  }
+  .site-header-actions .account-link:not(.saved-link):not(.studio-icon-link) {
+    width: auto;
+    padding: 0 6px;
+    gap: 5px;
+  }
+  .menu-toggle > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .menu-toggle svg {
+    width: 20px;
+    height: 20px;
+  }
+}
