@@ -39,7 +39,7 @@ function formatDate(value) {
   });
 }
 
-// US10 AC7: public reviews, newest first, with the average and the count.
+// US10 AC7: public reviews, newest first.
 export function ReviewsSection({ client, auth, home = false }) {
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(Boolean(client));
@@ -59,7 +59,7 @@ export function ReviewsSection({ client, auth, home = false }) {
     };
   }, [client]);
 
-  const { count, average } = reviewSummary(reviews);
+  const { count } = reviewSummary(reviews);
   const shown = home ? reviews.slice(0, 3) : reviews;
   const onlyExamples = shown.length > 0 && !count;
   return (
@@ -78,17 +78,9 @@ export function ReviewsSection({ client, auth, home = false }) {
         <p className="tf-reviews-empty">No reviews yet.</p>
       ) : (
         <>
-          {onlyExamples ? (
+          {onlyExamples && (
             <p className="tf-reviews-note">
               Examples only. Reviews from our couples will appear here.
-            </p>
-          ) : (
-            <p className="tf-reviews-summary">
-              <Stars rating={average} />
-              <strong>{average.toFixed(1)}</strong>
-              <span>
-                · {count} {count === 1 ? "review" : "reviews"}
-              </span>
             </p>
           )}
           <ul className="tf-reviews-list">

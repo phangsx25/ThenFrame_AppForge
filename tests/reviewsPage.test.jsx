@@ -64,15 +64,14 @@ describe("ReviewFormPage (US10)", () => {
 });
 
 describe("ReviewsSection (US10 AC7)", () => {
-  it("shows the average, the count and the reviews", async () => {
+  it("shows the reviews newest first, with no rating summary", async () => {
     const rows = [
       { id: "1", display_name: "Aina", rating: 5, comment: "Lovely", created_at: "2026-12-20T10:00:00Z" },
       { id: "2", display_name: "Siti", rating: 4, comment: "Great", created_at: "2026-12-19T10:00:00Z" },
     ];
     render(<ReviewsSection client={client({ rows })} />);
-    await waitFor(() => expect(screen.getByText("4.5")).toBeInTheDocument());
-    expect(screen.getByText("· 2 reviews")).toBeInTheDocument();
-    expect(screen.getAllByRole("listitem")).toHaveLength(2);
+    await waitFor(() => expect(screen.getAllByRole("listitem")).toHaveLength(2));
+    expect(screen.queryByText("4.5")).toBeNull();
   });
 });
 
@@ -95,11 +94,10 @@ describe("home page reviews", () => {
     expect(screen.queryByRole("link", { name: "Manage reviews" })).toBeNull();
   });
 
-  it("shows three reviews, counts only real ones, and links the admin to manage them", async () => {
+  it("shows three reviews and links the admin to manage them", async () => {
     const rows = [real(1), real(2), real(3), real(4), example(1)];
     render(<ReviewsSection client={client({ rows })} auth={{ isAdmin: true }} home />);
-    await screen.findByText("· 4 reviews");
-    expect(screen.getAllByRole("listitem")).toHaveLength(3);
+    await waitFor(() => expect(screen.getAllByRole("listitem")).toHaveLength(3));
     expect(screen.queryByText(/Examples only/)).toBeNull();
     expect(screen.getByRole("link", { name: "Manage reviews" })).toHaveAttribute("href", "#/admin/reviews");
   });
