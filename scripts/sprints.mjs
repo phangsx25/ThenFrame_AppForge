@@ -32,9 +32,15 @@ export const klDate = value => kualaLumpur.format(new Date(value));
 // The sprint running on a Kuala Lumpur date, or undefined between sprints.
 export const sprintOn = date => sprints.find(s => date >= s.start && date <= s.end);
 
-export function sprintStories(sprint, board) {
+// fallback(id) gives a status from the story's subtasks when the card is not
+// visible to the token (story cards live in a private repository).
+export function sprintStories(sprint, board, fallback) {
   return sprint.stories.map(story => {
     const matches = board.items.filter(item => item.id === story.item);
+    if (fallback && (matches.length === 0 || (matches.length === 1 && !matches[0].status))) {
+      return { id: story.id, points: story.points, status: fallback(story.id),
+        url: `https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/${story.issue}` };
+    }
     if (matches.length !== 1 || !matches[0].status)
       throw new Error(`Expected one Project item with status for ${story.id}; check the configured item ID before saving`);
     return {

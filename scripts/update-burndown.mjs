@@ -38,9 +38,14 @@ const board = boardFile ? readJson(boardFile) : readProject(gh);
 if (!Array.isArray(board.items) || board.items.length < board.totalCount) {
   throw new Error('Incomplete project response; no snapshot saved');
 }
-const stories = sprintStories(sprint, board);
 const points = Object.fromEntries(sprint.stories.map(story => [story.id, story.points]));
 const subtasks = subtaskFile ? readJson(subtaskFile) : readSubtasks(Object.keys(points), gh);
+// Sprint 1 cards were readable with the workflow token; later story cards are
+// in a private repository, so their status comes from their subtasks.
+const fromSubtasks = id => (subtasks.filter(task => task.story === id).every(task => task.closedAt)
+  ? 'Done (all subtasks closed)' : 'Open (subtasks remaining)');
+// Use the subtasks for every later sprint so local and scheduled runs agree.
+const stories = n === 1 ? sprintStories(sprint, board) : sprintStories(sprint, { items: [] }, fromSubtasks);
 const subtaskCount = Object.fromEntries(Object.keys(points)
   .map(id => [id, subtasks.filter(task => task.story === id).length]));
 for (const [id, count] of Object.entries(subtaskCount)) {
@@ -151,7 +156,7 @@ const summary = `# Sprint ${n} — Burndown Chart
 
 ![Sprint ${n} burndown](${base}.svg)
 
-Sprint: **${longPeriod}**. Baseline: **${total} story points** from ${named.join(', ')} in [PRODUCT_BACKLOG.md](../PRODUCT_BACKLOG.md). Sources: story status from the [GitHub Kanban](https://github.com/users/phangsx25/projects/1); subtask close dates from this repository's issues.
+Sprint: **${longPeriod}**. Baseline: **${total} story points** from ${named.join(', ')} in [PRODUCT_BACKLOG.md](../PRODUCT_BACKLOG.md). Sources: ${n === 1 ? 'story status from the [GitHub Kanban](https://github.com/users/phangsx25/projects/1); ' : ''}subtask close dates from this repository's issues (subtasks are the cards on the [GitHub Kanban](https://github.com/users/phangsx25/projects/1)).
 ${sprint.note ? `\n${sprint.note}\n` : ''}
 ## How points burn
 
@@ -163,7 +168,7 @@ ${perSubtask.join('\n')}
 
 ## Latest status — ${localDate}
 
-| Story | Points | Kanban status | Subtasks closed | Points burned |
+| Story | Points | Status | Subtasks closed | Points burned |
 | --- | --- | --- | --- | --- |
 ${storyRows.join('\n')}
 | **Total** | **${total}** | | **${current.closedSubtasks}/${subtasks.length}** | **${current.completedPoints}** |

@@ -2,7 +2,7 @@
 
 ![Sprint 3 burndown](sprint3-burndown.svg)
 
-Sprint: **10 December–23 December 2026**. Baseline: **13 story points** from US09 AI FAQ assistant (5), US10 Customer reviews (3), US11 Admin feedback link, review hiding and save counts (2), US12 Most Loved section (3) in [PRODUCT_BACKLOG.md](../PRODUCT_BACKLOG.md). Sources: story status from the [GitHub Kanban](https://github.com/users/phangsx25/projects/1); subtask close dates from this repository's issues.
+Sprint: **10 December–23 December 2026**. Baseline: **13 story points** from US09 AI FAQ assistant (5), US10 Customer reviews (3), US11 Admin feedback link, review hiding and save counts (2), US12 Most Loved section (3) in [PRODUCT_BACKLOG.md](../PRODUCT_BACKLOG.md). Sources: subtask close dates from this repository's issues (subtasks are the cards on the [GitHub Kanban](https://github.com/users/phangsx25/projects/1)).
 
 The baseline was 8 points (US09 and US10) when the chart started on 10 December. On 21 December the team estimated US11 (2, replacing admin collection stats) and US12 (3), so the baseline became 13 from the start of the sprint. The custom domain / DNS task has no points.
 
@@ -19,12 +19,12 @@ Each story's points are split evenly across its subtasks. When a subtask issue i
 
 ## Latest status — 2026-12-21
 
-| Story | Points | Kanban status | Subtasks closed | Points burned |
+| Story | Points | Status | Subtasks closed | Points burned |
 | --- | --- | --- | --- | --- |
-| [US09](https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/47) | 5 | Done | 5/5 | 5 |
-| [US10](https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/12) | 3 | Done | 4/4 | 3 |
-| [US11](https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/41) | 2 | Done | 5/5 | 2 |
-| [US12](https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/46) | 3 | Done | 4/4 | 3 |
+| [US09](https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/47) | 5 | Done (all subtasks closed) | 5/5 | 5 |
+| [US10](https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/12) | 3 | Done (all subtasks closed) | 4/4 | 3 |
+| [US11](https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/41) | 2 | Done (all subtasks closed) | 5/5 | 2 |
+| [US12](https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/46) | 3 | Done (all subtasks closed) | 4/4 | 3 |
 | **Total** | **13** | | **18/18** | **13** |
 
 **Remaining: 0 points.**

@@ -125,6 +125,17 @@ test('the sprint running today is charted from its start date in its own folder'
   assert.match(f.read('../sprint-3/sprint3-burndown.md'), /Sprint 3 — Burndown Chart/);
 });
 
+test('a hidden story card takes its status from its subtasks', t => {
+  const f = fixture(t);
+  f.subtasks.splice(0, f.subtasks.length, ...['US09', 'US10', 'US11', 'US12']
+    .map((story, i) => ({ story, number: 300 + i, closedAt: i === 0 ? '2026-12-11T03:00:00Z' : null })));
+  const result = f.run('2026-12-12T04:00:00Z');
+  assert.equal(result.status, 0, result.stderr);
+  const history = JSON.parse(f.read('../sprint-3/sprint3-burndown.json'));
+  assert.deepEqual(history.snapshots.at(-1).stories.map(s => s.status),
+    ['Done (all subtasks closed)', 'Open (subtasks remaining)', 'Open (subtasks remaining)', 'Open (subtasks remaining)']);
+});
+
 test('between sprints nothing is written', t => {
   const f = fixture(t);
   const result = f.run('2026-12-28T04:00:00Z');

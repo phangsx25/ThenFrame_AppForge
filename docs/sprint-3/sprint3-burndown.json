@@ -8,32 +8,32 @@
   "snapshots": [
     {
       "date": "2026-12-21",
-      "recordedAt": "2026-12-21T06:12:44.564Z",
-      "completedPoints": 13,
-      "remainingPoints": 0,
+      "recordedAt": "2026-12-21T06:15:26.981Z",
+      "completedPoints": 0,
+      "remainingPoints": 13,
       "stories": [
         {
           "id": "US09",
           "points": 5,
-          "status": "Done",
+          "status": "Done (all subtasks closed)",
           "url": "https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/47"
         },
         {
           "id": "US10",
           "points": 3,
-          "status": "Done",
+          "status": "Done (all subtasks closed)",
           "url": "https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/12"
         },
         {
           "id": "US11",
           "points": 2,
-          "status": "Done",
+          "status": "Done (all subtasks closed)",
           "url": "https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/41"
         },
         {
           "id": "US12",
           "points": 3,
-          "status": "Done",
+          "status": "Done (all subtasks closed)",
           "url": "https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/46"
         }
       ]
