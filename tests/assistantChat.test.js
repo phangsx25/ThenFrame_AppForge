@@ -125,3 +125,27 @@ describe("assistant greetings", () => {
     expect(calls).toBe(0);
   });
 });
+
+describe("assistant backup model", () => {
+  it("uses the backup model when the first one is out of free quota", async () => {
+    const { createAssistantHandler } = await import("../supabase/functions/assistant-chat/handler.js");
+    const asked = [];
+    let logged = null;
+    const fetchImpl = async (url, init = {}) => {
+      if (String(url).includes("generativelanguage")) {
+        const name = String(url).match(/models\/([^:]+):/)[1];
+        asked.push(name);
+        if (name === "lite") return new Response("{}", { status: 429 });
+        return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"reply":"RM1,200","handoff":false}' }] } }] }), { status: 200 });
+      }
+      if (init.method === "POST") logged = JSON.parse(init.body);
+      return new Response("[]", { status: 200, headers: { "content-range": "0-0/0" } });
+    };
+    const handler = createAssistantHandler({ url: "https://x.supabase.co", serviceKey: "s", geminiKey: "g", models: ["lite", "flash"], fetchImpl });
+    const res = await handler(new Request("https://f/assistant-chat", { method: "POST", body: JSON.stringify({ messages: [{ role: "user", text: "How much is Akad?" }] }) }));
+    expect(res.status).toBe(200);
+    expect((await res.json()).reply).toBe("RM1,200");
+    expect(asked).toEqual(["lite", "flash"]);
+    expect(logged.model).toBe("flash");
+  });
+});

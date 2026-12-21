@@ -105,6 +105,9 @@ export function createAssistantHandler({
   serviceKey,
   geminiKey,
   model = "gemini-3.6-flash",
+  // Tried in order: if one is busy, out of free quota or unavailable, the
+  // next one answers.
+  models = [model],
   dailyLimit = 300,
   fetchImpl = fetch,
   now = () => new Date(),
@@ -149,7 +152,7 @@ export function createAssistantHandler({
       fetchImpl(`${url}/rest/v1/ai_runs`, {
         method: "POST",
         headers: asService,
-        body: JSON.stringify({ kind: "chat", model, created_by: null, request_summary: question.slice(0, 300), ...row }),
+        body: JSON.stringify({ kind: "chat", model: models[0], created_by: null, request_summary: question.slice(0, 300), ...row }),
         signal: AbortSignal.timeout(10000),
       }).catch(() => {});
 
@@ -173,25 +176,36 @@ export function createAssistantHandler({
       parts: [{ text: m.text }],
     }));
     let raw;
-    try {
-      raw = await callGemini({
-        fetchImpl,
-        key: geminiKey,
-        model,
-        systemText: buildInstruction(),
-        contents,
-        temperature: 0.2,
-        timeoutMs: 45000,
-      });
-    } catch (error) {
-      await log({ error: String(error.message).slice(0, 300) });
-      if (error.kind === "busy")
+    let used = null;
+    const failures = [];
+    let lastError = null;
+    for (const name of models) {
+      try {
+        raw = await callGemini({
+          fetchImpl,
+          key: geminiKey,
+          model: name,
+          systemText: buildInstruction(),
+          contents,
+          temperature: 0.2,
+          timeoutMs: models.length > 1 ? 30000 : 45000,
+        });
+        used = name;
+        break;
+      } catch (error) {
+        lastError = error;
+        failures.push(`${name}: ${error.message}`);
+      }
+    }
+    if (!used) {
+      await log({ error: failures.join(" | ").slice(0, 300) });
+      if (lastError?.kind === "busy")
         return reply(429, { error: "The assistant is busy right now. Please try again later or message the studio on WhatsApp." });
       return reply(502, { error: "Sorry, I couldn't answer just now. Please try again or message the studio on WhatsApp." });
     }
 
     const answer = cleanReply(raw);
-    await log({ suggestion: { handoff: answer.handoff } });
+    await log({ model: used, suggestion: { handoff: answer.handoff, ...(failures.length ? { fallback: failures } : {}) } });
     return reply(200, answer);
   };
 }
