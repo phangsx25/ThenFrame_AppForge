@@ -32,6 +32,8 @@ export function buildInstruction() {
     "- Never ask for names, phone numbers, emails or other personal details. If the visitor shares them,",
     "  do not repeat them.",
     "- Politely decline unrelated questions (homework, coding, other businesses) and steer back to the studio.",
+    "- Never write the studio's phone number. Whenever you suggest contacting the studio, set handoff to true:",
+    "  the website then shows a 'Chat with the studio on WhatsApp' button under your reply.",
     "- If the visitor greets you (hi, hello, assalamualaikum, salam, selamat pagi), greet them back warmly in",
     "  the same language before answering. Reply to 'assalamualaikum' with 'Waalaikumsalam'.",
     "",
@@ -71,13 +73,24 @@ export function quickReply(text) {
   return null;
 }
 
-// Keeps only safe values from the model's reply.
+// The studio's WhatsApp number, written in any common way (+60 11-3318 5988,
+// 011 3318 5988, 601133185988 …), optionally after "at" / "di".
+const STUDIO_NUMBER = /\s*(?:\b(?:at|on|di|ke|melalui)\s+)?\(?\+?\s*(?:6\s*0|0)?\s*1\s*1[\s-]*3\s*3\s*1\s*8[\s-]*5\s*9\s*8\s*8\)?/gi;
+
+// Keeps only safe values from the model's reply. If the reply mentions the
+// studio's number, the number is taken out and the WhatsApp button is shown
+// instead, so the visitor can tap straight through.
 export function cleanReply(raw) {
   const input = raw && typeof raw === "object" ? raw : {};
-  const reply = typeof input.reply === "string" ? input.reply.trim().slice(0, 1200) : "";
+  let reply = typeof input.reply === "string" ? input.reply.trim().slice(0, 1200) : "";
+  const mentionsNumber = reply.search(STUDIO_NUMBER) !== -1;
+  STUDIO_NUMBER.lastIndex = 0;
+  if (mentionsNumber) {
+    reply = reply.replace(STUDIO_NUMBER, "").replace(/[ \t]+([.,!?])/g, "$1").replace(/[ \t]{2,}/g, " ").trim();
+  }
   return {
     reply: reply || "Sorry, I'm not sure about that. The studio can help you on WhatsApp.",
-    handoff: Boolean(input.handoff) || !reply,
+    handoff: Boolean(input.handoff) || mentionsNumber || !reply,
   };
 }
 

@@ -149,3 +149,16 @@ describe("assistant backup model", () => {
     expect(logged.model).toBe("flash");
   });
 });
+
+describe("assistant WhatsApp button instead of the number", () => {
+  it("takes the studio number out of a reply and shows the WhatsApp button", async () => {
+    const { cleanReply } = await import("../supabase/functions/assistant-chat/handler.js");
+    const en = cleanReply({ reply: "Please contact us on WhatsApp at +60 11-3318 5988 for more details.", handoff: false });
+    expect(en.reply).toBe("Please contact us on WhatsApp for more details.");
+    expect(en.handoff).toBe(true);
+    const ms = cleanReply({ reply: "Sila hubungi kami di WhatsApp +60 11-3318 5988 untuk perbincangan lanjut.", handoff: false });
+    expect(ms.reply).toBe("Sila hubungi kami di WhatsApp untuk perbincangan lanjut.");
+    expect(ms.handoff).toBe(true);
+    expect(cleanReply({ reply: "Akad is RM1,200.", handoff: false })).toEqual({ reply: "Akad is RM1,200.", handoff: false });
+  });
+});
