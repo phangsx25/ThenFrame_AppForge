@@ -5245,3 +5245,15 @@ td.enquiry-actions {
     height: 20px;
   }
 }
+
+/* Header wordmark a little smaller so it sits evenly with the icon buttons
+   (naq-theme.css loads later, hence the extra class). */
+.site-header .site-header-bar .wordmark {
+  font-size: 28px;
+  letter-spacing: -1.5px;
+}
+@media (max-width: 760px) {
+  .site-header .site-header-bar .wordmark {
+    font-size: 23px;
+  }
+}
