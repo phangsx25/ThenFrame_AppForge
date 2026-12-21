@@ -37,6 +37,38 @@
           "url": "https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/46"
         }
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "recordedAt": "2026-12-21T18:56:45.257Z",
+      "completedPoints": 0,
+      "remainingPoints": 13,
+      "stories": [
+        {
+          "id": "US09",
+          "points": 5,
+          "status": "Done (all subtasks closed)",
+          "url": "https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/47"
+        },
+        {
+          "id": "US10",
+          "points": 3,
+          "status": "Done (all subtasks closed)",
+          "url": "https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/12"
+        },
+        {
+          "id": "US11",
+          "points": 2,
+          "status": "Done (all subtasks closed)",
+          "url": "https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/41"
+        },
+        {
+          "id": "US12",
+          "points": 3,
+          "status": "Done (all subtasks closed)",
+          "url": "https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/46"
+        }
+      ]
     }
   ],
   "method": "Story points split evenly across each story's subtasks; a subtask burns its share on the day it is closed (Kuala Lumpur time).",
@@ -201,6 +233,12 @@
     },
     {
       "date": "2026-12-21",
+      "closedSubtasks": 18,
+      "completedPoints": 13,
+      "remainingPoints": 0
+    },
+    {
+      "date": "2026-12-22",
       "closedSubtasks": 18,
       "completedPoints": 13,
       "remainingPoints": 0

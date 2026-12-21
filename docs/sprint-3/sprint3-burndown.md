@@ -17,7 +17,7 @@ Each story's points are split evenly across its subtasks. When a subtask issue i
 | US11 | 2 | #119, #120, #141, #143, #144 (5) | 0.4 |
 | US12 | 3 | #126, #140, #145, #146 (4) | 0.75 |
 
-## Latest status — 2026-12-21
+## Latest status — 2026-12-22
 
 | Story | Points | Status | Subtasks closed | Points burned |
 | --- | --- | --- | --- | --- |
@@ -45,6 +45,7 @@ Each story's points are split evenly across its subtasks. When a subtask issue i
 | 2026-12-19 | 0/18 | 0 | 13 |
 | 2026-12-20 | 0/18 | 0 | 13 |
 | 2026-12-21 | 18/18 | 13 | 0 |
+| 2026-12-22 | 18/18 | 13 | 0 |
 
 Values come from the dates subtasks were closed on GitHub, so they show when the board was updated, which can be later than when the work was done. The dashed ideal line declines linearly from 13 to 0 over calendar days, including weekends and holidays; it is a reference, not reported work.
 
