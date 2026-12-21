@@ -52,9 +52,9 @@ AI FAQ Assistant, Customer Reviews and Most Loved
 | --- | --- |
 | Collect the studio's FAQ and get the answers approved | FAQ list confirmed by the studio |
 | Build the Gemini Edge Function, grounded on the FAQ and packages | Working function; API key not in Git |
-| Build the chat window (replace "coming soon") | Phone and desktop screenshots |
+| Build the chat window (replace "coming soon") | [Chat window screenshot](evidence/us09-chat-window.png) |
 | Add the message limit, the WhatsApp fallback and AI usage logging | Limit and failure checks |
-| Test answers, out-of-scope questions, failures and privacy | Test report results |
+| Test answers, out-of-scope questions, failures and privacy | [Test report](sprint3-test-report.md#us09--ai-faq-assistant); [English](evidence/us09-answer-english.png) and [Malay](evidence/us09-answer-malay.png) answers |
 
 ## US10 — Customer reviews (customer chooses whether to show)
 
@@ -90,9 +90,9 @@ AI FAQ Assistant, Customer Reviews and Most Loved
 | Task | Evidence |
 | --- | --- |
 | Create the reviews table and row-level security rules | Migration; access checks |
-| Build the review form, checkbox and validation | UI screenshots |
+| Build the review form, checkbox and validation | [Rating error](evidence/us10-error-rating.png), [name error](evidence/us10-error-name.png), [thank-you page](evidence/us10-thank-you-public.png) |
 | Show public reviews | Public page screenshot |
-| Test submission, public and private choice, and errors | Test report results |
+| Test submission, public and private choice, and errors | [Test report](sprint3-test-report.md#us10--customer-reviews-customer-chooses-whether-to-show); [private review thank-you page](evidence/us10-thank-you-private.png) |
 
 ## US11 — Admin feedback link, review hiding and save counts
 
