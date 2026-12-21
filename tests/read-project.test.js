@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { readProject } from '../scripts/read-project.mjs';
-import { sprint1Stories } from '../scripts/sprint1-stories.mjs';
+import { sprints, sprintStories } from '../scripts/sprints.mjs';
+const sprint1Stories = board => sprintStories(sprints[0], board);
 
 const node = (id) => ({ id, content: { title: id, url: `https://example.test/${id}` }, fieldValueByName: { name: 'In review' } });
 const page = (nodes, totalCount, hasNextPage = false, endCursor = null) => JSON.stringify({

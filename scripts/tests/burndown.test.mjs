@@ -16,7 +16,7 @@ function fixture(t) {
   });
   mkdirSync(join(root, 'scripts'));
   mkdirSync(join(root, 'docs/sprint-1'), { recursive: true });
-  for (const name of ['update-burndown.mjs', 'read-project.mjs', 'read-subtasks.mjs', 'sprint1-stories.mjs']) {
+  for (const name of ['update-burndown.mjs', 'read-project.mjs', 'read-subtasks.mjs', 'sprints.mjs']) {
     copyFileSync(join(repo, 'scripts', name), join(root, 'scripts', name));
   }
   const sprint1Ids = ['PVTI_lAHOC4Vg684BqIppzhJFVVM', 'PVTI_lAHOC4Vg684BqIppzhJFVnE',
@@ -105,4 +105,29 @@ test('a story without subtasks fails without saving', t => {
   f.subtasks.splice(6, 2);
   assert.notEqual(f.run('2026-11-14T15:00:00Z').status, 0);
   assert.equal(f.read('sprint1-burndown.json'), history);
+});
+
+test('the sprint running today is charted from its start date in its own folder', t => {
+  const f = fixture(t);
+  const ids = ['PVTI_lAHOC4Vg684BqIppzhQLZlY', 'PVTI_lAHOC4Vg684BqIppzhJFYD0',
+    'PVTI_lAHOC4Vg684BqIppzhQLJs8', 'PVTI_lAHOC4Vg684BqIppzhQLNws'];
+  f.board.items.push(...ids.map(id => ({ id, status: 'In Progress' })));
+  f.board.totalCount = f.board.items.length;
+  f.subtasks.splice(0, f.subtasks.length, ...['US09', 'US09', 'US10', 'US11', 'US12']
+    .map((story, i) => ({ story, number: 200 + i, closedAt: null })));
+  f.subtasks[0].closedAt = '2026-12-11T03:00:00Z'; // US09 half: 2.5 points
+  const result = f.run('2026-12-12T04:00:00Z');
+  assert.equal(result.status, 0, result.stderr);
+  const history = JSON.parse(f.read('../sprint-3/sprint3-burndown.json'));
+  assert.deepEqual(history.subtaskBurndown.map(p => [p.date, p.remainingPoints]),
+    [['2026-12-10', 13], ['2026-12-11', 10.5], ['2026-12-12', 10.5]]);
+  assert.match(f.read('../sprint-3/sprint3-burndown.svg'), /10.5 remaining/);
+  assert.match(f.read('../sprint-3/sprint3-burndown.md'), /Sprint 3 — Burndown Chart/);
+});
+
+test('between sprints nothing is written', t => {
+  const f = fixture(t);
+  const result = f.run('2026-12-28T04:00:00Z');
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /No configured sprint/);
 });
