@@ -6,7 +6,7 @@
 
 | Session field | Value |
 | --- | --- |
-| Actual date / tester(s) | 21 December 2026 · phangsx25 (US10, US11, US12) |
+| Actual date / tester(s) | 21 December 2026 · phangsx25 (US09–US12) |
 | Branch / commit / deployment | `main` at 7e0aac1 · https://then-frame-app-forge.vercel.app |
 | Browser / device / viewport | Desktop browser |
 | Account roles and test data | Studio admin; visitor through a personal feedback link for booking TF-0005; review "cc", 5 stars, public |
@@ -21,12 +21,12 @@ Requirements: [US09 acceptance criteria](sprint3-user-story.md#us09--ai-faq-assi
 
 | Test ID | AC no. | Steps / test data | Expected result | Actual result | Status | Tester | Execution date | Evidence / defect |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| US09-AC01 | 1 | TBD | On any public page, the visitor can open the ThenFrame Assistant from the floating chat button, on phone and desktop. | Not recorded | Not run | TBD | TBD | TBD |
-| US09-AC02 | 2 | TBD | When the visitor asks about packages, prices, services or studio details, the assistant answers from the studio's FAQ and package information, in English or Malay to match the question. | Not recorded | Not run | TBD | TBD | TBD |
-| US09-AC03 | 3 | TBD | If the question is outside the FAQ or the assistant is not sure, it says so and shows a "Chat with the studio on WhatsApp" button. It never invents a price or date. | Not recorded | Not run | TBD | TBD | TBD |
-| US09-AC04 | 4 | TBD | The assistant does not ask for the visitor's name, phone number or email. | Not recorded | Not run | TBD | TBD | TBD |
-| US09-AC05 | 5 | TBD | If the assistant is unavailable, the visitor sees a clear message and the WhatsApp button, and the rest of the site still works. | Not recorded | Not run | TBD | TBD | TBD |
-| US09-AC06 | 6 | TBD | If the visitor sends too many messages, they see a message to continue on WhatsApp. | Not recorded | Not run | TBD | TBD | TBD |
+| US09-AC01 | 1 | Open the floating chat button → Chat with our assistant, on phone and laptop | On any public page, the visitor can open the ThenFrame Assistant from the floating chat button, on phone and desktop. | Chat window opens with the welcome message, starter questions and terms note | Pass | phangsx25 | 2026-12-21 | Screenshot: chat window |
+| US09-AC02 | 2 | Ask "What packages do you offer?" and "Berapa harga pakej Akad?" | When the visitor asks about packages, prices, services or studio details, the assistant answers from the studio's FAQ and package information, in English or Malay to match the question. | Answers with the correct packages and prices, in English and in Malay | Pass | phangsx25 | 2026-12-21 | Screenshots: English and Malay answers; ai_runs log (gemini-3.1-flash-lite) |
+| US09-AC03 | 3 | Ask "Is 3 May 2027 free?" | If the question is outside the FAQ or the assistant is not sure, it says so and shows a "Chat with the studio on WhatsApp" button. It never invents a price or date. | Says it cannot check dates and shows Chat with the studio on WhatsApp; no invented date or price | Pass | phangsx25 | 2026-12-21 | Live site; ai_runs handoff = true |
+| US09-AC04 | 4 | Review all replies, greetings and error messages | The assistant does not ask for the visitor's name, phone number or email. | No request for name, phone number or email | Pass | phangsx25 | 2026-12-21 | Live site |
+| US09-AC05 | 5 | Ask while the Gemini free quota was used up (21 Dec, 12:43 MYT) | If the assistant is unavailable, the visitor sees a clear message and the WhatsApp button, and the rest of the site still works. | "The assistant is busy right now…" with the WhatsApp button; the rest of the site kept working | Pass | phangsx25 | 2026-12-21 | ai_runs error "Gemini free-tier limit reached" |
+| US09-AC06 | 6 | Send 15 questions in one visit | If the visitor sends too many messages, they see a message to continue on WhatsApp. | The next message asks the visitor to continue on WhatsApp | Pass | phangsx25 | 2026-12-21 | Live site |
 
 ## US10 — Customer reviews (customer chooses whether to show)
 
