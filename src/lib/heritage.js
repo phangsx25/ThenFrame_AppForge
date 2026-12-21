@@ -1,6 +1,27 @@
+import { titleCase } from "./text";
+
 // US07: Malay wedding heritage guide. Visitors only receive published
 // sections (row-level security); admins also see drafts.
-export const HERITAGE_CATEGORIES = ["Before the wedding", "The ceremony", "The celebration", "Attire"];
+// The admin can type any topic; these four come first in the guide and are
+// offered as suggestions. Any other topic follows, A to Z.
+export const HERITAGE_CATEGORIES = ["Before The Wedding", "The Ceremony", "The Celebration", "Attire"];
+export const MAX_TOPIC = 60;
+
+const topicKey = (topic) => String(topic ?? "").trim().toLowerCase();
+const topicRank = (topic) => {
+  const i = HERITAGE_CATEGORIES.findIndex((c) => topicKey(c) === topicKey(topic));
+  return i === -1 ? HERITAGE_CATEGORIES.length : i;
+};
+
+// Every topic in use, in guide order.
+export function heritageTopics(sections) {
+  const seen = new Map();
+  for (const s of sections) {
+    const key = topicKey(s.category);
+    if (key && !seen.has(key)) seen.set(key, titleCase(String(s.category).trim()));
+  }
+  return [...seen.values()].sort((a, b) => topicRank(a) - topicRank(b) || a.localeCompare(b));
+}
 
 const required = (result) => {
   if (result.error) throw result.error;
@@ -25,12 +46,12 @@ export async function listHeritage(client, { includeDrafts = false } = {}) {
 
 // Sections grouped in the guide's order; empty categories are left out.
 export function groupHeritage(sections) {
-  return HERITAGE_CATEGORIES.map((category) => ({
+  return heritageTopics(sections).map((category) => ({
     category,
     sections: sections
-      .filter((s) => s.category === category)
+      .filter((s) => topicKey(s.category) === topicKey(category))
       .sort((a, b) => a.sort_order - b.sort_order),
-  })).filter((group) => group.sections.length);
+  }));
 }
 
 
@@ -40,8 +61,8 @@ export function groupHeritage(sections) {
 export function heritageValues(form, previous = null, now = new Date()) {
   const text = (value) => String(value ?? "").trim();
   const values = {
-    category: form.category,
-    title: text(form.title),
+    category: titleCase(text(form.category)),
+    title: titleCase(text(form.title)),
     summary: text(form.summary),
     body: text(form.body),
     image_url: text(form.image_url) || null,
@@ -50,7 +71,8 @@ export function heritageValues(form, previous = null, now = new Date()) {
     reviewed_by: text(form.reviewed_by) || null,
     published: Boolean(form.published),
   };
-  if (!HERITAGE_CATEGORIES.includes(values.category)) throw new Error("Choose a topic.");
+  if (!values.category) throw new Error("Add a topic.");
+  if (values.category.length > MAX_TOPIC) throw new Error(`Keep the topic under ${MAX_TOPIC} characters.`);
   if (!values.title) throw new Error("Add a title.");
   if (values.title.length > 120) throw new Error("Keep the title under 120 characters.");
   if (!values.summary) throw new Error("Add a short summary.");

@@ -61,7 +61,7 @@ describe("heritage editor", () => {
     expect(screen.getByLabelText("Title")).toHaveValue("Songket");
     fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Songket cloth" } });
     fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
-    await waitFor(() => expect(calls.some((x) => x[0] === "update" && x[1].title === "Songket cloth")).toBe(true));
+    await waitFor(() => expect(calls.some((x) => x[0] === "update" && x[1].title === "Songket Cloth")).toBe(true));
     expect(calls.some((x) => x[0] === "eq" && x[1] === "id" && x[2] === "1")).toBe(true);
   });
 });

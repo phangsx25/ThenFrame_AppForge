@@ -24,7 +24,7 @@ describe("heritage guide (US07)", () => {
 
   it("groups sections in the guide's order and sorts within each group", () => {
     const groups = groupHeritage(rows);
-    expect(groups.map((g) => g.category)).toEqual(["Before the wedding", "The ceremony"]);
+    expect(groups.map((g) => g.category)).toEqual(["Before The Wedding", "The Ceremony"]);
     expect(groups[0].sections.map((s) => s.title)).toEqual(["Berinai", "Merisik"]);
   });
 
@@ -32,7 +32,7 @@ describe("heritage guide (US07)", () => {
     const { client } = clientWith(rows);
     render(<HeritagePage client={client} auth={{ session: null }} />);
     expect(await screen.findByRole("heading", { name: "Merisik" })).toBeVisible();
-    expect(screen.getByRole("heading", { name: "Before the wedding" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Before The Wedding" })).toBeVisible();
     expect(screen.queryByText(/Source:/)).toBeNull();
   });
 
@@ -40,7 +40,7 @@ describe("heritage guide (US07)", () => {
     const { client } = clientWith([]);
     render(<HeritagePage client={client} auth={{ session: null }} />);
     await screen.findByRole("button", { name: "All" });
-    for (const tab of ["All", "Before the wedding", "The ceremony", "The celebration", "Attire"])
+    for (const tab of ["All", "Before The Wedding", "The Ceremony", "The Celebration", "Attire"])
       expect(screen.getByRole("button", { name: tab })).toBeVisible();
     expect(await screen.findByText("These stories are still being written.")).toBeVisible();
   });
@@ -58,7 +58,7 @@ describe("heritage guide (US07)", () => {
     const { client } = clientWith(rows);
     render(<HeritagePage client={client} auth={{ session: null }} />);
     await screen.findByRole("heading", { name: "Merisik" });
-    fireEvent.click(screen.getByRole("button", { name: "The ceremony" }));
+    fireEvent.click(screen.getByRole("button", { name: "The Ceremony" }));
     expect(screen.getByRole("heading", { name: "Akad nikah" })).toBeVisible();
     expect(screen.queryByRole("heading", { name: "Merisik" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Attire" }));
@@ -69,5 +69,20 @@ describe("heritage guide (US07)", () => {
     const { client } = clientWith(null, { message: "Network error" });
     render(<HeritagePage client={client} auth={{ session: null }} />);
     expect(await screen.findByText("Network error")).toBeVisible();
+  });
+});
+
+describe("heritage topics are free text (US08)", () => {
+  it("title-cases the topic and title, and adds new topics after the main four", async () => {
+    const { heritageValues, groupHeritage } = await import("../src/lib/heritage.js");
+    const v = heritageValues({ category: "wedding food", title: "nasi minyak", summary: "Rice." });
+    expect(v.category).toBe("Wedding Food");
+    expect(v.title).toBe("Nasi Minyak");
+    const groups = groupHeritage([
+      { id: "a", category: "Wedding Food", sort_order: 1 },
+      { id: "b", category: "Attire", sort_order: 1 },
+      { id: "c", category: "before the wedding", sort_order: 1 },
+    ]);
+    expect(groups.map((g) => g.category)).toEqual(["Before The Wedding", "Attire", "Wedding Food"]);
   });
 });

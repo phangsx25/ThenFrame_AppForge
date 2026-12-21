@@ -1,3 +1,4 @@
+import { titleCase } from "./text";
 export const VISIBILITIES = ["hidden", "public"];
 export const EVENT_TYPES = [
   "Akad / Nikah",
@@ -19,7 +20,7 @@ const required = (result) => {
   return result.data;
 };
 export function collectionValues(input) {
-  const title = String(input.title || "").trim();
+  const title = titleCase(String(input.title || "").trim());
   if (!title || title.length > 150)
     throw new Error("Enter a collection title of 1–150 characters.");
   if (!VISIBILITIES.includes(input.visibility))

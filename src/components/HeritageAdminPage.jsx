@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { Icon, Modal, Notice } from "./UI";
+import { titleCase } from "../lib/text";
 import {
   HERITAGE_CATEGORIES,
+  MAX_TOPIC,
   deleteHeritage,
+  heritageTopics,
   heritageValues,
   listHeritage,
   saveHeritage,
@@ -50,7 +53,8 @@ export function HeritageAdminPage({ client }) {
 
   function update(event) {
     const { name, value, type, checked } = event.target;
-    setForm((current) => ({ ...current, [name]: type === "checkbox" ? checked : value }));
+    const typed = name === "title" || name === "category" ? titleCase(value) : value;
+    setForm((current) => ({ ...current, [name]: type === "checkbox" ? checked : typed }));
   }
 
   function edit(section) {
@@ -119,11 +123,20 @@ export function HeritageAdminPage({ client }) {
           <form className="heritage-admin-form" onSubmit={submit}>
             <label>
               Topic
-              <select name="category" value={form.category} onChange={update}>
-                {HERITAGE_CATEGORIES.map((category) => (
-                  <option key={category}>{category}</option>
+              <input
+                name="category"
+                value={form.category}
+                onChange={update}
+                required
+                maxLength={MAX_TOPIC}
+                list="heritage-topics"
+                placeholder="e.g. Before The Wedding"
+              />
+              <datalist id="heritage-topics">
+                {[...new Set([...HERITAGE_CATEGORIES, ...heritageTopics(sections)])].map((topic) => (
+                  <option key={topic} value={topic} />
                 ))}
-              </select>
+              </datalist>
             </label>
             <label>
               Title

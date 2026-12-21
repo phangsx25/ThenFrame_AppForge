@@ -1,3 +1,4 @@
+import { titleCase } from "../lib/text";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   EVENT_TYPES,
@@ -761,6 +762,14 @@ export default function AdminDashboard({ auth, client }) {
                 required
                 maxLength={150}
                 defaultValue={editor.title || ""}
+                onChange={(e) => {
+                  const next = titleCase(e.target.value);
+                  if (next !== e.target.value) {
+                    const at = e.target.selectionStart;
+                    e.target.value = next;
+                    e.target.setSelectionRange(at, at);
+                  }
+                }}
               />
             </label>
             <label>

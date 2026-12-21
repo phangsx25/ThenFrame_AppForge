@@ -26,7 +26,13 @@ export function HeritagePage({ client, auth }) {
     };
   }, [client]);
 
-  const groups = groupHeritage(sections).filter((g) => tab === "All" || g.category === tab);
+  const allGroups = groupHeritage(sections);
+  // The four main topics always show as tabs; any other topic is added after them.
+  const tabs = [
+    ...HERITAGE_CATEGORIES,
+    ...allGroups.map((g) => g.category).filter((c) => !HERITAGE_CATEGORIES.includes(c)),
+  ];
+  const groups = allGroups.filter((g) => tab === "All" || g.category === tab);
   return (
     <>
       <Header auth={auth} overlay />
@@ -50,7 +56,7 @@ export function HeritagePage({ client, auth }) {
         </section>
 
         <nav className="tf-chips page-width tf-heritage-tabs" aria-label="Heritage topics">
-          {["All", ...HERITAGE_CATEGORIES].map((name) => (
+          {["All", ...tabs].map((name) => (
             <button
               key={name}
               type="button"
@@ -90,7 +96,7 @@ export function HeritagePage({ client, auth }) {
             {groups.map((g, gi) => (
               <section key={g.category} className="page-width tf-pk-section">
                 <div className="tf-pk-head">
-                  <span className="tf-eyebrow">{String(HERITAGE_CATEGORIES.indexOf(g.category) + 1).padStart(2, "0")}</span>
+                  <span className="tf-eyebrow">{String(tabs.indexOf(g.category) + 1).padStart(2, "0")}</span>
                   <h2>{g.category}</h2>
                 </div>
                 <div className="tf-heritage-grid">
