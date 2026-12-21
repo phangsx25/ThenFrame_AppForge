@@ -71,7 +71,7 @@ describe("ReviewsSection (US10 AC7)", () => {
     ];
     render(<ReviewsSection client={client({ rows })} />);
     await waitFor(() => expect(screen.getByText("4.5")).toBeInTheDocument());
-    expect(screen.getByText("2 reviews")).toBeInTheDocument();
+    expect(screen.getByText("· 2 reviews")).toBeInTheDocument();
     expect(screen.getAllByRole("listitem")).toHaveLength(2);
   });
 });
@@ -98,7 +98,7 @@ describe("home page reviews", () => {
   it("shows three reviews, counts only real ones, and links the admin to manage them", async () => {
     const rows = [real(1), real(2), real(3), real(4), example(1)];
     render(<ReviewsSection client={client({ rows })} auth={{ isAdmin: true }} home />);
-    await screen.findByText("4 reviews");
+    await screen.findByText("· 4 reviews");
     expect(screen.getAllByRole("listitem")).toHaveLength(3);
     expect(screen.queryByText(/Examples only/)).toBeNull();
     expect(screen.getByRole("link", { name: "Manage reviews" })).toHaveAttribute("href", "#/admin/reviews");

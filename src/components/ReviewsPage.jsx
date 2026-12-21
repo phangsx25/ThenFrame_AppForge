@@ -84,10 +84,10 @@ export function ReviewsSection({ client, auth, home = false }) {
             </p>
           ) : (
             <p className="tf-reviews-summary">
-              <strong>{average.toFixed(1)}</strong>
               <Stars rating={average} />
+              <strong>{average.toFixed(1)}</strong>
               <span>
-                {count} {count === 1 ? "review" : "reviews"}
+                · {count} {count === 1 ? "review" : "reviews"}
               </span>
             </p>
           )}

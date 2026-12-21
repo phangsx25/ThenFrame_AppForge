@@ -4783,13 +4783,14 @@ a.tf-strip-frame {
 }
 .tf-reviews-summary {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   margin: 0;
   font-size: 18px;
 }
 .tf-reviews-summary strong {
-  font-size: 36px;
+  font-size: inherit;
   color: var(--wine);
 }
 .tf-reviews-list {
