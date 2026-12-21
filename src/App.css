@@ -5135,3 +5135,71 @@ a.tf-strip-frame {
   display: block;
   margin-top: 6px;
 }
+
+/* Booking actions: one tidy column of buttons, all the same width and height */
+td.enquiry-actions {
+  min-width: 210px;
+  vertical-align: top;
+}
+td.enquiry-actions {
+  display: table-cell;
+}
+.action-stack {
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+.action-stack > a,
+.action-stack > button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 36px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--wine);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* Main step for the booking: filled wine */
+.action-stack > .small:not(.button-outline) {
+  background: var(--wine);
+  color: var(--white);
+}
+/* WhatsApp actions: wine outline */
+.action-stack > .button-outline {
+  background: transparent;
+  color: var(--wine);
+}
+/* Secondary actions: light outline */
+.action-stack > .text-button {
+  background: transparent;
+  color: var(--wine);
+  border-color: var(--border);
+}
+.action-stack > a:hover,
+.action-stack > button:hover:not(:disabled) {
+  background: var(--rose);
+  color: var(--wine);
+  text-decoration: none;
+}
+.action-stack > button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.action-stack > small {
+  text-align: center;
+}

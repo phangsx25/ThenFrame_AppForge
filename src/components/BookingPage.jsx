@@ -379,6 +379,7 @@ export default function BookingPage({ client }) {
                       )}
                     </td>
                     <td className="enquiry-actions">
+                      <div className="action-stack">
                       <a className="button-outline small" href={replyLink(e)} target="_blank" rel="noreferrer">
                         <Icon name="whatsapp" size={14} />
                         Reply on WhatsApp
@@ -438,6 +439,7 @@ export default function BookingPage({ client }) {
                           Reopen
                         </button>
                       )}
+                      </div>
                     </td>
                   </tr>
                 ))}
