@@ -109,10 +109,24 @@ Git timestamps below identify when code was committed, not the start date of eve
 
 ## Sprint 3 — 10–23 December 2026
 
-No activity entries recorded yet.
-
 | Date | Focus | Work summary | Responsible person | Next action | Blockers / outstanding checks |
 | --- | --- | --- | --- | --- | --- |
+| 10 December | Sprint 2 Close and Sprint 3 Plan | Finish Sprint 2 testing; block booked dates on the enquiry form with a custom calendar; add US08 admin heritage management to Sprint 2. Re-plan Sprint 3 on the board. | Phang, Munif, Ezz | Write the Sprint 3 stories and subtasks. | Sprint 3 scope not final |
+| 11–20 December | No Development Activity | No development work recorded during this period. | — | Build Sprint 3. | — |
+| 21 December | Sprint 3 Stories and Board | Write US09–US12 (13 points) with subtasks; assign subtasks; add the Sprint 3 board view, priorities and sub-issue links. | Phang | Build the stories. | — |
+| 21 December | US10–US12 Build and Testing | Customer reviews with personal one-use, 30-day feedback links; admin reviews list with Hide / Unhide; save counts and Latest / Most Loved tabs on the home and Portfolio pages. All US10–US12 criteria passed on the live site. | Phang | Build US09. | — |
+| 21 December | US09 Build and Testing | ThenFrame Assistant on Gemini (Flash-Lite with Flash backup), studio FAQ answers, terms note, instant greetings, WhatsApp button instead of the number. All US09 criteria passed. | Phang, Naqyuddin (FAQ) | Sprint 3 review on 23 December. | Gemini free-tier limits |
+| 21 December | Sprint 3 Documents | Update the test report, burndown (0 of 13 points remaining), refinement record and review notes. | Phang | Record the review and retrospective outcomes. | PO sign-off pending |
+
+### Supporting references
+
+| Activity | Supporting reference | Reference date / scope |
+| --- | --- | --- |
+| Booked dates and Sprint 2 close | `d10945a`, `d4dc153`, `14125f6` | 10 December. |
+| Sprint 3 stories | `d84a718`, `2fb76ca` | 21 December. |
+| US10–US12 | `a6deef9`, `82088c8`, `3f6603e`, `e1f2992`, `737d091` | 21 December. |
+| US09 | `61ee59c`, `6051993`, `832bd53`, `baa114f`, `b712677` | 21 December. |
+| Test results and burndown | `f20e7eb`, `741f604`, `212dc8a`, [Sprint 3 test report](sprint-3/sprint3-test-report.md) | 21 December. |
 
 ## Sprint 4 — 24 December 2026–6 January 2027
 

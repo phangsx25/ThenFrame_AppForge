@@ -1,13 +1,13 @@
 # Sprint 3 — Test Report
 
 **Sprint:** 10–23 December 2026 · US09–US12 (13 points).
-**Status:** US10, US11 and US12 manually tested on the live site on 21 December 2026 . US09 not run yet.
+**Status:** US09–US12 manually tested on the live site on 21 December 2026. All 25 acceptance tests passed.
 **Requirements:** [Sprint stories](sprint3-user-story.md).
 
 | Session field | Value |
 | --- | --- |
 | Actual date / tester(s) | 21 December 2026 · phangsx25 (US09–US12) |
-| Branch / commit / deployment | `main` at 7e0aac1 · https://then-frame-app-forge.vercel.app |
+| Branch / commit / deployment | `main` at 212dc8a (US09 retested after b712677) · https://then-frame-app-forge.vercel.app |
 | Browser / device / viewport | Desktop browser |
 | Account roles and test data | Studio admin; visitor through a personal feedback link for booking TF-0005; review "cc", 5 stars, public |
 

@@ -4,7 +4,8 @@ AI FAQ Assistant, Customer Reviews and Most Loved
 
 - Planned dates: 10–23 December 2026.
 - Total: 13 points.
-- Status: acceptance criteria proposed, pending Product Owner approval. No implementation or acceptance is claimed.
+- Status: all four stories built and live on `main`. Every acceptance criterion passed manual tests on 21 December 2026 ([test report](sprint3-test-report.md)). Product Owner sign-off at the Sprint 3 review is pending.
+- Changes made while building are listed under each story and in the [refinement record](sprint3-refinement.md).
 - Basis: the team's Sprint 3 plan, refined on 21 December 2026; [story mapping](../PRODUCT_BACKLOG.md#backlog-refinement-and-story-mapping).
 - Numbering: on 10 December 2026 the team re-planned Sprint 3. US09 is the AI FAQ assistant, US10 customer reviews (moved from Sprint 4), US11 the admin side of reviews and save counts (21 December, replacing admin collection stats) and US12 the Most Loved section. The AI enquiry message story was dropped. Issues on GitHub keep their numbers.
 
@@ -33,6 +34,8 @@ AI FAQ Assistant, Customer Reviews and Most Loved
 - Needs the studio's FAQ list (Naqyuddin to ask the studio) and the package data from US05.
 - The AI could give wrong answers. To reduce this, it answers only from the FAQ, says when it's not sure, and never makes up prices.
 - The Gemini free tier has limits. The site and the WhatsApp button must still work without the AI.
+
+**As built (21 December 2026):** Gemini 3.1 Flash-Lite answers first, with Gemini 3.6 Flash as a backup when it is busy. Greetings and thanks get an instant reply without the AI. The chat has an "About this assistant & terms of use" note. The assistant never writes the studio's number; it shows the WhatsApp button instead. Limits: 15 questions per visit and 300 answers a day across the site.
 
 ### Acceptance criteria
 
@@ -70,6 +73,8 @@ AI FAQ Assistant, Customer Reviews and Most Loved
 - The couple reaches the form through the feedback link from US11.
 - Spam or rude reviews appear immediately. To reduce this, submissions are rate-limited, comments have a length limit, and the admin can hide a review (US11).
 
+**As built (21 December 2026):** the feedback link is personal to one booking, works once and expires after 30 days. Reviews can only be submitted through a valid link. Until real reviews exist, the home page shows three example reviews marked "Example", which the admin can hide. The home page shows the newest reviews with a "View all reviews" link. The average rating and review count were removed at the Product Owner's request (AC07 updated).
+
 ### Acceptance criteria
 
 1. The couple can submit a review with a display name, a rating from 1 to 5 stars and a comment (up to 500 characters), without an account.
@@ -103,7 +108,9 @@ AI FAQ Assistant, Customer Reviews and Most Loved
 ### Dependencies and risks
 
 - Depends on US06 (bookings and the couple's phone number), US10 (reviews) and US12 (save counts).
-- The test WhatsApp number must be changed to the studio's real number before launch.
+- The test WhatsApp number must be changed to the studio's real number before launch. *(Done: the studio number was restored on 21 December 2026.)*
+
+**As built (21 December 2026):** the feedback buttons appear only on **Completed** bookings, and the database enforces this. Each booking shows the link status (sent and expiry date, expired, or reviewed). The admin reviews list shows the booking reference (TF-…) and also lists the example reviews.
 
 ### Acceptance criteria
 
@@ -140,6 +147,8 @@ AI FAQ Assistant, Customer Reviews and Most Loved
 
 - Depends on US04 (collections) and US05 (saving albums). Saves are currently kept only in the visitor's browser, so a count in the database is needed.
 - Counts start from release day, so Most Loved stays hidden until there's enough data.
+
+**As built (21 December 2026):** the Latest / Most Loved tabs are also on the Portfolio page, above the event type filter. The Portfolio search box was removed. Save counts use the site's heart icon in ThenFrame wine.
 
 ### Acceptance criteria
 

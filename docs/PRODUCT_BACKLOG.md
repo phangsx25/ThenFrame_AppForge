@@ -82,7 +82,7 @@ Estimates use Fibonacci story points (1, 2, 3, 5, 8, 13), representing relative 
 | 4. AI-Powered Automation & Support | US09 | Service FAQ answers. |
 | 5. Customer Feedback and Cultural Heritage | US07, US08, US10, US11, US12 | Reviews, popular collections and traditional Malay wedding knowledge. |
 
-US02 enables US03; US03 supplies US04. US05 supplies enquiries for US06; the new US10 adds AI help to the US05 enquiry form and uses the saved albums. US06 includes review, availability and booking confirmation. US07 provides the public heritage guide in Sprint 2; US09–US10 follow in Sprint 3 and US11 in Sprint 4. Risks include authentication, uploads, storage, booking conflicts, package requirements, cultural content accuracy and AI integration.
+US02 enables US03; US03 supplies US04. US05 supplies enquiries for US06; US06 supplies the completed bookings that US11 sends feedback links for, and US10 reviews arrive through those links. US12 counts the albums saved in US05. US06 includes review, availability and booking confirmation. US07–US08 provide the heritage guide in Sprint 2; US09–US12 follow in Sprint 3, and US13–US14 stay in the backlog. Risks include authentication, uploads, storage, booking conflicts, package requirements, cultural content accuracy and AI integration.
 
 ## Sprint 1 acceptance criteria
 
@@ -401,7 +401,7 @@ Customers and admins use a unique username and password. Usernames have 3–40 c
 ## Items to refine
 
 - **US05–US07:** refined criteria are documented; confirm remaining package, availability, consultation and heritage-content decisions before implementation.
-- **US09–US12:** acceptance criteria proposed on 21 December 2026, pending Product Owner approval; see [Sprint 3 user stories](sprint-3/sprint3-user-story.md).
+- **US09–US12:** built and live; all acceptance criteria passed manual tests on 21 December 2026 ([test report](sprint-3/sprint3-test-report.md)). Product Owner sign-off at the Sprint 3 review is pending; see [Sprint 3 user stories](sprint-3/sprint3-user-story.md).
 - **US03 upload acceptance:** verify JPG/JPEG, PNG and WebP uploads at or below 8 MB, and rejection of unsupported formats and files above 8 MB.
 - **Test framework:** use Vitest and actual manual/integration checks for this React/Vite project; the earlier Pest reference is superseded.
 - **Partner validation:** the 17 November review is done; confirm the OBS01 observation and use findings to refine the backlog.
