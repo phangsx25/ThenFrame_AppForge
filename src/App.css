@@ -5332,3 +5332,127 @@ td.enquiry-actions {
     grid-template-columns: 1fr;
   }
 }
+
+/* Sprint 4: inline calendar for Change date, and the Booking page tabs. */
+.tf-datepicker.is-inline .tf-datepicker-panel {
+  position: static;
+  width: 100%;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+.tf-datepicker-day.is-current {
+  outline: 1.5px dashed var(--wine);
+  outline-offset: -3px;
+  font-weight: 700;
+}
+.tf-datepicker-key.is-current {
+  background: transparent;
+  border: 1.5px dashed var(--wine);
+  box-sizing: border-box;
+}
+.tf-datepicker-key.is-current::after {
+  display: none;
+}
+.tf-datepicker.is-inline .tf-datepicker-day.is-booked:not(:disabled) {
+  cursor: pointer;
+}
+.stage-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.stage-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--wine);
+  cursor: pointer;
+}
+.stage-tabs button.active {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: var(--white);
+}
+.stage-tabs .stage-count {
+  font-size: 12px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--rose);
+  color: var(--wine);
+}
+.stage-tabs button.active .stage-count {
+  background: rgb(255 255 255 / 20%);
+  color: var(--white);
+}
+.stage-help {
+  margin: 0 0 12px;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background: var(--rose);
+  line-height: 1.5;
+}
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.row-actions .button-danger {
+  border: 1px solid #e8c6cb;
+  background: var(--white);
+  color: #9c283e;
+}
+.wa-menu {
+  position: relative;
+}
+.wa-menu-list {
+  position: absolute;
+  z-index: 15;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 250px;
+  padding: 4px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 0 10px 28px rgb(75 13 11 / 16%);
+}
+.wa-menu-list a {
+  display: block;
+  padding: 10px 14px;
+  color: var(--wine-dark);
+  font-size: 13px;
+  text-decoration: none;
+}
+.wa-menu-list a:hover,
+.wa-menu-list a:focus-visible {
+  background: var(--rose);
+}
+.wa-menu-list small {
+  display: block;
+  margin-top: 2px;
+  color: #8d6c69;
+  font-size: 11px;
+}
+.price-diff {
+  margin: -0.4rem 0 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+.price-diff.down {
+  color: #2f6b3a;
+}
+.price-diff.up {
+  color: #8a4b0f;
+}
+.row-actions .small.danger,
+.stack-form .small.danger {
+  background: #9c283e;
+  color: var(--white);
+}

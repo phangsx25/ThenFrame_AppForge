@@ -228,11 +228,28 @@ export function paymentPreview(details = {}) {
 export function paymentPatch(details = {}) {
   const preview = paymentPreview(details);
   if (preview.error) throw new Error(preview.error);
-  return {
+  const patch = {
     total_price: preview.total,
     deposit_paid: preview.received,
     payment_status: preview.status,
   };
+  // The studio's own note on the price (a discount, an add-on agreed on
+  // WhatsApp). Never sent to the couple.
+  if (details.priceNote !== undefined) {
+    const note = String(details.priceNote || "").trim();
+    if (note.length > 300) throw new Error("Keep the price note under 300 characters.");
+    patch.price_note = note || null;
+  }
+  return patch;
+}
+
+// How far the agreed total is from the customer's estimate: -200 is a
+// discount, +300 an extra. null when there is nothing to compare.
+export function estimateDifference(total, estimate) {
+  const t = Number(String(total ?? "").trim());
+  if (String(total ?? "").trim() === "" || !Number.isFinite(t) || estimate == null) return null;
+  const diff = Math.round((t - Number(estimate)) * 100) / 100;
+  return diff === 0 ? null : diff;
 }
 
 // The deposit for the packages on an enquiry, from the studio's package list
@@ -283,5 +300,140 @@ export function sameDateBookings(enquiries, enquiry, date = enquiry.shoot_date) 
       e.id !== enquiry.id &&
       ["booked", "completed"].includes(e.status) &&
       e.shoot_date === date,
+  );
+}
+
+// Sprint 4: the Booking page shows one tab per stage of the work, so every
+// row in a tab has the same buttons. A booked shoot moves from "Waiting for
+// payment" to "Ready to deliver" by itself once it is fully paid.
+export const STAGES = [
+  {
+    key: "new",
+    label: "New enquiries",
+    help: "Contact each one on WhatsApp: the message already lists what they asked for. Confirm the booking once the date and package are agreed.",
+  },
+  {
+    key: "waiting",
+    label: "Waiting for payment",
+    help: "Booked shoots with money still to collect. Send the confirmation once, the reminder before the shoot, and record each payment.",
+  },
+  {
+    key: "ready",
+    label: "Ready to deliver",
+    help: "Fully paid shoots. After the shoot, paste the Google Drive link to deliver the photos.",
+  },
+  {
+    key: "completed",
+    label: "Completed",
+    help: "Photos delivered. Send each couple their personal feedback link; it works once and lasts 30 days.",
+  },
+  {
+    key: "declined",
+    label: "Declined",
+    help: "Enquiries the studio could not take. Undo decline brings one back to New enquiries.",
+  },
+];
+
+export function stageOf(enquiry) {
+  if (enquiry.status === "booked") return enquiry.payment_status === "paid" ? "ready" : "waiting";
+  return enquiry.status;
+}
+
+// One format for phone numbers: digits only, a Malaysian 0xx number as 60xx.
+export function phoneKey(phone) {
+  const digits = String(phone || "").replace(/[^0-9]/g, "");
+  return digits.startsWith("0") ? `6${digits}` : digits;
+}
+
+// Other enquiries from the same phone number, e.g. a couple asking again.
+export function sameNumberEnquiries(enquiries, enquiry) {
+  const key = phoneKey(enquiry.phone);
+  if (!key) return [];
+  return enquiries.filter((e) => e.id !== enquiry.id && phoneKey(e.phone) === key);
+}
+
+// An "Add to Google Calendar" link for the shoot day (an all-day event).
+export function calendarLink(enquiry) {
+  const day = enquiry.shoot_date;
+  if (!day) return "";
+  const start = day.replaceAll("-", "");
+  const next = new Date(`${day}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  const end = next.toISOString().slice(0, 10).replaceAll("-", "");
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: `ThenFrame photo session (${enquiry.reference})`,
+    dates: `${start}/${end}`,
+    details: `Your ThenFrame booking ${enquiry.reference}.`,
+  });
+  if (enquiry.venue) params.set("location", enquiry.venue);
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
+const firstNameOf = (name) => String(name || "").trim().split(" ")[0] || "there";
+
+// US13: the booking confirmation. Only the agreed price, never the studio's
+// price note or the customer's estimate.
+export function confirmationMessage(enquiry, formatDay = (day) => day) {
+  const { total, received, balance } = paymentSummary(enquiry);
+  const lines = [
+    `Hi ${firstNameOf(enquiry.name)}, your ThenFrame booking is confirmed!`,
+    "",
+    `Reference: ${enquiry.reference}`,
+    `Date: ${formatDay(enquiry.shoot_date)}`,
+    ...(enquiry.packages || []).map((p) => `Package: ${p.replace(/^[^:]+:\s*/, "").replace(/\s*\(RM[^)]*\)\s*$/, "")}`),
+    enquiry.total_price != null ? `Total: ${formatRM(total)}` : "",
+    received > 0 ? `Received: ${formatRM(received)}` : "",
+    enquiry.total_price != null && balance > 0 ? `Balance: ${formatRM(balance)}, due 7 days before the event` : "",
+    "",
+    `Add to your calendar: ${calendarLink(enquiry)}`,
+  ];
+  return lines.filter((line, i, all) => line !== "" || (all[i - 1] && all[i - 1] !== "")).join("\n").trim();
+}
+
+// US13: the reminder before the shoot, with the balance if any is left.
+export function reminderMessage(enquiry, formatDay = (day) => day) {
+  const { balance } = paymentSummary(enquiry);
+  const lines = [
+    `Hi ${firstNameOf(enquiry.name)}, a reminder from ThenFrame: your photo session ${enquiry.reference} is on ${formatDay(enquiry.shoot_date)}.`,
+    enquiry.venue ? `Venue: ${enquiry.venue}` : "",
+    enquiry.total_price != null && balance > 0 ? `The balance of ${formatRM(balance)} is due 7 days before the event.` : "",
+    "",
+    `Add to your calendar: ${calendarLink(enquiry)}`,
+    "We look forward to seeing you!",
+  ];
+  return lines.filter((line, i, all) => line !== "" || (all[i - 1] && all[i - 1] !== "")).join("\n").trim();
+}
+
+// Remembers when the admin opened the confirmation or reminder in WhatsApp.
+export async function markMessageSent(client, enquiry, kind) {
+  const column = kind === "reminder" ? "reminder_sent_at" : "confirmation_sent_at";
+  return required(
+    await client
+      .from("enquiries")
+      .update({ [column]: new Date().toISOString() })
+      .eq("id", enquiry.id)
+      .select()
+      .single(),
+  );
+}
+
+// Moves a booked shoot to another day. Only the date changes: payments,
+// package and status stay as they are.
+export function dateChange(enquiry, date) {
+  if (enquiry.status !== "booked") throw new Error("Only booked shoots can move to another date.");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date || ""))) throw new Error("Choose the new date.");
+  if (date === enquiry.shoot_date) throw new Error("Choose a different date.");
+  return { shoot_date: date };
+}
+
+export async function changeShootDate(client, enquiry, date) {
+  return required(
+    await client
+      .from("enquiries")
+      .update(dateChange(enquiry, date))
+      .eq("id", enquiry.id)
+      .select()
+      .single(),
   );
 }

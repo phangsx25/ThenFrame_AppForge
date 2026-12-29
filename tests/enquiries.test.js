@@ -2,7 +2,15 @@ import { describe, expect, it, vi } from "vitest";
 import {
   enquiryValues,
   listBookedDates,
+  calendarLink,
+  confirmationMessage,
+  dateChange,
   depositFor,
+  estimateDifference,
+  phoneKey,
+  reminderMessage,
+  sameNumberEnquiries,
+  stageOf,
   paymentPatch,
   paymentPreview,
   paymentStatusFor,
@@ -268,5 +276,74 @@ describe("studio's first WhatsApp message (Sprint 4)", () => {
     expect(text).toContain("- Date: Sometime in May");
     expect(text).not.toContain("Estimated total");
     expect(text).not.toContain("Venue");
+  });
+});
+
+describe("Sprint 4 booking page logic", () => {
+  const booking = {
+    id: "b1",
+    name: "Aina Rahman",
+    reference: "TF-0012",
+    status: "booked",
+    shoot_date: "2027-03-19",
+    venue: "Johor Bahru",
+    packages: ["Photography: Akad + Sanding (RM 2,000)"],
+    total_price: 1800,
+    deposit_paid: 300,
+    payment_status: "deposit",
+    price_note: "Returning customer, RM 200 off",
+    estimated_total: 2000,
+  };
+
+  it("puts a booked shoot in the right stage", () => {
+    expect(stageOf(booking)).toBe("waiting");
+    expect(stageOf({ ...booking, payment_status: "paid" })).toBe("ready");
+    expect(stageOf({ status: "new" })).toBe("new");
+  });
+
+  it("writes the confirmation with the agreed price only", () => {
+    const text = confirmationMessage(booking);
+    expect(text).toContain("Hi Aina, your ThenFrame booking is confirmed!");
+    expect(text).toContain("Package: Akad + Sanding");
+    expect(text).toContain("Total: RM 1,800");
+    expect(text).toContain("Received: RM 300");
+    expect(text).toContain("Balance: RM 1,500, due 7 days before the event");
+    expect(text).toContain(calendarLink(booking));
+    expect(text).not.toContain("Returning customer");
+    expect(text).not.toContain("2,000");
+  });
+
+  it("reminds about the balance only when some is left", () => {
+    expect(reminderMessage(booking)).toContain("balance of RM 1,500");
+    expect(reminderMessage({ ...booking, deposit_paid: 1800, payment_status: "paid" })).not.toContain("balance");
+  });
+
+  it("makes an all-day calendar event for the shoot", () => {
+    const url = new URL(calendarLink(booking));
+    expect(url.searchParams.get("dates")).toBe("20270319/20270320");
+    expect(url.searchParams.get("location")).toBe("Johor Bahru");
+  });
+
+  it("moves only the date of a booked shoot", () => {
+    expect(dateChange(booking, "2027-03-26")).toEqual({ shoot_date: "2027-03-26" });
+    expect(() => dateChange(booking, "2027-03-19")).toThrow("different date");
+    expect(() => dateChange({ ...booking, status: "new" }, "2027-03-26")).toThrow("Only booked");
+  });
+
+  it("saves the price note and shows the difference from the estimate", () => {
+    expect(paymentPatch({ totalPrice: "1800", priceNote: "  RM 200 off " }).price_note).toBe("RM 200 off");
+    expect(paymentPatch({ totalPrice: "1800", priceNote: "" }).price_note).toBeNull();
+    expect(paymentPatch({ totalPrice: "1800" })).not.toHaveProperty("price_note");
+    expect(() => paymentPatch({ totalPrice: "1800", priceNote: "x".repeat(301) })).toThrow("under 300");
+    expect(estimateDifference("1800", 2000)).toBe(-200);
+    expect(estimateDifference("2300", 2000)).toBe(300);
+    expect(estimateDifference("2000", 2000)).toBeNull();
+    expect(estimateDifference("", 2000)).toBeNull();
+  });
+
+  it("finds other enquiries from the same number in any format", () => {
+    expect(phoneKey("012-345 6789")).toBe("60123456789");
+    const list = [{ id: "a", reference: "TF-1", phone: "012-345 6789" }, { id: "b", reference: "TF-2", phone: "+60 12-345 6789" }];
+    expect(sameNumberEnquiries(list, list[0]).map((e) => e.reference)).toEqual(["TF-2"]);
   });
 });

@@ -4,17 +4,33 @@ import { localToday, longDate, monthDays, parseDate as parse } from "../lib/cale
 // A small calendar for the enquiry form. Unlike the browser's date input it
 // can grey out single days, so dates the studio has already booked cannot be
 // picked. Values are "YYYY-MM-DD" strings, like a date input.
+// Sprint 4 (admin Change date): `inline` shows the month without a toggle,
+// `allowBooked` keeps booked days clickable (the studio may cover two shoots)
+// and `current` marks the booking's present date.
 const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 
-export function DatePicker({ id, value, onChange, min = localToday(), booked = [], describedBy, invalid }) {
-  const [open, setOpen] = useState(false);
-  const start = parse(value || min);
+export function DatePicker({
+  id,
+  value,
+  onChange,
+  min = localToday(),
+  booked = [],
+  describedBy,
+  invalid,
+  inline = false,
+  allowBooked = false,
+  current = "",
+  label = "Choose the event date",
+}) {
+  const [popOpen, setOpen] = useState(false);
+  const open = inline || popOpen;
+  const start = parse(value || current || min);
   const [view, setView] = useState({ year: start.getFullYear(), month: start.getMonth() });
   const box = useRef(null);
   const takenDays = new Set(booked);
 
   useEffect(() => {
-    if (!open) return;
+    if (!popOpen) return;
     const close = (event) => {
       if (event.type === "keydown" ? event.key === "Escape" : !box.current?.contains(event.target))
         setOpen(false);
@@ -25,7 +41,7 @@ export function DatePicker({ id, value, onChange, min = localToday(), booked = [
       document.removeEventListener("mousedown", close);
       document.removeEventListener("keydown", close);
     };
-  }, [open]);
+  }, [popOpen]);
 
   const minDate = parse(min);
   const atFirstMonth =
@@ -41,7 +57,8 @@ export function DatePicker({ id, value, onChange, min = localToday(), booked = [
   });
 
   return (
-    <div className="tf-datepicker" ref={box}>
+    <div className={`tf-datepicker${inline ? " is-inline" : ""}`} ref={box}>
+      {!inline && (
       <button
         id={id}
         type="button"
@@ -60,8 +77,9 @@ export function DatePicker({ id, value, onChange, min = localToday(), booked = [
           <path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" strokeWidth="1.6" />
         </svg>
       </button>
+      )}
       {open && (
-        <div className="tf-datepicker-panel" role="dialog" aria-label="Choose the event date">
+        <div className="tf-datepicker-panel" role={inline ? "group" : "dialog"} aria-label={label}>
           <div className="tf-datepicker-head">
             <button type="button" onClick={() => move(-1)} disabled={atFirstMonth} aria-label="Previous month">
               ‹
@@ -85,14 +103,14 @@ export function DatePicker({ id, value, onChange, min = localToday(), booked = [
                 <button
                   key={day}
                   type="button"
-                  className={`tf-datepicker-day${taken ? " is-booked" : ""}${day === value ? " is-selected" : ""}`}
-                  disabled={past || taken}
+                  className={`tf-datepicker-day${taken ? " is-booked" : ""}${day === value ? " is-selected" : ""}${day === current ? " is-current" : ""}`}
+                  disabled={past || (taken && !allowBooked)}
                   aria-pressed={day === value}
-                  aria-label={`${longDate(day)}${taken ? ", already booked" : ""}`}
+                  aria-label={`${longDate(day)}${taken ? ", already booked" : ""}${day === current ? ", current date" : ""}`}
                   title={taken ? "Already booked" : undefined}
                   onClick={() => {
                     onChange(day);
-                    setOpen(false);
+                    if (!inline) setOpen(false);
                   }}
                 >
                   {Number(day.slice(8))}
@@ -100,9 +118,19 @@ export function DatePicker({ id, value, onChange, min = localToday(), booked = [
               );
             })}
           </div>
-          {booked.length > 0 && (
+          {(booked.length > 0 || current) && (
             <p className="tf-datepicker-note">
-              <span className="tf-datepicker-key" aria-hidden="true" /> Already booked
+              {booked.length > 0 && (
+                <>
+                  <span className="tf-datepicker-key" aria-hidden="true" /> Already booked
+                </>
+              )}
+              {current && (
+                <>
+                  {" "}
+                  <span className="tf-datepicker-key is-current" aria-hidden="true" /> Current date
+                </>
+              )}
             </p>
           )}
         </div>
