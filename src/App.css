@@ -5257,3 +5257,78 @@ td.enquiry-actions {
     font-size: 23px;
   }
 }
+
+/* Payment fields (Sprint 4): status and balance follow from the amounts. */
+.payment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  align-items: end;
+}
+.payment-label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+.payment-received {
+  display: block;
+  font-size: 18px;
+  padding: 0.55rem 0;
+}
+.payment-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--rose);
+  border-radius: 10px;
+  padding: 0.8rem 0.9rem;
+}
+.payment-remaining {
+  display: block;
+  font-size: 26px;
+  color: var(--wine);
+}
+.payment-chip {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #f1ecec;
+  color: #5a4a49;
+}
+.payment-chip.deposit {
+  background: #fbeee0;
+  color: #8a4b0f;
+}
+.payment-chip.paid {
+  background: #e7f1e8;
+  color: #2f6b3a;
+}
+.quick-pay {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.payment-error {
+  margin: 0;
+  color: var(--danger, #9c283e);
+  font-weight: 700;
+}
+.payment-after {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+}
+@media (max-width: 480px) {
+  .payment-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -2,7 +2,10 @@ import { describe, expect, it, vi } from "vitest";
 import {
   enquiryValues,
   listBookedDates,
+  depositFor,
   paymentPatch,
+  paymentPreview,
+  paymentStatusFor,
   paymentSummary,
   requestedDate,
   sameDateBookings,
@@ -86,8 +89,8 @@ describe("enquiry status (US06)", () => {
         shootDate: "2027-03-12",
         notes: " Full day ",
         totalPrice: "3500",
-        depositPaid: "1000",
-        paymentStatus: "deposit",
+        received: 0,
+        addPayment: "1000",
       }),
     ).toEqual({
       status: "booked",
@@ -165,15 +168,50 @@ describe("one event date per enquiry (US05)", () => {
   });
 });
 
-describe("booking payments (US06)", () => {
+describe("booking payments (US06, Sprint 4 auto status)", () => {
   it.each([
     [{ totalPrice: "abc" }, "total price as a number"],
-    [{ paymentStatus: "deposit", depositPaid: "500" }, "Enter the total price first."],
-    [{ totalPrice: "1000", depositPaid: "1500" }, "cannot be more than the total price"],
-    [{ totalPrice: "1000", paymentStatus: "deposit" }, "Enter the deposit received."],
-    [{ paymentStatus: "later" }, "Choose a payment status."],
+    [{ totalPrice: "2000", addPayment: "abc" }, "payment as a number"],
+    [{ addPayment: "300" }, "Enter the total price first."],
+    [{ totalPrice: "2000", received: 300, addPayment: "2000" }, "Only RM 1,700 is left to pay."],
+    [{ totalPrice: "200", received: 300 }, "cannot be less than the RM 300 already received"],
   ])("rejects %o", (details, message) => {
     expect(() => paymentPatch(details)).toThrow(message);
+  });
+
+  it("works out the status from the money, never from a choice", () => {
+    expect(paymentPatch({ totalPrice: "2000" })).toEqual({ total_price: 2000, deposit_paid: 0, payment_status: "unpaid" });
+    expect(paymentPatch({ totalPrice: "2000", addPayment: "300" })).toEqual({
+      total_price: 2000,
+      deposit_paid: 300,
+      payment_status: "deposit",
+    });
+    expect(paymentPatch({ totalPrice: "2000", received: 300, addPayment: "700" }).deposit_paid).toBe(1000);
+    expect(paymentPatch({ totalPrice: "2000", received: 300, addPayment: "1700" })).toEqual({
+      total_price: 2000,
+      deposit_paid: 2000,
+      payment_status: "paid",
+    });
+  });
+
+  it("previews what is left before saving", () => {
+    expect(paymentPreview({ totalPrice: "2000", received: 300, addPayment: "1700" })).toMatchObject({
+      remaining: 0,
+      status: "paid",
+      error: "",
+    });
+    expect(paymentPreview({ totalPrice: "2000", received: 300, addPayment: "5000" })).toMatchObject({
+      received: 300,
+      remaining: 1700,
+      status: "deposit",
+    });
+    expect(paymentStatusFor(2000, 0)).toBe("unpaid");
+  });
+
+  it("knows the deposit for the chosen packages", () => {
+    expect(depositFor({ packages: ["Photography: Akad + Sanding (RM 2,000)"] })).toBe(300);
+    expect(depositFor({ packages: ["Photography: ThenFrame Deluxe (RM 2,800)", "Videography: Akad Nikah (RM 1,500)"] })).toBe(900);
+    expect(depositFor({ packages: [] })).toBe(300);
   });
 
   it("works out what is received and what is still owed", () => {

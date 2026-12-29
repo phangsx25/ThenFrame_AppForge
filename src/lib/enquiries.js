@@ -1,4 +1,4 @@
-import { packageChoice } from "./packages";
+import { PHOTO_PACKAGES, VIDEO_PACKAGES, packageChoice } from "./packages";
 
 // Booking enquiries (US05, US06). Guests submit through the submit_enquiry
 // database function; only the studio admin can read or update enquiries.
@@ -157,27 +157,72 @@ export function requestedDate(enquiry) {
   return `${parsed.getFullYear()}-${pad(parsed.getMonth() + 1)}-${pad(parsed.getDate())}`;
 }
 
-// Checks the payment fields typed by the admin and returns the columns to save.
-export function paymentPatch(details = {}) {
-  const status = details.paymentStatus || "unpaid";
-  if (!PAYMENT_LABELS[status]) throw new Error("Choose a payment status.");
+// The payment status follows from the money: nothing received is unpaid,
+// part of the total is "deposit paid", and the whole total is fully paid.
+export function paymentStatusFor(total, received) {
+  if (!received) return "unpaid";
+  return total !== null && received >= total ? "paid" : "deposit";
+}
+
+const roundRM = (amount) => Math.round(amount * 100) / 100;
+
+// Live view of the payment fields while the admin types (Sprint 4). Never
+// throws: problems come back in `error` so the form can show them at once.
+// details: { totalPrice, received, addPayment }. `received` is what was
+// already saved; `addPayment` is the new money being recorded now.
+export function paymentPreview(details = {}) {
+  let error = "";
   const money = (value, label) => {
     const text = String(value ?? "").trim();
     if (!text) return null;
     const amount = Number(text);
-    if (!Number.isFinite(amount) || amount < 0)
-      throw new Error(`Enter the ${label} as a number, e.g. 3500.`);
-    return Math.round(amount * 100) / 100;
+    if (!Number.isFinite(amount) || amount < 0) {
+      error ||= `Enter the ${label} as a number, e.g. 3500.`;
+      return null;
+    }
+    return roundRM(amount);
   };
   const total = money(details.totalPrice, "total price");
-  const deposit = money(details.depositPaid, "deposit") ?? 0;
-  if (status !== "unpaid" && total === null)
-    throw new Error("Enter the total price first.");
-  if (total !== null && deposit > total)
-    throw new Error("The deposit cannot be more than the total price.");
-  if (status === "deposit" && !deposit)
-    throw new Error("Enter the deposit received.");
-  return { total_price: total, deposit_paid: deposit, payment_status: status };
+  const already = roundRM(Number(details.received || 0));
+  const add = money(details.addPayment, "payment") ?? 0;
+  const received = roundRM(already + add);
+  if (!error && add > 0 && total === null) error = "Enter the total price first.";
+  if (!error && total !== null && received > total)
+    error =
+      add > 0
+        ? `Only ${formatRM(Math.max(total - already, 0))} is left to pay. Check the amount.`
+        : `The total price cannot be less than the ${formatRM(already)} already received.`;
+  const safeReceived = error ? already : received;
+  const remaining = total === null ? null : Math.max(roundRM(total - safeReceived), 0);
+  return {
+    total,
+    received: safeReceived,
+    remaining,
+    status: paymentStatusFor(total, safeReceived),
+    error,
+  };
+}
+
+// Checks the payment fields typed by the admin and returns the columns to
+// save. deposit_paid holds all money received so far, deposit and balance.
+export function paymentPatch(details = {}) {
+  const preview = paymentPreview(details);
+  if (preview.error) throw new Error(preview.error);
+  return {
+    total_price: preview.total,
+    deposit_paid: preview.received,
+    payment_status: preview.status,
+  };
+}
+
+// The deposit for the packages on an enquiry, from the studio's package list
+// (RM300 per event or service; more for some packages). RM300 when unknown.
+export function depositFor(enquiry) {
+  const labels = enquiry?.packages || [];
+  const deposit = [...PHOTO_PACKAGES, ...VIDEO_PACKAGES]
+    .filter((pkg) => labels.some((label) => String(label).includes(`: ${pkg.name} (`)))
+    .reduce((sum, pkg) => sum + pkg.deposit, 0);
+  return deposit || 300;
 }
 
 // Money received so far and still to collect for one booking.

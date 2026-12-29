@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import BookingPage from "../src/components/BookingPage";
 
 const rows = [
@@ -20,5 +20,26 @@ describe("booking page money cards (US06)", () => {
     expect(revenue).toHaveTextContent("RM 1,850");
     expect(screen.getByText("Deposits received").closest("article")).toHaveTextContent("RM 900");
     expect(screen.getByText("Balance to collect").closest("article")).toHaveTextContent("RM 4,000");
+  });
+});
+
+describe("payment dialog (Sprint 4)", () => {
+  it("shows what is left and works out the status from the amount", async () => {
+    render(<BookingPage client={client()} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Update payment" }));
+    expect(screen.getByText("Received so far").parentElement).toHaveTextContent("RM 900");
+    expect(screen.getByText("Remaining").parentElement).toHaveTextContent("RM 4,000");
+    expect(screen.queryByRole("combobox", { name: /Payment status/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Full balance RM 4,000" }));
+    expect(screen.getByText(/After saving/)).toHaveTextContent("RM 0 left");
+    expect(screen.getByText(/After saving/)).toHaveTextContent("Fully paid");
+  });
+
+  it("blocks a payment bigger than what is left", async () => {
+    render(<BookingPage client={client()} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Update payment" }));
+    fireEvent.change(screen.getByLabelText("Add a payment (RM)"), { target: { value: "5000" } });
+    expect(screen.getByRole("alert")).toHaveTextContent("Only RM 4,000 is left to pay.");
+    expect(screen.getByRole("button", { name: "Save payment" })).toBeDisabled();
   });
 });

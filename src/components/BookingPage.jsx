@@ -5,7 +5,9 @@ import {
   PAYMENT_LABELS,
   STATUS_LABELS,
   formatRM,
+  depositFor,
   listEnquiries,
+  paymentPreview,
   paymentSummary,
   requestedDate,
   sameDateBookings,
@@ -42,7 +44,7 @@ export default function BookingPage({ client }) {
   const [shootDate, setShootDate] = useState("");
   const [notes, setNotes] = useState("");
   const [driveLink, setDriveLink] = useState("");
-  const [payment, setPayment] = useState({ totalPrice: "", depositPaid: "", paymentStatus: "unpaid" });
+  const [payment, setPayment] = useState({ totalPrice: "", received: 0, addPayment: "" });
   const [busy, setBusy] = useState(false);
   const [refresh, setRefresh] = useState(0);
 
@@ -97,8 +99,8 @@ export default function BookingPage({ client }) {
     setDriveLink(enquiry.drive_link || "");
     setPayment({
       totalPrice: enquiry.total_price ?? enquiry.estimated_total ?? "",
-      depositPaid: enquiry.deposit_paid ? enquiry.deposit_paid : "",
-      paymentStatus: enquiry.payment_status || "unpaid",
+      received: paymentSummary(enquiry).received,
+      addPayment: "",
     });
     setDialog({ kind, enquiry });
   }
@@ -118,39 +120,80 @@ export default function BookingPage({ client }) {
     }
   }
 
+  // Sprint 4: the admin records money as it comes in; the status and what is
+  // left to collect are worked out from the amounts, never chosen by hand.
+  const preview = paymentPreview(payment);
+  const already = paymentPreview({ ...payment, addPayment: "" });
+  const deposit = dialog ? depositFor(dialog.enquiry) : 0;
+  const adding = String(payment.addPayment ?? "").trim() !== "";
+  const fill = (amount) => setPayment({ ...payment, addPayment: String(amount) });
   const paymentFields = (
     <>
-      <label>
-        Total price (RM)
-        <input
-          inputMode="decimal"
-          value={payment.totalPrice}
-          onChange={(e) => setPayment({ ...payment, totalPrice: e.target.value })}
-          placeholder="e.g. 3500"
-        />
-      </label>
-      <label>
-        Deposit received (RM)
-        <input
-          inputMode="decimal"
-          value={payment.depositPaid}
-          onChange={(e) => setPayment({ ...payment, depositPaid: e.target.value })}
-          placeholder="e.g. 1000"
-        />
-      </label>
-      <label>
-        Payment status
-        <select
-          value={payment.paymentStatus}
-          onChange={(e) => setPayment({ ...payment, paymentStatus: e.target.value })}
-        >
-          {Object.entries(PAYMENT_LABELS).map(([value, label]) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </select>
-      </label>
+      <div className="payment-grid">
+        <label>
+          Total price (RM)
+          <input
+            inputMode="decimal"
+            value={payment.totalPrice}
+            onChange={(e) => setPayment({ ...payment, totalPrice: e.target.value })}
+            placeholder="e.g. 2000"
+          />
+        </label>
+        <div>
+          <span className="payment-label">Received so far</span>
+          <strong className="payment-received">{formatRM(payment.received)}</strong>
+        </div>
+      </div>
+      <div className="payment-box" aria-live="polite">
+        <div>
+          <span className="payment-label">Remaining</span>
+          <strong className="payment-remaining">
+            {already.remaining === null ? "—" : formatRM(already.remaining)}
+          </strong>
+        </div>
+        <span className={`payment-chip ${already.status}`}>{PAYMENT_LABELS[already.status]}</span>
+      </div>
+      {already.remaining === 0 ? (
+        <p className="muted">Nothing left to collect.</p>
+      ) : (
+        <>
+          <label>
+            Add a payment (RM)
+            <input
+              inputMode="decimal"
+              value={payment.addPayment}
+              onChange={(e) => setPayment({ ...payment, addPayment: e.target.value })}
+              placeholder={`e.g. ${deposit}`}
+              aria-invalid={Boolean(preview.error) || undefined}
+            />
+          </label>
+          {already.remaining !== null && (
+            <div className="quick-pay">
+              {payment.received === 0 && deposit < already.remaining && (
+                <button type="button" className="button-outline small" onClick={() => fill(deposit)}>
+                  Deposit {formatRM(deposit)}
+                </button>
+              )}
+              <button type="button" className="button-outline small" onClick={() => fill(already.remaining)}>
+                Full balance {formatRM(already.remaining)}
+              </button>
+            </div>
+          )}
+        </>
+      )}
+      {preview.error ? (
+        <p className="payment-error" role="alert">
+          {preview.error}
+        </p>
+      ) : (
+        adding &&
+        preview.remaining !== null && (
+          <p className="payment-after">
+            After saving: <strong>{formatRM(preview.remaining)}</strong> left
+            <span className={`payment-chip ${preview.status}`}>{PAYMENT_LABELS[preview.status]}</span>
+          </p>
+        )
+      )}
     </>
   );
 
@@ -497,7 +540,7 @@ export default function BookingPage({ client }) {
             )}
             {paymentFields}
             <Notice error>{error}</Notice>
-            <button className="primary" disabled={busy}>
+            <button className="primary" disabled={busy || Boolean(preview.error)}>
               {busy ? "Saving…" : "Confirm booking"}
             </button>
           </form>
@@ -519,7 +562,7 @@ export default function BookingPage({ client }) {
             </p>
             {paymentFields}
             <Notice error>{error}</Notice>
-            <button className="primary" disabled={busy}>
+            <button className="primary" disabled={busy || Boolean(preview.error)}>
               {busy ? "Saving…" : "Save payment"}
             </button>
           </form>
