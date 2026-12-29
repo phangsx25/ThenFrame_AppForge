@@ -327,8 +327,9 @@ export function ContactPage({ client, auth, preselectId = null }) {
           <p>
             <em>“We’re ready to book. What’s next?”</em> Wonderful! We are
             delighted you are thinking of ThenFrame for your celebration. Share
-            a few details below and your enquiry will open in WhatsApp, ready
-            to send to the studio. We usually reply within a day.
+            a few details below and the studio will contact you on WhatsApp,
+            usually within a day. Your enquiry also opens in WhatsApp, so you
+            can send it yourself and keep a copy.
           </p>
         </section>
         <section className="tf-contact-form-wrap">
@@ -341,9 +342,15 @@ export function ContactPage({ client, auth, preselectId = null }) {
                   received.
                 </p>
               )}
+              {sent.reference && (
+                <p>
+                  The studio will contact you on WhatsApp at{" "}
+                  <strong>{form.phone.trim()}</strong>, usually within a day.
+                </p>
+              )}
               <p>
-                WhatsApp has opened with your enquiry. Just press send. If it
-                did not open, tap below.
+                WhatsApp has also opened with your enquiry. Press send if you
+                would like a copy in your chat. If it did not open, tap below.
               </p>
               <a className="tf-pill" href={sent.url} target="_blank" rel="noreferrer">
                 <Icon name="whatsapp" size={18} />

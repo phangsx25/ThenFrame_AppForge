@@ -157,6 +157,26 @@ export function requestedDate(enquiry) {
   return `${parsed.getFullYear()}-${pad(parsed.getMonth() + 1)}-${pad(parsed.getDate())}`;
 }
 
+// The studio's first WhatsApp message to a customer (Sprint 4): the studio
+// contacts every customer itself, whether or not they sent their enquiry on
+// WhatsApp, so the message repeats what they asked for.
+export function studioReplyMessage(enquiry, formatDay = (day) => day) {
+  const first = String(enquiry.name || "").trim().split(" ")[0] || "there";
+  const day = requestedDate(enquiry);
+  const lines = [
+    `Hi ${first}, thank you for your enquiry ${enquiry.reference} with ThenFrame.`,
+    "",
+    "You asked about:",
+    `- ${enquiry.event_type}${enquiry.service_type ? ` (${enquiry.service_type})` : ""}`,
+    `- Date: ${day ? formatDay(day) : enquiry.event_dates}`,
+    enquiry.venue ? `- Venue: ${enquiry.venue}` : "",
+    ...(enquiry.packages || []).map((p) => `- ${p}`),
+    enquiry.add_ons?.length ? `- Add-ons: ${enquiry.add_ons.join(", ")}` : "",
+    enquiry.estimated_total != null ? `- Estimated total: ${formatRM(enquiry.estimated_total)}` : "",
+  ].filter((line, i) => line !== "" || i === 1);
+  return lines.join("\n");
+}
+
 // The payment status follows from the money: nothing received is unpaid,
 // part of the total is "deposit paid", and the whole total is fully paid.
 export function paymentStatusFor(total, received) {

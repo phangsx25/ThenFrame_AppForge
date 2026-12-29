@@ -10,6 +10,7 @@ import {
   requestedDate,
   sameDateBookings,
   statusChange,
+  studioReplyMessage,
   submitEnquiry,
   updateEnquiry,
 } from "../src/lib/enquiries";
@@ -237,5 +238,35 @@ describe("listBookedDates", () => {
     expect(await listBookedDates(failing)).toEqual([]);
     const throwing = { rpc: vi.fn().mockRejectedValue(new Error("offline")) };
     expect(await listBookedDates(throwing)).toEqual([]);
+  });
+});
+
+describe("studio's first WhatsApp message (Sprint 4)", () => {
+  it("repeats what the customer asked for", () => {
+    const text = studioReplyMessage({
+      name: "Aina Rahman",
+      reference: "TF-0012",
+      event_type: "Wedding",
+      service_type: "Photography",
+      event_dates: "2027-03-12",
+      venue: "Johor Bahru",
+      packages: ["Photography: Akad + Sanding (RM 2,000)"],
+      add_ons: ["Album (RM 500)"],
+      estimated_total: 2500,
+    });
+    expect(text).toContain("Hi Aina, thank you for your enquiry TF-0012 with ThenFrame.");
+    expect(text).toContain("- Wedding (Photography)");
+    expect(text).toContain("- Date: 2027-03-12");
+    expect(text).toContain("- Photography: Akad + Sanding (RM 2,000)");
+    expect(text).toContain("- Add-ons: Album (RM 500)");
+    expect(text).toContain("- Estimated total: RM 2,500");
+  });
+
+  it("leaves out what the customer did not give", () => {
+    const text = studioReplyMessage({ name: "", reference: "TF-0013", event_type: "Engagement", event_dates: "Sometime in May", packages: [] });
+    expect(text).toContain("Hi there");
+    expect(text).toContain("- Date: Sometime in May");
+    expect(text).not.toContain("Estimated total");
+    expect(text).not.toContain("Venue");
   });
 });

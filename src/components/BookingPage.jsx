@@ -11,6 +11,7 @@ import {
   paymentSummary,
   requestedDate,
   sameDateBookings,
+  studioReplyMessage,
   updateEnquiry,
   updatePayment,
 } from "../lib/enquiries";
@@ -221,7 +222,7 @@ export default function BookingPage({ client }) {
   function replyLink(e) {
     return customerWhatsappLink(
       e.phone,
-      `Hi ${firstName(e.name)}, thank you for your enquiry ${e.reference} with ThenFrame.`,
+      studioReplyMessage(e, formatDate),
     );
   }
 
