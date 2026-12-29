@@ -6,18 +6,22 @@ import {
   STATUS_LABELS,
   formatRM,
   depositFor,
+  expirePendingEnquiries,
   listEnquiries,
+  pendingHoursLeft,
   paymentPreview,
   paymentSummary,
   requestedDate,
   sameDateBookings,
+  sameNumberEnquiries,
   updateEnquiry,
   updatePayment,
 } from "../lib/enquiries";
 import { albumLink, customerWhatsappLink } from "../lib/site";
 import { createFeedbackLink, feedbackLink, feedbackMessage, feedbackState } from "../lib/reviews";
 
-const FILTERS = ["all", "new", "booked", "completed", "declined"];
+// "all" leaves out enquiries still waiting for WhatsApp: they have a tab of their own.
+const FILTERS = ["all", "pending", "new", "booked", "completed", "declined"];
 
 function formatDate(value) {
   if (!value) return "—";
@@ -50,7 +54,8 @@ export default function BookingPage({ client }) {
 
   useEffect(() => {
     let alive = true;
-    Promise.all([listEnquiries(client), listCollections(client, true)])
+    expirePendingEnquiries(client)
+      .then(() => Promise.all([listEnquiries(client), listCollections(client, true)]))
       .then(([rows, collections]) => {
         if (!alive) return;
         setEnquiries(rows);
@@ -68,10 +73,11 @@ export default function BookingPage({ client }) {
     monthStart.setDate(1);
     monthStart.setHours(0, 0, 0, 0);
     return {
+      pending: enquiries.filter((e) => e.status === "pending").length,
       new: enquiries.filter((e) => e.status === "new").length,
       booked: enquiries.filter((e) => e.status === "booked").length,
       completed: enquiries.filter((e) => e.status === "completed").length,
-      month: enquiries.filter((e) => new Date(e.created_at) >= monthStart).length,
+      month: enquiries.filter((e) => e.status !== "pending" && new Date(e.created_at) >= monthStart).length,
       // Revenue is money earned: completed shoots, which are always paid in full.
       revenue: enquiries
         .filter((e) => e.status === "completed")
@@ -85,7 +91,8 @@ export default function BookingPage({ client }) {
     };
   }, [enquiries]);
 
-  const shown = filter === "all" ? enquiries : enquiries.filter((e) => e.status === filter);
+  const shown =
+    filter === "all" ? enquiries.filter((e) => e.status !== "pending") : enquiries.filter((e) => e.status === filter);
   const clash = dialog?.kind === "book" ? sameDateBookings(enquiries, dialog.enquiry, shootDate) : [];
   // The customer chooses one date; older enquiries without a readable date
   // let the admin type it in.
@@ -342,9 +349,17 @@ export default function BookingPage({ client }) {
               onClick={() => setFilter(f)}
             >
               {f === "all" ? "All" : STATUS_LABELS[f]}
+              {f === "pending" && counts.pending > 0 && ` (${counts.pending})`}
             </button>
           ))}
         </div>
+        {filter === "pending" && (
+          <p className="pending-help">
+            These visitors filled in the form but have not confirmed that they pressed Send in
+            WhatsApp. When their message arrives (it shows the TF reference), click
+            <strong> Received on WhatsApp</strong>. Unconfirmed enquiries are removed after 48 hours.
+          </p>
+        )}
         <Notice>{message}</Notice>
         {!dialog && <Notice error>{error}</Notice>}
         {loading ? (
@@ -375,6 +390,11 @@ export default function BookingPage({ client }) {
                       <small>
                         {e.reference} · {e.phone}
                       </small>
+                      {sameNumberEnquiries(enquiries, e).length > 0 && (
+                        <small className="enquiry-clash">
+                          Same number as {sameNumberEnquiries(enquiries, e).map((x) => x.reference).join(", ")}
+                        </small>
+                      )}
                       <small>{e.email}</small>
                       {e.message && <small className="enquiry-message">“{e.message}”</small>}
                     </td>
@@ -411,6 +431,10 @@ export default function BookingPage({ client }) {
                       <span className={`pill enquiry-status ${e.status}`}>
                         {STATUS_LABELS[e.status]}
                       </span>
+                      {e.status === "pending" && (
+                        <small className="enquiry-pending">Removed in {pendingHoursLeft(e)}h unless received</small>
+                      )}
+                      {e.status === "new" && e.customer_confirmed_at && <small>Customer confirmed it was sent</small>}
                       {e.shoot_date && <small>Shoot: {formatDate(e.shoot_date)}</small>}
                       {e.booking_notes && <small>{e.booking_notes}</small>}
                       {["booked", "completed"].includes(e.status) && (
@@ -427,6 +451,11 @@ export default function BookingPage({ client }) {
                         <Icon name="whatsapp" size={14} />
                         Reply on WhatsApp
                       </a>
+                      {e.status === "pending" && (
+                        <button className="small" disabled={busy} onClick={() => change(e, "new")}>
+                          Received on WhatsApp
+                        </button>
+                      )}
                       {e.status === "new" && (
                         <>
                           <button className="small" disabled={busy} onClick={() => open("book", e)}>

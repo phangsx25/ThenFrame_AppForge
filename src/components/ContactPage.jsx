@@ -18,6 +18,7 @@ import {
   DATE_TAKEN_MESSAGE,
   enquiryValues,
   listBookedDates,
+  confirmEnquirySent,
   submitEnquiry,
 } from "../lib/enquiries";
 import { ADD_ONS, formatPrice, packageChoice, packageGroups, serviceFor } from "../lib/packages";
@@ -213,7 +214,9 @@ function PackagePicker({ form, setForm, addOns, setAddOns }) {
 }
 
 // Booking enquiry (US05): the enquiry is saved first so the studio has a
-// record, then the visitor sends it to the studio on WhatsApp.
+// record, then the visitor sends it to the studio on WhatsApp. Sprint 4: it
+// waits as "Waiting for WhatsApp" until the visitor taps "I've sent it", or
+// the studio marks it received; unconfirmed ones are removed after 48 hours.
 export function ContactPage({ client, auth, preselectId = null }) {
   const [form, setForm] = useState(EMPTY);
   // Coming from the Saved albums page ("#/contact/saved"): tick them all.
@@ -222,7 +225,9 @@ export function ContactPage({ client, auth, preselectId = null }) {
   );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [sent, setSent] = useState(null); // { reference, url }
+  const [sent, setSent] = useState(null); // { reference, url, phone, confirmed }
+  const [confirming, setConfirming] = useState(false);
+  const [confirmError, setConfirmError] = useState("");
   const saved = useSavedAlbums();
   const [addOns, setAddOns] = useState([]);
   const [bookedDates, setBookedDates] = useState([]);
@@ -292,7 +297,7 @@ export function ContactPage({ client, auth, preselectId = null }) {
     try {
       const reference = client ? await submitEnquiry(client, record, chosen, addOns) : "";
       const url = whatsappLink(enquiryMessage(details, reference, albums, choice));
-      setSent({ reference, url });
+      setSent({ reference, url, phone: record.phone, confirmed: false });
       go(url);
     } catch (e) {
       tab?.close();
@@ -308,6 +313,19 @@ export function ContactPage({ client, auth, preselectId = null }) {
       setSent({ reference: "", url: whatsappLink(enquiryMessage(details, "", albums, choice)) });
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function confirmSent() {
+    setConfirming(true);
+    setConfirmError("");
+    try {
+      await confirmEnquirySent(client, sent.reference, sent.phone);
+      setSent({ ...sent, confirmed: true });
+    } catch (e) {
+      setConfirmError(e.message || "Something went wrong. Please message the studio on WhatsApp.");
+    } finally {
+      setConfirming(false);
     }
   }
 
@@ -335,20 +353,48 @@ export function ContactPage({ client, auth, preselectId = null }) {
           {sent && !error ? (
             <div className="tf-contact-form enquiry-sent" role="status">
               <h2>Thank you, {form.name.trim().split(" ")[0] || "friend"}!</h2>
-              {sent.reference && (
-                <p>
-                  Your enquiry <strong>{sent.reference}</strong> has been
-                  received.
-                </p>
+              {sent.confirmed ? (
+                <>
+                  <p>
+                    Your enquiry <strong>{sent.reference}</strong> is with the studio.
+                    We usually reply on WhatsApp within a day.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p>
+                    WhatsApp has opened with your enquiry
+                    {sent.reference && (
+                      <>
+                        {" "}
+                        <strong>{sent.reference}</strong>
+                      </>
+                    )}
+                    . <strong>It only reaches the studio once you press Send in WhatsApp.</strong>
+                  </p>
+                  {sent.reference && (
+                    <button
+                      type="button"
+                      className="tf-pill"
+                      disabled={confirming}
+                      onClick={confirmSent}
+                    >
+                      {confirming ? "Saving…" : "I’ve sent it on WhatsApp"}
+                    </button>
+                  )}
+                  {confirmError && <p role="alert">{confirmError}</p>}
+                  <a className="tf-pill tf-pill-outline" href={sent.url} target="_blank" rel="noreferrer">
+                    <Icon name="whatsapp" size={18} />
+                    Open WhatsApp again
+                  </a>
+                  {sent.reference && (
+                    <p className="muted">
+                      If it is not sent within 48 hours, this enquiry is removed and your
+                      details are deleted.
+                    </p>
+                  )}
+                </>
               )}
-              <p>
-                WhatsApp has opened with your enquiry. Just press send. If it
-                did not open, tap below.
-              </p>
-              <a className="tf-pill" href={sent.url} target="_blank" rel="noreferrer">
-                <Icon name="whatsapp" size={18} />
-                Open WhatsApp
-              </a>
             </div>
           ) : (
             <form className="tf-contact-form" onSubmit={submit} noValidate>

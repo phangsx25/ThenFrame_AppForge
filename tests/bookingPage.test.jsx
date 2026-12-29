@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import BookingPage from "../src/components/BookingPage";
 
 const rows = [
+  { id: "0", reference: "TF-0009", name: "P", phone: "012-345 6789", status: "pending", event_dates: "2027-04-01", packages: [], add_ons: [], reference_albums: [], payment_status: "unpaid", deposit_paid: 0, created_at: new Date().toISOString() },
   { id: "1", reference: "TF-0001", name: "A", status: "new", event_dates: "2027-03-13", packages: [], add_ons: [], reference_albums: [], payment_status: "unpaid", deposit_paid: 0, created_at: "2026-12-09T00:00:00Z" },
   { id: "2", reference: "TF-0002", name: "B", status: "booked", shoot_date: "2027-02-20", packages: [], add_ons: [], reference_albums: [], total_price: 4900, deposit_paid: 900, payment_status: "deposit", created_at: "2026-12-01T00:00:00Z" },
   { id: "3", reference: "TF-0003", name: "C", status: "completed", shoot_date: "2026-11-28", packages: [], add_ons: [], reference_albums: [], total_price: 1850, deposit_paid: 1850, payment_status: "paid", drive_link: "https://drive.google.com/x", delivered_at: "2026-12-08T00:00:00Z", created_at: "2026-11-10T00:00:00Z" },
@@ -41,5 +42,17 @@ describe("payment dialog (Sprint 4)", () => {
     fireEvent.change(screen.getByLabelText("Add a payment (RM)"), { target: { value: "5000" } });
     expect(screen.getByRole("alert")).toHaveTextContent("Only RM 4,000 is left to pay.");
     expect(screen.getByRole("button", { name: "Save payment" })).toBeDisabled();
+  });
+});
+
+describe("waiting for WhatsApp tab (Sprint 4)", () => {
+  it("keeps unconfirmed enquiries out of All and New", async () => {
+    render(<BookingPage client={client()} />);
+    await screen.findByText("Total revenue");
+    expect(screen.queryByText("TF-0009", { exact: false })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Waiting for WhatsApp/ }));
+    expect(screen.getByText("TF-0009", { exact: false })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Received on WhatsApp" })).toBeInTheDocument();
+    expect(screen.getByText(/Removed in 4[78]h unless received/)).toBeInTheDocument();
   });
 });
