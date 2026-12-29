@@ -3712,7 +3712,6 @@ main [id] {
 .enquiry-status.booked { background: #dbeafe; color: #1e3a8a; }
 .enquiry-status.completed { background: #dcfce7; color: #14532d; }
 .enquiry-status.declined { background: #eee; color: #555; }
-.enquiry-status.pending { background: #fbeee0; color: #8a4b0f; }
 .enquiry-actions {
   display: grid;
   gap: 0.4rem;
@@ -5332,28 +5331,4 @@ td.enquiry-actions {
   .payment-grid {
     grid-template-columns: 1fr;
   }
-}
-
-/* Sprint 4: "I've sent it on WhatsApp" screen and Waiting for WhatsApp tab. */
-button.tf-pill {
-  border: 0;
-  cursor: pointer;
-}
-.tf-pill.tf-pill-outline {
-  background: transparent;
-  color: var(--wine-dark);
-  border: 1px solid var(--wine-dark);
-  gap: 0.5rem;
-}
-.tf-pill.tf-pill-outline:hover {
-  background: var(--rose);
-}
-.pending-help {
-  margin: 0 0 1rem;
-  padding: 0.8rem 1rem;
-  background: var(--white);
-  border-radius: 10px;
-}
-.enquiry-table td small.enquiry-pending {
-  color: #8a4b0f;
 }

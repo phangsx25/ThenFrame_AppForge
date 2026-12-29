@@ -2,11 +2,8 @@ import { PHOTO_PACKAGES, VIDEO_PACKAGES, packageChoice } from "./packages";
 
 // Booking enquiries (US05, US06). Guests submit through the submit_enquiry
 // database function; only the studio admin can read or update enquiries.
-// Sprint 4: an enquiry starts as "pending" (Waiting for WhatsApp) until the
-// visitor confirms they sent it on WhatsApp, or the admin marks it received.
-export const ENQUIRY_STATUSES = ["pending", "new", "booked", "completed", "declined"];
+export const ENQUIRY_STATUSES = ["new", "booked", "completed", "declined"];
 export const STATUS_LABELS = {
-  pending: "Waiting for WhatsApp",
   new: "New",
   booked: "Booked",
   completed: "Completed",
@@ -96,51 +93,6 @@ export async function listBookedDates(client) {
 export const DATE_TAKEN_MESSAGE =
   "This date is already booked. Please choose another date.";
 
-// Pending enquiries nobody confirmed are removed after this long (the
-// database does the removing; the admin page shows the time left).
-export const PENDING_HOURS = 48;
-
-// Hours left before a pending enquiry is removed, rounded up; 0 when due.
-export function pendingHoursLeft(enquiry, now = new Date()) {
-  const due = new Date(enquiry.created_at).getTime() + PENDING_HOURS * 3600 * 1000;
-  return Math.max(Math.ceil((due - now.getTime()) / 3600000), 0);
-}
-
-// One format for phone numbers, as in the database's phone_key():
-// digits only, and a Malaysian 0xx number written as 60xx.
-export function phoneKey(phone) {
-  const digits = String(phone || "").replace(/[^0-9]/g, "");
-  return digits.startsWith("0") ? `6${digits}` : digits;
-}
-
-// Other enquiries from the same phone number, e.g. a couple asking again.
-export function sameNumberEnquiries(enquiries, enquiry) {
-  const key = enquiry.phone_key || phoneKey(enquiry.phone);
-  if (!key) return [];
-  return enquiries.filter((e) => e.id !== enquiry.id && (e.phone_key || phoneKey(e.phone)) === key);
-}
-
-// The visitor taps "I've sent it on WhatsApp": the enquiry becomes New.
-export async function confirmEnquirySent(client, reference, phone) {
-  const { data, error } = await client.rpc("confirm_enquiry_sent", {
-    p_reference: reference,
-    p_phone: phone,
-  });
-  if (error) throw error;
-  if (!data) throw new Error("We could not find this enquiry. Please message the studio on WhatsApp.");
-  return true;
-}
-
-// Removes pending enquiries older than PENDING_HOURS before the admin list
-// loads. If it fails the list still loads; the next enquiry also clears them.
-export async function expirePendingEnquiries(client) {
-  try {
-    await client.rpc("expire_pending_enquiries");
-  } catch {
-    // ignore
-  }
-}
-
 export async function listEnquiries(client) {
   return required(
     await client
@@ -150,10 +102,9 @@ export async function listEnquiries(client) {
   );
 }
 
-// Moves an enquiry along pending -> new -> booked -> completed (or new -> declined).
+// Moves an enquiry along new -> booked -> completed (or new -> declined).
 export function statusChange(enquiry, next, details = {}) {
   const allowed = {
-    pending: ["new"],
     new: ["booked", "declined"],
     booked: ["completed", "new"],
     declined: ["new"],

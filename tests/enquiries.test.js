@@ -2,11 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   enquiryValues,
   listBookedDates,
-  confirmEnquirySent,
   depositFor,
-  pendingHoursLeft,
-  phoneKey,
-  sameNumberEnquiries,
   paymentPatch,
   paymentPreview,
   paymentStatusFor,
@@ -241,43 +237,5 @@ describe("listBookedDates", () => {
     expect(await listBookedDates(failing)).toEqual([]);
     const throwing = { rpc: vi.fn().mockRejectedValue(new Error("offline")) };
     expect(await listBookedDates(throwing)).toEqual([]);
-  });
-});
-
-describe("waiting for WhatsApp (Sprint 4 defect fix)", () => {
-  it("compares phone numbers in one format", () => {
-    expect(phoneKey("012-345 6789")).toBe("60123456789");
-    expect(phoneKey("+60 12-345 6789")).toBe("60123456789");
-    expect(phoneKey("60123456789")).toBe("60123456789");
-  });
-
-  it("finds other enquiries from the same number", () => {
-    const list = [
-      { id: "a", reference: "TF-0001", phone: "012-345 6789" },
-      { id: "b", reference: "TF-0002", phone: "+60123456789" },
-      { id: "c", reference: "TF-0003", phone: "0198887777" },
-    ];
-    expect(sameNumberEnquiries(list, list[0]).map((e) => e.reference)).toEqual(["TF-0002"]);
-    expect(sameNumberEnquiries(list, list[2])).toEqual([]);
-  });
-
-  it("counts down the 48 hours before an unconfirmed enquiry is removed", () => {
-    const sent = { created_at: "2026-12-30T00:00:00Z" };
-    expect(pendingHoursLeft(sent, new Date("2026-12-30T00:30:00Z"))).toBe(48);
-    expect(pendingHoursLeft(sent, new Date("2026-12-31T23:00:00Z"))).toBe(1);
-    expect(pendingHoursLeft(sent, new Date("2027-01-02T00:00:00Z"))).toBe(0);
-  });
-
-  it("lets only the studio move a waiting enquiry to New", () => {
-    expect(statusChange({ status: "pending" }, "new")).toEqual({ status: "new", shoot_date: null });
-    expect(() => statusChange({ status: "pending" }, "booked", { shootDate: "2027-03-12" })).toThrow();
-  });
-
-  it("confirms with the reference and the same phone number", async () => {
-    const client = { rpc: vi.fn().mockResolvedValue({ data: true, error: null }) };
-    await confirmEnquirySent(client, "TF-0012", "012-345 6789");
-    expect(client.rpc).toHaveBeenCalledWith("confirm_enquiry_sent", { p_reference: "TF-0012", p_phone: "012-345 6789" });
-    client.rpc.mockResolvedValue({ data: false, error: null });
-    await expect(confirmEnquirySent(client, "TF-0012", "0111")).rejects.toThrow("could not find this enquiry");
   });
 });
