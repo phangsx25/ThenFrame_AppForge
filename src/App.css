@@ -5670,3 +5670,27 @@ button.tf-pill {
   justify-content: center;
   margin: 32px 0 8px;
 }
+
+/* Saved page: Share my list sits top right, beside the intro */
+.tf-saved-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 40px;
+}
+.tf-saved-head .tf-saved-intro {
+  margin-bottom: 0;
+}
+.tf-saved-head .tf-share {
+  flex-shrink: 0;
+  justify-content: flex-end;
+}
+@media (max-width: 640px) {
+  .tf-saved-head {
+    flex-direction: column;
+  }
+  .tf-saved-head .tf-share {
+    justify-content: flex-start;
+  }
+}

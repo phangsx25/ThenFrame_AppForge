@@ -15,10 +15,20 @@ export default function SavedPage({ client, auth }) {
       <main id="main-content" className="tf-saved page-width">
         <span className="tf-eyebrow">Your shortlist</span>
         <h1>Saved albums</h1>
-        <p className="tf-saved-intro">
-          The styles you love, kept on this device. Book your date with them
-          and the studio will see exactly what you have in mind.
-        </p>
+        <div className="tf-saved-head">
+          <p className="tf-saved-intro">
+            The styles you love, kept on this device. Book your date with them
+            and the studio will see exactly what you have in mind.
+          </p>
+          {!loading && albums.length > 0 && (
+            <ShareButton
+              label="Share my list"
+              title="Our ThenFrame favourites"
+              text="The ThenFrame albums we love:"
+              url={() => sharedListLink(albums.map((a) => a.id))}
+            />
+          )}
+        </div>
         {loading ? (
           <p role="status">Gathering your saved albums…</p>
         ) : !albums.length ? (
@@ -56,12 +66,6 @@ export default function SavedPage({ client, auth }) {
               <a className="tf-pill" href="#/contact/saved">
                 Book your date with these
               </a>
-              <ShareButton
-                label="Share my list"
-                title="Our ThenFrame favourites"
-                text="The ThenFrame albums we love:"
-                url={() => sharedListLink(albums.map((a) => a.id))}
-              />
             </div>
           </>
         )}
