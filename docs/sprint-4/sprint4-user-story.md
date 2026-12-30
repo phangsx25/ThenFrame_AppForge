@@ -52,9 +52,9 @@ WhatsApp Booking Messages, Language Toggle, Smoother Enquiry, Album Sharing and 
 
 | Task | Role | Owner | Evidence |
 | --- | --- | --- | --- |
-| Confirmation and reminder messages with calendar link | Backend | phangsx25 | Unit tests |
-| Stage tabs and Send WhatsApp menu on the Booking page | Frontend | phangsx25 | Screenshots |
-| Change date calendar, price note and sent dates (migration) | Backend | phangsx25 | Migration in repo; unit tests |
+| Confirmation and reminder messages with calendar link | Backend | Phang | Unit tests |
+| Stage tabs and Send WhatsApp menu on the Booking page | Frontend | Phang | Screenshots |
+| Change date calendar, price note and sent dates (migration) | Backend | Phang | Migration in repo; unit tests |
 | Testing | Qa | Awwab | Test report results |
 
 ## US14 — English / BM language toggle
@@ -127,8 +127,8 @@ WhatsApp Booking Messages, Language Toggle, Smoother Enquiry, Album Sharing and 
 
 | Task | Role | Owner | Evidence |
 | --- | --- | --- | --- |
-| Draft save, restore and 30-day expiry | Frontend | phangsx25 | Unit tests |
-| Continue-or-start-new prompt and next-steps list | Frontend | phangsx25 | Screenshots |
+| Draft save, restore and 30-day expiry | Frontend | Phang | Unit tests |
+| Continue-or-start-new prompt and next-steps list | Frontend | Phang | Screenshots |
 | Testing | Qa | Awwab | Test report results |
 
 ## US16 — Share albums with family
@@ -204,7 +204,7 @@ WhatsApp Booking Messages, Language Toggle, Smoother Enquiry, Album Sharing and 
 | Task | Role | Owner | Evidence |
 | --- | --- | --- | --- |
 | Report queries by month | Backend | Naqyuddin | Unit tests |
-| Admin-only access (security rules) | Backend | phangsx25 | Access checks |
+| Admin-only access (security rules) | Backend | Phang | Access checks |
 | Reports page, cards and tables | Frontend | Munif | Screenshots |
 | Print style and CSV export | Frontend | Ezz | Printed PDF and CSV file |
 | Testing | Qa | Awwab | Test report results |
@@ -215,7 +215,7 @@ WhatsApp Booking Messages, Language Toggle, Smoother Enquiry, Album Sharing and 
 
 The admin enters the agreed total and each payment received. The Booking page works out what is left to pay and sets the payment status (Unpaid, Deposit paid, Fully paid) by itself, with quick buttons for the deposit and the full balance and a preview of the result before saving.
 
-**Owner:** phangsx25 · **Status:** built on the `sprint-4` branch on 30 December 2026 (commit `6067854`, unit tests).
+**Owner:** Phang · **Status:** built on the `sprint-4` branch on 30 December 2026 (commit `6067854`, unit tests).
 
 ## Other changes in Sprint 4
 
