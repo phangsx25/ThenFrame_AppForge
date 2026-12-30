@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { t } from "./lib/i18n";
 import { initialAuthCallback, supabase } from "./lib/supabase";
 import { readAuthCallback } from "./lib/authCallback";
-import { useLang } from "./lib/i18n";
+import { setEnglishOnly, useLang } from "./lib/i18n";
 import { useAuth } from "./hooks/useAuth";
 import AuthPage from "./components/AuthPage";
 import PasswordPage from "./components/PasswordPage";
@@ -81,6 +81,8 @@ export default function App({ client = supabase }) {
     const target = window.location.hash.split("#")[2];
     if (target) document.getElementById(target)?.scrollIntoView();
   }, [route]);
+  // Admin pages are English only; the EN / BM switch is for the public site.
+  setEnglishOnly(!isPublicRoute(route));
   let page;
   if (
     ["/admin", "/account", "/admin/heritage", "/admin/reviews", "/admin/reports", "/booking"].includes(route)

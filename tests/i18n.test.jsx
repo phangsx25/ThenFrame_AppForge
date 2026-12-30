@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { getLang, setLang, t } from "../src/lib/i18n";
+import { getLang, setEnglishOnly, setLang, t } from "../src/lib/i18n";
 import { MS } from "../src/lib/i18n-ms";
 import { enquiryMessage } from "../src/lib/site";
 import { Header } from "../src/components/Layout";
@@ -75,6 +75,15 @@ describe("English / BM language toggle (US14)", () => {
     act(() => setLang("ms"));
     expect(t("A sentence nobody has translated yet.")).toBe("A sentence nobody has translated yet.");
     expect(t("Saved albums ({count})", { count: 3 })).toBe("Album disimpan (3)");
+  });
+
+  it("keeps the admin pages in English even when BM was chosen", () => {
+    act(() => setLang("ms"));
+    setEnglishOnly(true);
+    expect(t("Back to website")).toBe("Back to website");
+    expect(t("Reviews")).toBe("Reviews");
+    setEnglishOnly(false);
+    expect(t("Reviews")).toBe("Ulasan");
   });
 
   it("has no empty translations", () => {

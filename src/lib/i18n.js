@@ -55,9 +55,16 @@ export function useLang() {
   return useSyncExternalStore(subscribe, getLang, () => "en");
 }
 
+// The studio's admin pages stay in English whatever the visitor chose on the
+// public website (US14 scope: public pages only).
+let englishOnly = false;
+export function setEnglishOnly(on) {
+  englishOnly = Boolean(on);
+}
+
 // Translate one English text. `{name}` placeholders are filled from `vars`.
 export function t(text, vars, lang = current) {
-  const out = (lang === "ms" && MS[text]) || text;
+  const out = (!englishOnly && lang === "ms" && MS[text]) || text;
   return vars ? out.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m)) : out;
 }
 
