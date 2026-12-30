@@ -183,7 +183,7 @@ function HeroSlider() {
           index={index}
           count={HERO_SLIDES.length}
           onStep={step}
-          label={t("slide")}
+          label="slide"
         />
       </div>
     </section>
@@ -215,7 +215,7 @@ function PackagesCarousel() {
           index={index}
           count={PACKAGES.length}
           onStep={step}
-          label={t("package")}
+          label="package"
         />
         <a className="tf-pill" href="#/contact">{t("Ready to connect")}</a>
         <a className="tf-text-link" href="#/packages">{t("See all packages")}</a>

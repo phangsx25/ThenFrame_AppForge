@@ -61,7 +61,7 @@ export function HeritagePage({ client, auth }) {
               aria-pressed={tab === name}
               onClick={() => setTab(name)}
             >
-              {name}
+              {name === "All" ? t("All") : name}
             </button>
           ))}
         </nav>

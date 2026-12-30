@@ -364,4 +364,12 @@ export const MS = {
   "This date is already booked. Please choose another date.": "Tarikh ini sudah ditempah. Sila pilih tarikh lain.",
   "Saved {n} time": "Disimpan {n} kali",
   "Saved {n} times": "Disimpan {n} kali",
+  "Instagram post {n} on {handle}": "Hantaran Instagram {n} di {handle}",
+  "All": "Semua",
+  "Thank you, you've already left a review.": "Terima kasih, anda sudah meninggalkan ulasan.",
+  "Each feedback link can be used once.": "Setiap pautan maklum balas hanya boleh digunakan sekali.",
+  "This feedback link has expired.": "Pautan maklum balas ini telah tamat tempoh.",
+  "Links work for 30 days. Please contact the studio on WhatsApp for a new one.": "Pautan sah selama 30 hari. Sila hubungi studio di WhatsApp untuk pautan baharu.",
+  "This feedback link isn't valid.": "Pautan maklum balas ini tidak sah.",
+  "Please use the personal link the studio sent you on WhatsApp.": "Sila gunakan pautan peribadi yang dihantar oleh studio kepada anda di WhatsApp.",
 };

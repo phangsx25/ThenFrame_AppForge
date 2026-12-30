@@ -177,8 +177,8 @@ export function ReviewFormPage({ client, auth, token }) {
           </div>
         ) : LINK_MESSAGES[link] && !sent ? (
           <div className="tf-review-form tf-review-thanks" role="status">
-            <h1>{LINK_MESSAGES[link][0]}</h1>
-            <p>{LINK_MESSAGES[link][1]}</p>
+            <h1>{t(LINK_MESSAGES[link][0])}</h1>
+            <p>{t(LINK_MESSAGES[link][1])}</p>
             <a className="tf-pill" href="#/reviews">{t("Read reviews")}</a>
           </div>
         ) : sent ? (

@@ -4,6 +4,7 @@ import { getLang, setLang, t } from "../src/lib/i18n";
 import { MS } from "../src/lib/i18n-ms";
 import { enquiryMessage } from "../src/lib/site";
 import { Header } from "../src/components/Layout";
+import { Footer } from "../src/components/UI";
 import { PackagesPage } from "../src/components/PublicPages";
 
 vi.mock("../src/lib/motion", () => ({ useScrollReveal: () => {}, useHorizontalGallery: () => {} }));
@@ -33,6 +34,16 @@ describe("English / BM language toggle (US14)", () => {
     expect(screen.getByRole("link", { name: "Tempah tarikh anda" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "English" }));
     expect(screen.getByRole("link", { name: "Home" })).toBeInTheDocument();
+  });
+
+  it("translates the footer menu too (AC01)", () => {
+    act(() => setLang("ms"));
+    render(<Footer />);
+    const footer = screen.getByRole("navigation", { name: "Navigasi bawah" });
+    expect(footer).toHaveTextContent("Laman utama");
+    expect(footer).toHaveTextContent("Album disimpan");
+    expect(footer).toHaveTextContent("Kisah kami");
+    expect(footer).not.toHaveTextContent("Home");
   });
 
   it("translates the packages and terms on the Packages page (AC01)", () => {

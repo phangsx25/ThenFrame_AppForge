@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { t } from "../lib/i18n";
+import { t, useLang } from "../lib/i18n";
 import { shareLink } from "../lib/share";
 import {
   INSTAGRAM_HANDLE,
@@ -238,6 +238,7 @@ export function PhotoSlot({ image, label, alt = "", tone = 0, className = "" }) 
 }
 
 export function Footer() {
+  useLang();
   return (
     <>
       <section className="tf-instagram" aria-labelledby="instagram-title">
@@ -259,7 +260,7 @@ export function Footer() {
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`Instagram post ${n} on ${INSTAGRAM_HANDLE}`}
+                aria-label={t("Instagram post {n} on {handle}", { n, handle: INSTAGRAM_HANDLE })}
               >
                 <PhotoSlot label={`[Instagram 0${n}]`} tone={n} />
               </a>
@@ -280,7 +281,7 @@ export function Footer() {
         <nav aria-label={t("Footer navigation")}>
           {SITE_LINKS.map(([label, href]) => (
             <a key={href} href={href}>
-              {label}
+              {t(label)}
             </a>
           ))}
         </nav>
