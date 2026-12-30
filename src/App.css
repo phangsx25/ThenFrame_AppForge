@@ -5663,3 +5663,10 @@ button.tf-pill {
   color: var(--muted);
   font-size: 13px;
 }
+
+/* Book button sits under the album's photos */
+.tf-album-book {
+  display: flex;
+  justify-content: center;
+  margin: 32px 0 8px;
+}

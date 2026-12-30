@@ -652,11 +652,6 @@ function PublicCollection({
             />
           )}
           {detail && (
-            <a className="tf-pill" href={`#/contact/${collection.id}`}>
-              I like this style · Book your date
-            </a>
-          )}
-          {detail && (
             <button
               className="button-outline small"
               onClick={() => {
@@ -706,6 +701,11 @@ function PublicCollection({
                   <figcaption>{photo.caption}</figcaption>
                 </figure>
               ))}
+            </div>
+            <div className="tf-album-book">
+              <a className="tf-pill" href={`#/contact/${collection.id}`}>
+                I like this style · Book your date
+              </a>
             </div>
           </>
         )
