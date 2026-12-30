@@ -133,16 +133,15 @@ export function Workspace({
         <p className="eyebrow">STUDIO MANAGEMENT</p>
         <nav aria-label="Studio navigation">
           {[
-            ["Overview", "grid", null],
-            ["Booking", "grid", "#/booking"],
-            ["Portfolio", "photo", null],
-            ["Heritage", "photo", "#/admin/heritage"],
-            ["Reviews", "chat", "#/admin/reviews"],
-            ["Reports", "grid", "#/admin/reports"],
-          ].map(([label, icon, href]) =>
+            ["Overview", null],
+            ["Booking", "#/booking"],
+            ["Portfolio", null],
+            ["Heritage", "#/admin/heritage"],
+            ["Reviews", "#/admin/reviews"],
+            ["Reports", "#/admin/reports"],
+          ].map(([label, href]) =>
             href ? (
               <a key={label} className={active === label ? "active" : ""} href={href}>
-                <Icon name={icon} size={18} />
                 {label}
               </a>
             ) : (
@@ -151,7 +150,6 @@ export function Workspace({
                 className={active === label ? "active" : ""}
                 onClick={() => onSection(label)}
               >
-                <Icon name={icon} size={18} />
                 {label}
               </button>
             ),
