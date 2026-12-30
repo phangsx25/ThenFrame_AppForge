@@ -15,6 +15,7 @@ import BookingPage from "./components/BookingPage";
 import SavedPage from "./components/SavedPage";
 import { ReviewFormPage, ReviewsPage } from "./components/ReviewsPage";
 import ReviewsAdminPage from "./components/ReviewsAdminPage";
+import ReportsPage from "./components/ReportsPage";
 import ChatAssistant from "./components/ChatAssistant";
 import { Header, Workspace } from "./components/Layout";
 import { Notice } from "./components/UI";
@@ -78,7 +79,7 @@ export default function App({ client = supabase }) {
   }, [route]);
   let page;
   if (
-    ["/admin", "/account", "/admin/heritage", "/admin/reviews", "/booking"].includes(route)
+    ["/admin", "/account", "/admin/heritage", "/admin/reviews", "/admin/reports", "/booking"].includes(route)
   ) {
     if (!client)
       page = (
@@ -148,7 +149,7 @@ export default function App({ client = supabase }) {
       );
     else
       page =
-        ["/admin/heritage", "/admin/reviews", "/booking"].includes(route) ? (
+        ["/admin/heritage", "/admin/reviews", "/admin/reports", "/booking"].includes(route) ? (
           <Workspace
             auth={auth}
             admin
@@ -166,6 +167,8 @@ export default function App({ client = supabase }) {
               <BookingPage client={client} />
             ) : route === "/admin/reviews" ? (
               <ReviewsAdminPage client={client} />
+            ) : route === "/admin/reports" ? (
+              <ReportsPage client={client} />
             ) : (
               <HeritageAdminPage client={client} />
             )}
@@ -258,7 +261,7 @@ export default function App({ client = supabase }) {
 }
 
 // Pages for visitors, where the chat button is shown.
-const ADMIN_PAGES = { "/booking": "Booking", "/admin/heritage": "Heritage", "/admin/reviews": "Reviews" };
+const ADMIN_PAGES = { "/booking": "Booking", "/admin/heritage": "Heritage", "/admin/reviews": "Reviews", "/admin/reports": "Reports" };
 
 function isPublicRoute(route) {
   return (

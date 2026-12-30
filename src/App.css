@@ -5486,3 +5486,139 @@ button.tf-pill {
   padding-left: 1.2rem;
   line-height: 1.6;
 }
+
+/* US17 monthly studio report */
+.report-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.report-month {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.report-month input {
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink, inherit);
+  padding: 8px 10px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  background: var(--white);
+}
+.report-actions {
+  display: flex;
+  gap: 8px;
+}
+.report-title {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.stat-grid.report-stats {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.report-stats strong {
+  font-size: 30px;
+}
+.report-table .num {
+  text-align: right;
+  white-space: nowrap;
+}
+.report-table tfoot th {
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  padding-top: 10px;
+}
+.report-status-list,
+.report-facts,
+.report-top {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 13px;
+}
+.report-status-list li {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+.report-bar {
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+}
+.report-bar span {
+  display: block;
+  height: 100%;
+  background: var(--wine);
+}
+.report-facts li,
+.report-top li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.report-top {
+  counter-reset: top;
+}
+.report-top li span::before {
+  counter-increment: top;
+  content: counter(top) ". ";
+  color: var(--muted);
+}
+.report-subhead {
+  margin: 22px 0 0;
+  font-size: 15px !important;
+}
+@media (max-width: 1100px) {
+  .stat-grid.report-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .stat-grid.report-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Print: only the report, on a white page. */
+@media print {
+  .sidebar,
+  .workspace-header,
+  .site-header,
+  .report-actions,
+  .report-month,
+  [class*="tf-chat"] {
+    display: none !important;
+  }
+  .workspace,
+  .admin-workspace {
+    display: block !important;
+    background: #fff !important;
+  }
+  .report-page .dashboard-card,
+  .report-stats article {
+    break-inside: avoid;
+    border: 1px solid #ddd;
+  }
+  .report-title {
+    font-size: 16px;
+    color: #000;
+  }
+  .table-scroll {
+    overflow: visible;
+  }
+  .report-table {
+    min-width: 0;
+  }
+}
