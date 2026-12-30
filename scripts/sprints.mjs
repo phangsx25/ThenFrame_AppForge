@@ -22,6 +22,17 @@ export const sprints = [
       { id: 'US12', name: 'Most Loved section', points: 3, item: 'PVTI_lAHOC4Vg684BqIppzhQLNws', issue: 46 },
     ],
   },
+  {
+    number: 4, start: '2026-12-24', end: '2027-01-06', plotFrom: 'start',
+    note: 'The baseline is 16 points (US13 2, US14 5, US15 2, US16 2, US17 5). On 31 December the admin-page translation was taken out of US14; the studio admin stays in English. The work is on the sprint-4 branch until the team merges it.',
+    stories: [
+      { id: 'US13', name: 'Booking confirmation and reminders on WhatsApp', points: 2, item: 'PVTI_lAHOC4Vg684BqIppzhQLJt8', issue: 42 },
+      { id: 'US14', name: 'English / BM language toggle', points: 5, item: 'PVTI_lAHOC4Vg684BqIppzhQLJwY', issue: 43 },
+      { id: 'US15', name: 'Smoother enquiry', points: 2, item: 'PVTI_lAHOC4Vg684BqIppzhWeObI', issue: 49 },
+      { id: 'US16', name: 'Share albums with family', points: 2, item: 'PVTI_lAHOC4Vg684BqIppzhWeOnc', issue: 50 },
+      { id: 'US17', name: 'Monthly studio report', points: 5, item: 'PVTI_lAHOC4Vg684BqIppzhWeO08', issue: 51 },
+    ],
+  },
 ];
 
 const kualaLumpur = new Intl.DateTimeFormat('en-CA', {
