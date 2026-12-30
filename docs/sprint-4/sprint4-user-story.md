@@ -80,7 +80,7 @@ WhatsApp Booking Messages, Language Toggle, Smoother Enquiry, Album Sharing and 
 
 | ID | Given | When | Then |
 | --- | --- | --- | --- |
-| US14-AC01 | Any page | The visitor switches EN / BM | Menus, buttons, packages, FAQ, form labels and error messages change language |
+| US14-AC01 | Any public page | The visitor switches EN / BM | Menus, buttons, packages, FAQ, form labels and error messages change language |
 | US14-AC02 | The visitor chose BM | They reload or come back later | The site stays in BM |
 | US14-AC03 | A first-time visitor | They open the site | It shows English |
 | US14-AC04 | The visitor chose BM | They send an enquiry | The WhatsApp message is in BM |
