@@ -22,6 +22,7 @@ import {
 } from "../lib/enquiries";
 import { ADD_ONS, formatPrice, packageChoice, packageGroups, serviceFor } from "../lib/packages";
 import { readSavedAlbums, toggleSavedAlbum, useSavedAlbums } from "../lib/savedAlbums";
+import { clearDraft, loadDraft, saveDraft } from "../lib/enquiryDraft";
 
 // Client photograph still pending. Set to an image URL to replace the banner.
 const CONTACT_BANNER_IMAGE = null;
@@ -214,6 +215,8 @@ function PackagePicker({ form, setForm, addOns, setAddOns }) {
 
 // Booking enquiry (US05): the enquiry is saved first so the studio has a
 // record, then the visitor sends it to the studio on WhatsApp.
+// US15: the form is kept on this device as a draft for 30 days, so a closed
+// tab does not lose it; after sending, the visitor sees what happens next.
 export function ContactPage({ client, auth, preselectId = null }) {
   const [form, setForm] = useState(EMPTY);
   // Coming from the Saved albums page ("#/contact/saved"): tick them all.
@@ -226,6 +229,8 @@ export function ContactPage({ client, auth, preselectId = null }) {
   const saved = useSavedAlbums();
   const [addOns, setAddOns] = useState([]);
   const [bookedDates, setBookedDates] = useState([]);
+  // A draft from an earlier visit, offered before the form is used.
+  const [draftOffer, setDraftOffer] = useState(() => loadDraft());
   const dateTaken = Boolean(form.date) && bookedDates.includes(form.date);
 
   useEffect(() => {
@@ -257,6 +262,25 @@ export function ContactPage({ client, auth, preselectId = null }) {
     // Only on arrival; later saves are handled by the visitor.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [client, preselectId]);
+
+  // Keep the form on this device while the visitor types (not while the
+  // "Continue or start new?" question is still open, so it is not replaced).
+  useEffect(() => {
+    if (draftOffer || sent) return;
+    saveDraft({ form, addOns, chosen });
+  }, [form, addOns, chosen, draftOffer, sent]);
+
+  function continueDraft() {
+    setForm({ ...EMPTY, ...draftOffer.form });
+    setAddOns(draftOffer.addOns || []);
+    setChosen((current) => [...new Set([...(draftOffer.chosen || []), ...current])]);
+    setDraftOffer(null);
+  }
+
+  function startNew() {
+    clearDraft();
+    setDraftOffer(null);
+  }
 
   const change = (event) =>
     setForm({ ...form, [event.target.name]: event.target.value });
@@ -292,6 +316,7 @@ export function ContactPage({ client, auth, preselectId = null }) {
     try {
       const reference = client ? await submitEnquiry(client, record, chosen, addOns) : "";
       const url = whatsappLink(enquiryMessage(details, reference, albums, choice));
+      if (reference) clearDraft();
       setSent({ reference, url });
       go(url);
     } catch (e) {
@@ -356,9 +381,36 @@ export function ContactPage({ client, auth, preselectId = null }) {
                 <Icon name="whatsapp" size={18} />
                 Open WhatsApp
               </a>
+              {sent.reference && (
+                <div className="enquiry-next">
+                  <h3>What happens next</h3>
+                  <ol>
+                    <li>The studio contacts you on WhatsApp, usually within a day.</li>
+                    <li>You agree the date, package and final price together.</li>
+                    <li>A deposit secures your date; the balance is due 7 days before the event.</li>
+                  </ol>
+                  <p className="muted">Keep your reference {sent.reference} for any question.</p>
+                </div>
+              )}
             </div>
           ) : (
             <form className="tf-contact-form" onSubmit={submit} noValidate>
+              {draftOffer && (
+                <div className="enquiry-draft" role="status">
+                  <p>
+                    You have an unfinished enquiry from{" "}
+                    <strong>{new Date(draftOffer.savedAt).toLocaleDateString("en-MY", { day: "numeric", month: "short", year: "numeric" })}</strong>, saved on this device.
+                  </p>
+                  <div className="enquiry-draft-actions">
+                    <button type="button" className="tf-pill" onClick={continueDraft}>
+                      Continue
+                    </button>
+                    <button type="button" className="tf-pill tf-pill-outline" onClick={startNew}>
+                      Start new
+                    </button>
+                  </div>
+                </div>
+              )}
               <TextField
                 label="Your name"
                 name="name"

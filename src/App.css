@@ -5456,3 +5456,33 @@ td.enquiry-actions {
   background: #9c283e;
   color: var(--white);
 }
+
+/* US15: unfinished enquiry prompt and next steps. */
+.enquiry-draft {
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--rose);
+}
+.enquiry-draft p {
+  margin: 0 0 0.75rem;
+}
+.enquiry-draft-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+button.tf-pill {
+  border: 0;
+  cursor: pointer;
+}
+.enquiry-next {
+  margin-top: 1.5rem;
+  text-align: left;
+}
+.enquiry-next ol {
+  margin: 0.5rem 0;
+  padding-left: 1.2rem;
+  line-height: 1.6;
+}
