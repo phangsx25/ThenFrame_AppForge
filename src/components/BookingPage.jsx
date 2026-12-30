@@ -13,7 +13,6 @@ import {
   depositFor,
   markMessageSent,
   reminderMessage,
-  sameNumberEnquiries,
   stageOf,
   listEnquiries,
   paymentPreview,
@@ -528,11 +527,6 @@ export default function BookingPage({ client }) {
                         {e.reference} · {e.phone}
                       </small>
                       <small>{e.email}</small>
-                      {sameNumberEnquiries(enquiries, e).length > 0 && (
-                        <small className="enquiry-clash">
-                          Same number as {sameNumberEnquiries(enquiries, e).map((x) => x.reference).join(", ")}
-                        </small>
-                      )}
                       {e.message && <small className="enquiry-message">“{e.message}”</small>}
                     </td>
                     <td>

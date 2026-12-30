@@ -60,11 +60,6 @@ describe("booking stages (Sprint 4)", () => {
     expect(screen.getByRole("button", { name: "Mark as delivered" })).toBeInTheDocument();
   });
 
-  it("shows the same number on another enquiry", async () => {
-    render(<BookingPage client={client()} />);
-    expect(await screen.findByText("Same number as TF-0004")).toBeInTheDocument();
-  });
-
   it("opens the WhatsApp menu with the confirmation and calendar link", async () => {
     render(<BookingPage client={client()} />);
     fireEvent.click(await screen.findByRole("button", { name: /Waiting for payment/ }));

@@ -7,9 +7,7 @@ import {
   dateChange,
   depositFor,
   estimateDifference,
-  phoneKey,
   reminderMessage,
-  sameNumberEnquiries,
   stageOf,
   paymentPatch,
   paymentPreview,
@@ -339,11 +337,5 @@ describe("Sprint 4 booking page logic", () => {
     expect(estimateDifference("2300", 2000)).toBe(300);
     expect(estimateDifference("2000", 2000)).toBeNull();
     expect(estimateDifference("", 2000)).toBeNull();
-  });
-
-  it("finds other enquiries from the same number in any format", () => {
-    expect(phoneKey("012-345 6789")).toBe("60123456789");
-    const list = [{ id: "a", reference: "TF-1", phone: "012-345 6789" }, { id: "b", reference: "TF-2", phone: "+60 12-345 6789" }];
-    expect(sameNumberEnquiries(list, list[0]).map((e) => e.reference)).toEqual(["TF-2"]);
   });
 });

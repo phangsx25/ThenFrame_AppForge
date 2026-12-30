@@ -339,19 +339,6 @@ export function stageOf(enquiry) {
   return enquiry.status;
 }
 
-// One format for phone numbers: digits only, a Malaysian 0xx number as 60xx.
-export function phoneKey(phone) {
-  const digits = String(phone || "").replace(/[^0-9]/g, "");
-  return digits.startsWith("0") ? `6${digits}` : digits;
-}
-
-// Other enquiries from the same phone number, e.g. a couple asking again.
-export function sameNumberEnquiries(enquiries, enquiry) {
-  const key = phoneKey(enquiry.phone);
-  if (!key) return [];
-  return enquiries.filter((e) => e.id !== enquiry.id && phoneKey(e.phone) === key);
-}
-
 // An "Add to Google Calendar" link for the shoot day (an all-day event).
 export function calendarLink(enquiry) {
   const day = enquiry.shoot_date;
