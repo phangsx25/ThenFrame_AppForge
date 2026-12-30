@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { t } from "../lib/i18n";
 import { localToday, longDate, monthDays, parseDate as parse } from "../lib/calendar";
 
 // A small calendar for the enquiry form. Unlike the browser's date input it
@@ -70,7 +71,7 @@ export function DatePicker({
         onClick={() => setOpen(!open)}
       >
         <span className={value ? "" : "tf-datepicker-placeholder"}>
-          {value ? longDate(value) : "Choose a date"}
+          {value ? longDate(value) : t("Choose a date")}
         </span>
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
           <rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
@@ -81,11 +82,11 @@ export function DatePicker({
       {open && (
         <div className="tf-datepicker-panel" role={inline ? "group" : "dialog"} aria-label={label}>
           <div className="tf-datepicker-head">
-            <button type="button" onClick={() => move(-1)} disabled={atFirstMonth} aria-label="Previous month">
+            <button type="button" onClick={() => move(-1)} disabled={atFirstMonth} aria-label={t("Previous month")}>
               ‹
             </button>
             <strong aria-live="polite">{title}</strong>
-            <button type="button" onClick={() => move(1)} aria-label="Next month">
+            <button type="button" onClick={() => move(1)} aria-label={t("Next month")}>
               ›
             </button>
           </div>
@@ -122,14 +123,12 @@ export function DatePicker({
             <p className="tf-datepicker-note">
               {booked.length > 0 && (
                 <>
-                  <span className="tf-datepicker-key" aria-hidden="true" /> Already booked
-                </>
+                  <span className="tf-datepicker-key" aria-hidden="true" />{t(" Already booked")}</>
               )}
               {current && (
                 <>
                   {" "}
-                  <span className="tf-datepicker-key is-current" aria-hidden="true" /> Current date
-                </>
+                  <span className="tf-datepicker-key is-current" aria-hidden="true" />{t(" Current date")}</>
               )}
             </p>
           )}

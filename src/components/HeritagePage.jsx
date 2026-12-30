@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { t } from "../lib/i18n";
 import { Header } from "./Layout";
 import { Footer, Icon, Notice, PhotoSlot } from "./UI";
 import { HERITAGE_CATEGORIES, groupHeritage, listHeritage } from "../lib/heritage";
@@ -39,23 +40,19 @@ export function HeritagePage({ client, auth }) {
       <main id="main-content" className="tf-heritage">
         <section className="tf-hero tf-page-hero">
           <div className="tf-hero-slide active">
-            <PhotoSlot image={HERITAGE_HERO_IMAGE} label="[Traditional Malay wedding photograph]" tone={2} />
+            <PhotoSlot image={HERITAGE_HERO_IMAGE} label={t("[Traditional Malay wedding photograph]")} tone={2} />
           </div>
           <div className="tf-hero-copy">
-            <h1>Malay Wedding Heritage</h1>
-            <p className="tf-hero-line">Traditions held close, stories carried forward</p>
+            <h1>{t("Malay Wedding Heritage")}</h1>
+            <p className="tf-hero-line">{t("Traditions held close, stories carried forward")}</p>
           </div>
         </section>
         <section className="tf-portfolio-intro page-width">
-          <p>
-            A Malay wedding is a series of meaningful steps, from the first visit
-            between families to the day the couple sit side by side as king and
-            queen for a day. Here is what each tradition means.
-          </p>
-          <p className="tf-note">Customs differ between states and families.</p>
+          <p>{t("A Malay wedding is a series of meaningful steps, from the first visit between families to the day the couple sit side by side as king and queen for a day. Here is what each tradition means.")}</p>
+          <p className="tf-note">{t("Customs differ between states and families.")}</p>
         </section>
 
-        <nav className="tf-chips page-width tf-heritage-tabs" aria-label="Heritage topics">
+        <nav className="tf-chips page-width tf-heritage-tabs" aria-label={t("Heritage topics")}>
           {["All", ...tabs].map((name) => (
             <button
               key={name}
@@ -69,12 +66,10 @@ export function HeritagePage({ client, auth }) {
           ))}
         </nav>
         {loading ? (
-          <p role="status" className="loading page-width">
-            Gathering the traditions…
-          </p>
+          <p role="status" className="loading page-width">{t("Gathering the traditions…")}</p>
         ) : error ? (
           <div className="page-width">
-            <Notice error>{error}</Notice>
+            <Notice error>{t(error)}</Notice>
           </div>
         ) : !groups.length ? (
           // AC6: say so when nothing is published, or when the chosen topic is empty.
@@ -82,12 +77,12 @@ export function HeritagePage({ client, auth }) {
             <div className="empty-state" role="status">
               <Icon name="photo" size={30} />
               <h3>
-                {sections.length ? "Nothing in this topic yet." : "These stories are still being written."}
+                {sections.length ? t("Nothing in this topic yet.") : t("These stories are still being written.")}
               </h3>
               <p>
                 {sections.length
-                  ? "Choose another topic to keep reading."
-                  : "The studio is preparing the heritage guide and checking each tradition. Come back soon."}
+                  ? t("Choose another topic to keep reading.")
+                  : t("The studio is preparing the heritage guide and checking each tradition. Come back soon.")}
               </p>
             </div>
           </div>
@@ -117,10 +112,8 @@ export function HeritagePage({ client, auth }) {
         )}
         <section className="tf-band tf-light">
           <div className="tf-narrow">
-            <p>Planning a traditional wedding? We would love to capture every step of it.</p>
-            <a className="tf-pill" href="#/contact">
-              Book your date
-            </a>
+            <p>{t("Planning a traditional wedding? We would love to capture every step of it.")}</p>
+            <a className="tf-pill" href="#/contact">{t("Book your date")}</a>
           </div>
         </section>
       </main>

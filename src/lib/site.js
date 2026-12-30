@@ -1,4 +1,5 @@
 // Shared public-site links used by the header menu, footer and pages.
+import { t } from "./i18n";
 export const INSTAGRAM_URL = "https://www.instagram.com/thenframe_/";
 export const INSTAGRAM_HANDLE = "@thenframe_";
 // The studio's WhatsApp number. For testing, set VITE_WHATSAPP_NUMBER (digits
@@ -60,27 +61,29 @@ export function albumLink(id) {
 
 // Builds the WhatsApp message sent from the contact form. `reference` is the
 // saved enquiry's reference; `albums` are the chosen reference albums.
+// US14 AC04: the message is written in the language the visitor chose.
 export function enquiryMessage(form, reference = "", albums = [], choice = null) {
+  const rm = (n) => `RM ${n.toLocaleString("en-MY")}`;
   return [
-    "Hi ThenFrame, I would like to make an enquiry.",
-    reference ? `Reference: ${reference}` : null,
+    t("Hi ThenFrame, I would like to make an enquiry."),
+    reference ? `${t("Reference")}: ${reference}` : null,
     "",
-    `Name: ${form.name}`,
-    `Phone: ${form.phone}`,
-    `Email: ${form.email}`,
-    `Service: ${form.serviceType}`,
-    ...(choice?.packages.length ? [`Package: ${choice.packages.join(", ")}`] : []),
-    ...(choice?.addOns.length ? [`Add-ons: ${choice.addOns.join(", ")}`] : []),
+    `${t("Name")}: ${form.name}`,
+    `${t("Phone")}: ${form.phone}`,
+    `${t("Email")}: ${form.email}`,
+    `${t("Service")}: ${t(form.serviceType)}`,
+    ...(choice?.packages.length ? [`${t("Package")}: ${choice.packages.join(", ")}`] : []),
+    ...(choice?.addOns.length ? [`${t("Add-ons")}: ${choice.addOns.join(", ")}`] : []),
     ...(choice?.total != null
-      ? [`Estimated total: RM ${choice.total.toLocaleString("en-MY")}${choice.deposit ? ` (deposit RM ${choice.deposit.toLocaleString("en-MY")})` : ""}`]
+      ? [`${t("Estimated total")}: ${rm(choice.total)}${choice.deposit ? ` (${t("deposit")} ${rm(choice.deposit)})` : ""}`]
       : []),
-    `Event type: ${form.eventType}`,
-    `Date of event: ${form.date}`,
-    `Venue: ${form.venue}`,
-    `How I heard about you: ${form.heard}`,
-    form.message ? `Message: ${form.message}` : null,
+    `${t("Event type")}: ${t(form.eventType)}`,
+    `${t("Date of event")}: ${form.date}`,
+    `${t("Venue")}: ${form.venue}`,
+    `${t("How I heard about you")}: ${t(form.heard)}`,
+    form.message ? `${t("Message")}: ${form.message}` : null,
     ...(albums.length
-      ? ["", "Albums I like:", ...albums.map((a, i) => `${i + 1}. ${a.title}: ${albumLink(a.id)}`)]
+      ? ["", `${t("Albums I like")}:`, ...albums.map((a, i) => `${i + 1}. ${a.title}: ${albumLink(a.id)}`)]
       : []),
   ]
     .filter((line) => line !== null)

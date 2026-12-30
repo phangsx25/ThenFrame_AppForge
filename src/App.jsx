@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
+import { t } from "./lib/i18n";
 import { initialAuthCallback, supabase } from "./lib/supabase";
 import { readAuthCallback } from "./lib/authCallback";
+import { useLang } from "./lib/i18n";
 import { useAuth } from "./hooks/useAuth";
 import AuthPage from "./components/AuthPage";
 import PasswordPage from "./components/PasswordPage";
@@ -29,7 +31,7 @@ function ComingSoon({ auth, eyebrow, action, children }) {
       <Header auth={auth} />
       <main id="main-content" className="page-width route-message">
         <span className="eyebrow">{eyebrow}</span>
-        <h1>Coming soon.</h1>
+        <h1>{t("Coming soon.")}</h1>
         <p>{children}</p>
         <a className="primary" href={action[0]}>
           {action[1]}
@@ -49,6 +51,8 @@ export default function App({ client = supabase }) {
     const current = readAuthCallback(window.location);
     return current.route ? current : client === supabase ? initialAuthCallback : current;
   });
+  // Re-render every page when the visitor switches EN / BM (US14).
+  useLang();
   const [route, setRoute] = useState(() => callback.route || routeFromHash());
   const handlePasswordRecovery = useCallback(() => {
     // This event fires after the SDK has consumed the tokens. Persist a clean
@@ -84,54 +88,42 @@ export default function App({ client = supabase }) {
     if (!client)
       page = (
         <main className="page-width route-message">
-          <h1>A little connection is needed.</h1>
-          <Notice error>
-            Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in the
-            environment, then restart or rebuild the app.
-          </Notice>
-          <a href="#/">Return home</a>
+          <h1>{t("A little connection is needed.")}</h1>
+          <Notice error>{t("Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in the environment, then restart or rebuild the app.")}</Notice>
+          <a href="#/">{t("Return home")}</a>
         </main>
       );
     else if (auth.loading)
       page = (
-        <main className="page-width route-message" role="status">
-          Checking your account…
-        </main>
+        <main className="page-width route-message" role="status">{t("Checking your account…")}</main>
       );
     else if (!auth.session)
       page = (
         <main className="page-width route-message">
-          <h1>Your space, securely kept.</h1>
-          <p>Please log in to continue.</p>
-          <a className="primary" href="#/admin/login">
-            Go to login
-          </a>
+          <h1>{t("Your space, securely kept.")}</h1>
+          <p>{t("Please log in to continue.")}</p>
+          <a className="primary" href="#/admin/login">{t("Go to login")}</a>
         </main>
       );
     else if (auth.error || !auth.profile)
       page = (
         <main className="page-width route-message">
-          <h1>We couldn’t verify your profile.</h1>
+          <h1>{t("We couldn’t verify your profile.")}</h1>
           <Notice error>
-            {auth.error || "Contact the studio owner for help."}
+            {auth.error || t("Contact the studio owner for help.")}
           </Notice>
-          <a href="#/admin/login">Return to login</a>
+          <a href="#/admin/login">{t("Return to login")}</a>
           <button
             className="button-outline"
             onClick={() => void auth.logout().catch(() => {})}
-          >
-            Sign out
-          </button>
+          >{t("Sign out")}</button>
         </main>
       );
     else if (!auth.isAdmin)
       page = (
         <main className="page-width route-message">
-          <h1>Studio access only.</h1>
-          <p>
-            This website does not have customer accounts. Browse the portfolio
-            or send a booking enquiry without logging in.
-          </p>
+          <h1>{t("Studio access only.")}</h1>
+          <p>{t("This website does not have customer accounts. Browse the portfolio or send a booking enquiry without logging in.")}</p>
           <button
             className="primary"
             onClick={() =>
@@ -142,9 +134,7 @@ export default function App({ client = supabase }) {
                 })
                 .catch(() => {})
             }
-          >
-            Sign out
-          </button>
+          >{t("Sign out")}</button>
         </main>
       );
     else
@@ -225,20 +215,15 @@ export default function App({ client = supabase }) {
   else if (route === "/enquire")
     page = (
       <ComingSoon auth={auth} eyebrow="BOOK YOUR DATE"
-        action={["#/portfolio", "Explore the portfolio"]}>
-        Online booking enquiries are still in development. Please check back
-        soon.
-      </ComingSoon>
+        action={["#/portfolio", "Explore the portfolio"]}>{t("Online booking enquiries are still in development. Please check back soon.")}</ComingSoon>
     );
   else
     page = (
       <>
         <Header auth={auth} />
         <main className="page-width route-message">
-          <h1>This story isn’t here.</h1>
-          <a className="primary" href="#/">
-            Return home
-          </a>
+          <h1>{t("This story isn’t here.")}</h1>
+          <a className="primary" href="#/">{t("Return home")}</a>
         </main>
       </>
     );
@@ -253,9 +238,7 @@ export default function App({ client = supabase }) {
           main?.setAttribute("tabindex", "-1");
           main?.focus();
         }}
-      >
-        Skip to content
-      </a>
+      >{t("Skip to content")}</a>
       {page}
       {isPublicRoute(route) && <ChatAssistant client={client} />}
     </>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { t } from "../lib/i18n";
 import { MAX_CHAT_CHARS, QUESTIONS_PER_VISIT, askAssistant } from "../lib/assistant";
 import { whatsappLink } from "../lib/site";
 import { Icon } from "./UI";
@@ -98,45 +99,33 @@ export default function ChatAssistant({ client }) {
       onMouseLeave={() => setMenu(false)}
     >
       {chat && (
-        <section className="tf-chat-panel" role="dialog" aria-label="ThenFrame Assistant">
+        <section className="tf-chat-panel" role="dialog" aria-label={t("ThenFrame Assistant")}>
           <header className="tf-chat-head">
             <div>
-              <strong>ThenFrame Assistant</strong>
-              <span>AI answers from the studio's FAQ · may make mistakes</span>
+              <strong>{t("ThenFrame Assistant")}</strong>
+              <span>{t("AI answers from the studio's FAQ · may make mistakes")}</span>
             </div>
-            <button type="button" aria-label="Close chat" onClick={() => setChat(false)}>
+            <button type="button" aria-label={t("Close chat")} onClick={() => setChat(false)}>
               ×
             </button>
           </header>
           <details className="tf-chat-about">
-            <summary>About this assistant &amp; terms of use</summary>
+            <summary>{t("About this assistant & terms of use")}</summary>
             <div>
               <p>
-                <strong>What it's for.</strong> Quick answers about ThenFrame's packages, prices, add-ons, payment
-                terms, delivery and how to book. It answers only from the studio's FAQ and the Packages page, in
-                English or Bahasa Melayu.
-              </p>
+                <strong>{t("What it's for.")}</strong>{t(" Quick answers about ThenFrame's packages, prices, add-ons, payment terms, delivery and how to book. It answers only from the studio's FAQ and the Packages page, in English or Bahasa Melayu.")}</p>
               <p>
-                <strong>What it can't do.</strong> It can't check whether a date is free, take a booking or payment,
-                give discounts or custom quotes, or change an existing booking. For these, and anything it isn't sure
-                about, it will point you to the studio on WhatsApp.
-              </p>
+                <strong>{t("What it can't do.")}</strong>{t(" It can't check whether a date is free, take a booking or payment, give discounts or custom quotes, or change an existing booking. For these, and anything it isn't sure about, it will point you to the studio on WhatsApp.")}</p>
               <p>
-                <strong>Terms of use.</strong>
+                <strong>{t("Terms of use.")}</strong>
               </p>
               <ul>
-                <li>The assistant is an AI and can make mistakes. Its answers are a guide only.</li>
-                <li>
-                  Prices, dates and terms are confirmed only by the studio on WhatsApp. A date is booked only once the
-                  deposit is paid.
-                </li>
-                <li>
-                  Your questions are sent to Google Gemini to write the answer. The studio keeps a copy of each
-                  question, with phone numbers and emails removed, to check and improve the assistant.
-                </li>
-                <li>Please don't share names, phone numbers, emails or other personal details in the chat.</li>
-                <li>Each visit is limited to {QUESTIONS_PER_VISIT} questions, and the assistant may be unavailable at busy times.</li>
-                <li>By using the assistant you agree to these terms.</li>
+                <li>{t("The assistant is an AI and can make mistakes. Its answers are a guide only.")}</li>
+                <li>{t("Prices, dates and terms are confirmed only by the studio on WhatsApp. A date is booked only once the deposit is paid.")}</li>
+                <li>{t("Your questions are sent to Google Gemini to write the answer. The studio keeps a copy of each question, with phone numbers and emails removed, to check and improve the assistant.")}</li>
+                <li>{t("Please don't share names, phone numbers, emails or other personal details in the chat.")}</li>
+                <li>{t("Each visit is limited to ")}{QUESTIONS_PER_VISIT}{t(" questions, and the assistant may be unavailable at busy times.")}</li>
+                <li>{t("By using the assistant you agree to these terms.")}</li>
               </ul>
             </div>
           </details>
@@ -151,9 +140,7 @@ export default function ChatAssistant({ client }) {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    <Icon name="whatsapp" size={15} />
-                    Chat with the studio on WhatsApp
-                  </a>
+                    <Icon name="whatsapp" size={15} />{t("Chat with the studio on WhatsApp")}</a>
                 )}
               </div>
             ))}
@@ -168,7 +155,7 @@ export default function ChatAssistant({ client }) {
             )}
             {busy && (
               <div className="tf-chat-msg assistant typing" role="status">
-                <p>Thinking…</p>
+                <p>{t("Thinking…")}</p>
               </div>
             )}
           </div>
@@ -185,14 +172,12 @@ export default function ChatAssistant({ client }) {
                 value={text}
                 maxLength={MAX_CHAT_CHARS}
                 onChange={(e) => setText(e.target.value)}
-                placeholder="Ask about packages or booking…"
-                aria-label="Your message"
+                placeholder={t("Ask about packages or booking…")}
+                aria-label={t("Your message")}
               />
-              <button type="submit" disabled={busy || !text.trim()}>
-                Send
-              </button>
+              <button type="submit" disabled={busy || !text.trim()}>{t("Send")}</button>
             </div>
-            <small>AI may make mistakes. Please don't share personal details here. Powered by Google Gemini.</small>
+            <small>{t("AI may make mistakes. Please don't share personal details here. Powered by Google Gemini.")}</small>
           </form>
         </section>
       )}
@@ -206,15 +191,11 @@ export default function ChatAssistant({ client }) {
                 setChat(true);
               }}
             >
-              <Icon name="chat" size={18} />
-              Chat with our assistant
-            </button>
+              <Icon name="chat" size={18} />{t("Chat with our assistant")}</button>
           </li>
           <li>
             <a href="#/contact" onClick={() => setMenu(false)}>
-              <Icon name="whatsapp" size={18} />
-              Book now
-            </a>
+              <Icon name="whatsapp" size={18} />{t("Book now")}</a>
           </li>
         </ul>
       )}

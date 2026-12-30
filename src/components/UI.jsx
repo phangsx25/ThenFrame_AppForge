@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { t } from "../lib/i18n";
 import { shareLink } from "../lib/share";
 import {
   INSTAGRAM_HANDLE,
@@ -115,7 +116,7 @@ export function SaveAlbumButton({ collection, saved, onToggle, className = "" })
       type="button"
       className={`save-album${saved ? " saved" : ""} ${className}`}
       aria-pressed={saved}
-      aria-label={saved ? `Remove ${collection.title} from saved albums` : `Save ${collection.title} as a reference`}
+      aria-label={saved ? t("Remove {title} from saved albums", { title: collection.title }) : t("Save {title} as a reference", { title: collection.title })}
       onClick={(event) => {
         event.preventDefault();
         event.stopPropagation();
@@ -123,7 +124,7 @@ export function SaveAlbumButton({ collection, saved, onToggle, className = "" })
       }}
     >
       <Icon name={saved ? "heart-filled" : "heart"} size={18} />
-      <span>{saved ? "Saved" : "Save"}</span>
+      <span>{saved ? t("Saved") : t("Save")}</span>
     </button>
   );
 }
@@ -155,14 +156,14 @@ export function ShareButton({ title, text, url, label = "Share", className = "bu
         <span>{label}</span>
       </button>
       <span className="tf-share-status" role="status">
-        {state === "copied" ? "Link copied" : ""}
+        {state === "copied" ? t("Link copied") : ""}
       </span>
       {state === "manual" && (
         <input
           className="tf-share-manual"
           readOnly
           value={url()}
-          aria-label="Link to copy"
+          aria-label={t("Link to copy")}
           onFocus={(e) => e.target.select()}
         />
       )}
@@ -171,9 +172,7 @@ export function ShareButton({ title, text, url, label = "Share", className = "bu
 }
 export function Wordmark({ light = false }) {
   return (
-    <a className={`wordmark ${light ? "light" : ""}`} href="#/">
-      ThenFrame
-    </a>
+    <a className={`wordmark ${light ? "light" : ""}`} href="#/">{t("ThenFrame")}</a>
   );
 }
 export function Placeholder({ label, arch = false, className = "" }) {
@@ -182,7 +181,7 @@ export function Placeholder({ label, arch = false, className = "" }) {
       <div className="photo-placeholder-inner">
         <Icon name="camera" />
         <em>{label}</em>
-        <span>EDITORIAL PHOTO PLACEHOLDER</span>
+        <span>{t("EDITORIAL PHOTO PLACEHOLDER")}</span>
       </div>
     </div>
   );
@@ -249,7 +248,7 @@ export function Footer() {
           rel="noreferrer"
         >
           <Icon name="instagram" size={30} />
-          <h2 id="instagram-title">Follow us on Instagram</h2>
+          <h2 id="instagram-title">{t("Follow us on Instagram")}</h2>
           <span>{INSTAGRAM_HANDLE}</span>
         </a>
         <div className="tf-instagram-grid-wrap">
@@ -271,28 +270,25 @@ export function Footer() {
       <footer className="tf-footer">
         <div className="tf-footer-contact">
           <a href="#/contact">
-            <Icon name="whatsapp" size={18} />
-            Contact us · {WHATSAPP_DISPLAY}
+            <Icon name="whatsapp" size={18} />{t("Contact us · ")}{WHATSAPP_DISPLAY}
           </a>
           <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
             <Icon name="instagram" size={18} />
             {INSTAGRAM_HANDLE}
           </a>
         </div>
-        <nav aria-label="Footer navigation">
+        <nav aria-label={t("Footer navigation")}>
           {SITE_LINKS.map(([label, href]) => (
             <a key={href} href={href}>
               {label}
             </a>
           ))}
         </nav>
-        <a className="tf-footer-studio" href="#/admin/login">
-          Studio login
-        </a>
-        <p>All content copyright © {new Date().getFullYear()} ThenFrame</p>
+        <a className="tf-footer-studio" href="#/admin/login">{t("Studio login")}</a>
+        <p>{t("All content copyright © ")}{new Date().getFullYear()}{t(" ThenFrame")}</p>
         <button
           className="tf-top"
-          aria-label="Back to top"
+          aria-label={t("Back to top")}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
           <LongArrow dir="up" />
@@ -334,7 +330,7 @@ export function Modal({ title, onClose, children, className = "" }) {
         <button
           className="icon-button"
           onClick={onClose}
-          aria-label="Close dialog"
+          aria-label={t("Close dialog")}
         >
           ×
         </button>
@@ -346,7 +342,7 @@ export function Modal({ title, onClose, children, className = "" }) {
 export function LaterCard({ title, children }) {
   return (
     <section className="later-card">
-      <span className="pill">Coming soon</span>
+      <span className="pill">{t("Coming soon")}</span>
       <h3>{title}</h3>
       <p>{children}</p>
     </section>

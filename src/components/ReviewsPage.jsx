@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { t } from "../lib/i18n";
 import { Header } from "./Layout";
 import { Footer, Icon, Notice } from "./UI";
 import {
@@ -15,7 +16,7 @@ export function Stars({ rating, label = true }) {
   return (
     <span
       className="tf-stars"
-      aria-label={label ? `${rating} out of 5 stars` : undefined}
+      aria-label={label ? t("{rating} out of 5 stars", { rating }) : undefined}
       role={label ? "img" : undefined}
     >
       {[1, 2, 3, 4, 5].map((n) => (
@@ -65,28 +66,24 @@ export function ReviewsSection({ client, auth, home = false }) {
   return (
     <section className={`tf-reviews page-width${home ? " tf-reviews-home" : ""}`} aria-labelledby="reviews-title">
       <div className="tf-pk-head">
-        <span className="tf-eyebrow">Kind words</span>
-        <h2 id="reviews-title">What our couples say</h2>
+        <span className="tf-eyebrow">{t("Kind words")}</span>
+        <h2 id="reviews-title">{t("What our couples say")}</h2>
       </div>
       {loading ? (
-        <p role="status" className="loading">
-          Loading reviews…
-        </p>
+        <p role="status" className="loading">{t("Loading reviews…")}</p>
       ) : error ? (
-        <Notice error>{error}</Notice>
+        <Notice error>{t(error)}</Notice>
       ) : !shown.length ? (
-        <p className="tf-reviews-empty">No reviews yet.</p>
+        <p className="tf-reviews-empty">{t("No reviews yet.")}</p>
       ) : (
         <>
           {onlyExamples && (
-            <p className="tf-reviews-note">
-              Examples only. Reviews from our couples will appear here.
-            </p>
+            <p className="tf-reviews-note">{t("Examples only. Reviews from our couples will appear here.")}</p>
           )}
           <ul className="tf-reviews-list">
             {shown.map((r) => (
               <li key={r.id} className={r.is_example ? "is-example" : ""}>
-                {r.is_example && <span className="tf-example-tag">Example</span>}
+                {r.is_example && <span className="tf-example-tag">{t("Example")}</span>}
                 <Stars rating={r.rating} />
                 <p>“{r.comment}”</p>
                 <small>
@@ -101,14 +98,11 @@ export function ReviewsSection({ client, auth, home = false }) {
       {(home || auth?.isAdmin) && !loading && (
         <div className="tf-reviews-actions">
           {home && (
-            <a className="text-link" href="#/reviews">
-              View all reviews <Icon name="arrow" size={16} />
+            <a className="text-link" href="#/reviews">{t("View all reviews ")}<Icon name="arrow" size={16} />
             </a>
           )}
           {auth?.isAdmin && (
-            <a className="text-link" href="#/admin/reviews">
-              Manage reviews
-            </a>
+            <a className="text-link" href="#/admin/reviews">{t("Manage reviews")}</a>
           )}
         </div>
       )}
@@ -175,53 +169,45 @@ export function ReviewFormPage({ client, auth, token }) {
       <Header auth={auth} />
       <main id="main-content" className="tf-review-page page-width">
         {link === "checking" ? (
-          <p role="status" className="loading">
-            Opening your review form…
-          </p>
+          <p role="status" className="loading">{t("Opening your review form…")}</p>
         ) : link === "error" ? (
           <div className="tf-review-form tf-review-thanks">
-            <h1>Something went wrong.</h1>
-            <p>The review form could not be opened. Please refresh the page.</p>
+            <h1>{t("Something went wrong.")}</h1>
+            <p>{t("The review form could not be opened. Please refresh the page.")}</p>
           </div>
         ) : LINK_MESSAGES[link] && !sent ? (
           <div className="tf-review-form tf-review-thanks" role="status">
             <h1>{LINK_MESSAGES[link][0]}</h1>
             <p>{LINK_MESSAGES[link][1]}</p>
-            <a className="tf-pill" href="#/reviews">
-              Read reviews
-            </a>
+            <a className="tf-pill" href="#/reviews">{t("Read reviews")}</a>
           </div>
         ) : sent ? (
           <div className="tf-review-form tf-review-thanks" role="status">
-            <h1>Thank you, {sent.display_name.split(" ")[0]}!</h1>
+            <h1>{t("Thank you, ")}{sent.display_name.split(" ")[0]}!</h1>
             <p>
               {sent.show_public
-                ? "Your review is now on our website. It means a lot to us."
-                : "Your review has been sent to the studio. It won't be shown on the website."}
+                ? t("Your review is now on our website. It means a lot to us.")
+                : t("Your review has been sent to the studio. It won't be shown on the website.")}
             </p>
-            <a className="tf-pill" href="#/reviews">
-              Read reviews
-            </a>
+            <a className="tf-pill" href="#/reviews">{t("Read reviews")}</a>
           </div>
         ) : (
           <form className="tf-review-form" onSubmit={submit} noValidate>
-            <h1>Share your experience</h1>
-            <p>
-              Tell us how your session with ThenFrame went. No account needed.
-            </p>
+            <h1>{t("Share your experience")}</h1>
+            <p>{t("Tell us how your session with ThenFrame went. No account needed.")}</p>
             <label className="tf-field">
-              <span>Your name *</span>
+              <span>{t("Your name *")}</span>
               <input
                 value={form.displayName}
                 maxLength={MAX_NAME}
                 onChange={(e) => change("displayName", e.target.value)}
-                placeholder="e.g. Aina & Hakim"
+                placeholder={t("e.g. Aina & Hakim")}
                 aria-invalid={Boolean(fieldErrors.displayName)}
               />
-              {fieldErrors.displayName && <small className="tf-field-error" role="alert">{fieldErrors.displayName}</small>}
+              {fieldErrors.displayName && <small className="tf-field-error" role="alert">{t(fieldErrors.displayName)}</small>}
             </label>
             <fieldset className="tf-field tf-star-input">
-              <legend>Your rating *</legend>
+              <legend>{t("Your rating *")}</legend>
               <div className="tf-star-row">
                 {[1, 2, 3, 4, 5].map((n) => (
                   <label key={n} className={n <= form.rating ? "on" : ""}>
@@ -237,10 +223,10 @@ export function ReviewFormPage({ client, auth, token }) {
                   </label>
                 ))}
               </div>
-              {fieldErrors.rating && <small className="tf-field-error" role="alert">{fieldErrors.rating}</small>}
+              {fieldErrors.rating && <small className="tf-field-error" role="alert">{t(fieldErrors.rating)}</small>}
             </fieldset>
             <label className="tf-field">
-              <span>Your comment *</span>
+              <span>{t("Your comment *")}</span>
               <textarea
                 rows={5}
                 value={form.comment}
@@ -258,7 +244,7 @@ export function ReviewFormPage({ client, auth, token }) {
               >
                 {form.comment.trim().length}/{MAX_COMMENT}
               </small>
-              {fieldErrors.comment && <small className="tf-field-error" role="alert">{fieldErrors.comment}</small>}
+              {fieldErrors.comment && <small className="tf-field-error" role="alert">{t(fieldErrors.comment)}</small>}
             </label>
             <label className="tf-review-public">
               <input
@@ -267,16 +253,14 @@ export function ReviewFormPage({ client, auth, token }) {
                 onChange={(e) =>
                   setForm({ ...form, showPublic: e.target.checked })
                 }
-              />
-              Show my review on the website
-            </label>
+              />{t("Show my review on the website")}</label>
             {error && (
               <p className="tf-field-error" role="alert">
-                {error}
+                {t(error)}
               </p>
             )}
             <button className="tf-pill" disabled={busy || !client}>
-              {busy ? "Sending…" : "Send review"}
+              {busy ? t("Sending…") : t("Send review")}
             </button>
           </form>
         )}

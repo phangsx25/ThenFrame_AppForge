@@ -1,4 +1,5 @@
 import { Footer, Icon, ShareButton } from "./UI";
+import { t } from "../lib/i18n";
 import { Header } from "./Layout";
 import { toggleSavedAlbum, useSavedAlbums } from "../lib/savedAlbums";
 import { useSavedAlbumDetails, useSharedAlbums } from "../lib/useSavedAlbumDetails";
@@ -13,31 +14,26 @@ export default function SavedPage({ client, auth }) {
     <>
       <Header auth={auth} />
       <main id="main-content" className="tf-saved page-width">
-        <span className="tf-eyebrow">Your shortlist</span>
-        <h1>Saved albums</h1>
+        <span className="tf-eyebrow">{t("Your shortlist")}</span>
+        <h1>{t("Saved albums")}</h1>
         <div className="tf-saved-head">
-          <p className="tf-saved-intro">
-            The styles you love, kept on this device. Book your date with them
-            and the studio will see exactly what you have in mind.
-          </p>
+          <p className="tf-saved-intro">{t("The styles you love, kept on this device. Book your date with them and the studio will see exactly what you have in mind.")}</p>
           {!loading && albums.length > 0 && (
             <ShareButton
-              label="Share my list"
-              title="Our ThenFrame favourites"
+              label={t("Share my list")}
+              title={t("Our ThenFrame favourites")}
               text="The ThenFrame albums we love:"
               url={() => sharedListLink(albums.map((a) => a.id))}
             />
           )}
         </div>
         {loading ? (
-          <p role="status">Gathering your saved albums…</p>
+          <p role="status">{t("Gathering your saved albums…")}</p>
         ) : !albums.length ? (
           <div className="tf-saved-empty">
             <Icon name="heart" size={28} />
-            <p>You haven’t saved any albums yet.</p>
-            <a className="tf-pill" href="#/portfolio">
-              Explore the portfolio
-            </a>
+            <p>{t("You haven’t saved any albums yet.")}</p>
+            <a className="tf-pill" href="#/portfolio">{t("Explore the portfolio")}</a>
           </div>
         ) : (
           <>
@@ -54,18 +50,14 @@ export default function SavedPage({ client, auth }) {
                   <span className="ref-album-title">{album.title}</span>
                   <span className="ref-album-type">{album.style}</span>
                   <div className="tf-saved-actions">
-                    <a href={`#/portfolio/${album.id}`}>View album</a>
-                    <button type="button" onClick={() => toggleSavedAlbum(album)}>
-                      Remove
-                    </button>
+                    <a href={`#/portfolio/${album.id}`}>{t("View album")}</a>
+                    <button type="button" onClick={() => toggleSavedAlbum(album)}>{t("Remove")}</button>
                   </div>
                 </article>
               ))}
             </div>
             <div className="tf-saved-book">
-              <a className="tf-pill" href="#/contact/saved">
-                Book your date with these
-              </a>
+              <a className="tf-pill" href="#/contact/saved">{t("Book your date with these")}</a>
             </div>
           </>
         )}
@@ -85,27 +77,22 @@ export function SharedListPage({ client, auth, route }) {
     <>
       <Header auth={auth} />
       <main id="main-content" className="tf-saved page-width">
-        <span className="tf-eyebrow">Shared with you</span>
-        <h1>Albums we love</h1>
-        <p className="tf-saved-intro">
-          A couple shared these ThenFrame albums with you. Open any album to see
-          every photo, no login needed.
-        </p>
+        <span className="tf-eyebrow">{t("Shared with you")}</span>
+        <h1>{t("Albums we love")}</h1>
+        <p className="tf-saved-intro">{t("A couple shared these ThenFrame albums with you. Open any album to see every photo, no login needed.")}</p>
         {loading ? (
-          <p role="status">Opening the shared albums…</p>
+          <p role="status">{t("Opening the shared albums…")}</p>
         ) : error ? (
-          <p className="tf-shared-note">These albums can’t be loaded right now. Please try again later.</p>
+          <p className="tf-shared-note">{t("These albums can’t be loaded right now. Please try again later.")}</p>
         ) : !albums.length ? (
           <div className="tf-saved-empty">
             <Icon name="photo" size={28} />
             <p>
               {ids.length
-                ? "These albums are no longer available."
-                : "This link doesn’t contain any albums."}
+                ? t("These albums are no longer available.")
+                : t("This link doesn’t contain any albums.")}
             </p>
-            <a className="tf-pill" href="#/portfolio">
-              Explore the portfolio
-            </a>
+            <a className="tf-pill" href="#/portfolio">{t("Explore the portfolio")}</a>
           </div>
         ) : (
           <>
@@ -124,9 +111,9 @@ export function SharedListPage({ client, auth, route }) {
                     <span className="ref-album-title">{album.title}</span>
                     <span className="ref-album-type">{album.style}</span>
                     <div className="tf-saved-actions">
-                      <a href={`#/portfolio/${album.id}`}>View album</a>
+                      <a href={`#/portfolio/${album.id}`}>{t("View album")}</a>
                       <button type="button" aria-pressed={isSaved} onClick={() => toggleSavedAlbum(album)}>
-                        {isSaved ? "Saved" : "Save"}
+                        {isSaved ? t("Saved") : t("Save")}
                       </button>
                     </div>
                   </article>
@@ -136,8 +123,8 @@ export function SharedListPage({ client, auth, route }) {
             {missing.length > 0 && (
               <p className="tf-shared-note">
                 {missing.length === 1
-                  ? "1 album in this list is no longer available."
-                  : `${missing.length} albums in this list are no longer available.`}
+                  ? t("1 album in this list is no longer available.")
+                  : t("{count} albums in this list are no longer available.", { count: missing.length })}
               </p>
             )}
           </>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { t } from "../lib/i18n";
 import { Footer, Icon, Notice, PhotoSlot } from "./UI";
 import { Header } from "./Layout";
 import { DatePicker } from "./DatePicker";
@@ -76,17 +77,15 @@ function ReferenceAlbums({ client, saved, chosen, setChosen }) {
   const allTicked = visible.length > 0 && visible.every((a) => chosen.includes(a.id));
   return (
     <fieldset className="tf-field ref-albums">
-      <legend>Albums you like</legend>
+      <legend>{t("Albums you like")}</legend>
       <p className="ref-albums-note">
         {visible.length
-          ? `Optional · tick the albums you want the studio to see (${chosen.length} selected)`
-          : "Optional · save albums you love in the portfolio and they will appear here."}
+          ? t("Optional · tick the albums you want the studio to see ({count} selected)", { count: chosen.length })
+          : t("Optional · save albums you love in the portfolio and they will appear here.")}
       </p>
       {visible.length === 0 ? (
         <a className="ref-albums-empty" href="#/portfolio">
-          <Icon name="heart" size={18} />
-          Browse the portfolio
-        </a>
+          <Icon name="heart" size={18} />{t("Browse the portfolio")}</a>
       ) : (
         <>
         <button
@@ -100,7 +99,7 @@ function ReferenceAlbums({ client, saved, chosen, setChosen }) {
             )
           }
         >
-          {allTicked ? "Clear all" : "Select all"}
+          {allTicked ? t("Clear all") : t("Select all")}
         </button>
         <div className="ref-albums-grid">
           {visible.map((album) => {
@@ -147,13 +146,11 @@ function PackagePicker({ form, setForm, addOns, setAddOns }) {
   const choice = packageChoice(form, addOns);
   return (
     <fieldset className="tf-field pk-picker">
-      <legend>Package and add-ons</legend>
-      <p className="ref-albums-note">
-        Optional · tick a package and any add-ons. The studio confirms the final price.
-      </p>
+      <legend>{t("Package and add-ons")}</legend>
+      <p className="ref-albums-note">{t("Optional · tick a package and any add-ons. The studio confirms the final price.")}</p>
       {groups.map((group) => (
         <div key={group.key} className="pk-group">
-          {groups.length > 1 && <h3 className="pk-group-title">{group.label}</h3>}
+          {groups.length > 1 && <h3 className="pk-group-title">{t(group.label)}</h3>}
           <div className="pk-cards">
             {group.list.map((pkg) => {
               const picked = form[group.key] === pkg.id;
@@ -172,10 +169,10 @@ function PackagePicker({ form, setForm, addOns, setAddOns }) {
                   <span className="pk-card-price">{formatPrice(pkg.price)}</span>
                   <ul>
                     {pkg.features.map((f) => (
-                      <li key={f}>{f}</li>
+                      <li key={f}>{t(f)}</li>
                     ))}
                   </ul>
-                  <span className="pk-card-deposit">Deposit {formatPrice(pkg.deposit)}</span>
+                  <span className="pk-card-deposit">{t("Deposit ")}{formatPrice(pkg.deposit)}</span>
                 </label>
               );
             })}
@@ -184,7 +181,7 @@ function PackagePicker({ form, setForm, addOns, setAddOns }) {
       ))}
       {groups.length > 0 && (
         <div className="pk-group">
-          <h3 className="pk-group-title">Add-ons</h3>
+          <h3 className="pk-group-title">{t("Add-ons")}</h3>
           <div className="pk-addons">
             {ADD_ONS.map((a) => {
               const on = addOns.includes(a.id);
@@ -195,7 +192,7 @@ function PackagePicker({ form, setForm, addOns, setAddOns }) {
                     checked={on}
                     onChange={() => setAddOns(on ? addOns.filter((x) => x !== a.id) : [...addOns, a.id])}
                   />
-                  <span>{a.name}</span>
+                  <span>{t(a.name)}</span>
                   <strong>+ {formatPrice(a.price)}</strong>
                 </label>
               );
@@ -204,9 +201,8 @@ function PackagePicker({ form, setForm, addOns, setAddOns }) {
         </div>
       )}
       {choice.total != null && (
-        <p className="pk-total" role="status">
-          Estimated total <strong>{formatPrice(choice.total)}</strong>
-          {choice.deposit > 0 && <> · deposit {formatPrice(choice.deposit)} to lock in the date</>}
+        <p className="pk-total" role="status">{t("Estimated total ")}<strong>{formatPrice(choice.total)}</strong>
+          {choice.deposit > 0 && <>{t(" · deposit ")}{formatPrice(choice.deposit)}{t(" to lock in the date")}</>}
         </p>
       )}
     </fieldset>
@@ -328,7 +324,7 @@ export function ContactPage({ client, auth, preselectId = null }) {
         return;
       }
       setError(
-        `${e.message || "Your enquiry could not be saved."} You can still send it on WhatsApp below.`,
+        `${t(e.message || "Your enquiry could not be saved.")} ${t("You can still send it on WhatsApp below.")}`,
       );
       setSent({ reference: "", url: whatsappLink(enquiryMessage(details, "", albums, choice)) });
     } finally {
@@ -343,53 +339,38 @@ export function ContactPage({ client, auth, preselectId = null }) {
         <section className="tf-contact-banner">
           <PhotoSlot
             image={CONTACT_BANNER_IMAGE}
-            label="[Contact banner photograph]"
+            label={t("[Contact banner photograph]")}
             tone={2}
           />
-          <h1>Let’s start your journey</h1>
+          <h1>{t("Let’s start your journey")}</h1>
         </section>
         <section className="tf-contact-intro page-width">
           <p>
-            <em>“We’re ready to book. What’s next?”</em> Wonderful! We are
-            delighted you are thinking of ThenFrame for your celebration. Share
-            a few details below and the studio will contact you on WhatsApp,
-            usually within a day. Your enquiry also opens in WhatsApp, so you
-            can send it yourself and keep a copy.
-          </p>
+            <em>{t("“We’re ready to book. What’s next?”")}</em>{t(" Wonderful! We are delighted you are thinking of ThenFrame for your celebration. Share a few details below and the studio will contact you on WhatsApp, usually within a day. Your enquiry also opens in WhatsApp, so you can send it yourself and keep a copy.")}</p>
         </section>
         <section className="tf-contact-form-wrap">
           {sent && !error ? (
             <div className="tf-contact-form enquiry-sent" role="status">
-              <h2>Thank you, {form.name.trim().split(" ")[0] || "friend"}!</h2>
+              <h2>{t("Thank you, ")}{form.name.trim().split(" ")[0] || t("friend")}!</h2>
               {sent.reference && (
-                <p>
-                  Your enquiry <strong>{sent.reference}</strong> has been
-                  received.
-                </p>
+                <p>{t("Your enquiry ")}<strong>{sent.reference}</strong>{t(" has been received.")}</p>
               )}
               {sent.reference && (
-                <p>
-                  The studio will contact you on WhatsApp at{" "}
-                  <strong>{form.phone.trim()}</strong>, usually within a day.
-                </p>
+                <p>{t("The studio will contact you on WhatsApp at")}{" "}
+                  <strong>{form.phone.trim()}</strong>{t(", usually within a day.")}</p>
               )}
-              <p>
-                WhatsApp has also opened with your enquiry. Press send if you
-                would like a copy in your chat. If it did not open, tap below.
-              </p>
+              <p>{t("WhatsApp has also opened with your enquiry. Press send if you would like a copy in your chat. If it did not open, tap below.")}</p>
               <a className="tf-pill" href={sent.url} target="_blank" rel="noreferrer">
-                <Icon name="whatsapp" size={18} />
-                Open WhatsApp
-              </a>
+                <Icon name="whatsapp" size={18} />{t("Open WhatsApp")}</a>
               {sent.reference && (
                 <div className="enquiry-next">
-                  <h3>What happens next</h3>
+                  <h3>{t("What happens next")}</h3>
                   <ol>
-                    <li>The studio contacts you on WhatsApp, usually within a day.</li>
-                    <li>You agree the date, package and final price together.</li>
-                    <li>A deposit secures your date; the balance is due 7 days before the event.</li>
+                    <li>{t("The studio contacts you on WhatsApp, usually within a day.")}</li>
+                    <li>{t("You agree the date, package and final price together.")}</li>
+                    <li>{t("A deposit secures your date; the balance is due 7 days before the event.")}</li>
                   </ol>
-                  <p className="muted">Keep your reference {sent.reference} for any question.</p>
+                  <p className="muted">{t("Keep your reference ")}{sent.reference}{t(" for any question.")}</p>
                 </div>
               )}
             </div>
@@ -397,29 +378,23 @@ export function ContactPage({ client, auth, preselectId = null }) {
             <form className="tf-contact-form" onSubmit={submit} noValidate>
               {draftOffer && (
                 <div className="enquiry-draft" role="status">
-                  <p>
-                    You have an unfinished enquiry from{" "}
-                    <strong>{new Date(draftOffer.savedAt).toLocaleDateString("en-MY", { day: "numeric", month: "short", year: "numeric" })}</strong>, saved on this device.
-                  </p>
+                  <p>{t("You have an unfinished enquiry from")}{" "}
+                    <strong>{new Date(draftOffer.savedAt).toLocaleDateString("en-MY", { day: "numeric", month: "short", year: "numeric" })}</strong>{t(", saved on this device.")}</p>
                   <div className="enquiry-draft-actions">
-                    <button type="button" className="tf-pill" onClick={continueDraft}>
-                      Continue
-                    </button>
-                    <button type="button" className="tf-pill tf-pill-outline" onClick={startNew}>
-                      Start new
-                    </button>
+                    <button type="button" className="tf-pill" onClick={continueDraft}>{t("Continue")}</button>
+                    <button type="button" className="tf-pill tf-pill-outline" onClick={startNew}>{t("Start new")}</button>
                   </div>
                 </div>
               )}
               <TextField
-                label="Your name"
+                label={t("Your name")}
                 name="name"
                 form={form}
                 onChange={change}
-                placeholder="Your first and last name"
+                placeholder={t("Your first and last name")}
               />
               <TextField
-                label="Phone number"
+                label={t("Phone number")}
                 name="phone"
                 type="tel"
                 form={form}
@@ -427,15 +402,15 @@ export function ContactPage({ client, auth, preselectId = null }) {
                 placeholder="e.g. 012-345 6789"
               />
               <TextField
-                label="Email address"
+                label={t("Email address")}
                 name="email"
                 type="email"
                 form={form}
                 onChange={change}
-                placeholder="you@example.com"
+                placeholder={t("you@example.com")}
               />
               <fieldset className="tf-field tf-radios">
-                <legend>Which service do you need? *</legend>
+                <legend>{t("Which service do you need? *")}</legend>
                 {SERVICE_OPTIONS.map((option) => (
                   <label key={option}>
                     <input
@@ -446,13 +421,13 @@ export function ContactPage({ client, auth, preselectId = null }) {
                       onChange={change}
                       required
                     />
-                    {option}
+                    {t(option)}
                   </label>
                 ))}
               </fieldset>
               <PackagePicker form={form} setForm={setForm} addOns={addOns} setAddOns={setAddOns} />
               <fieldset className="tf-field tf-radios">
-                <legend>What type of event are you hosting? *</legend>
+                <legend>{t("What type of event are you hosting? *")}</legend>
                 {EVENT_OPTIONS.map((option) => (
                   <label key={option}>
                     <input
@@ -463,12 +438,12 @@ export function ContactPage({ client, auth, preselectId = null }) {
                       onChange={change}
                       required
                     />
-                    {option}
+                    {t(option)}
                   </label>
                 ))}
               </fieldset>
               <div className="tf-field">
-                <label htmlFor="event-date">Date of event *</label>
+                <label htmlFor="event-date">{t("Date of event *")}</label>
                 <DatePicker
                   id="event-date"
                   value={form.date}
@@ -483,27 +458,21 @@ export function ContactPage({ client, auth, preselectId = null }) {
                     {DATE_TAKEN_MESSAGE}
                   </small>
                 )}
-                <small id="date-hint" className="tf-field-hint">
-                  Celebrating over more than one day? Choose the first day and
-                  list the other dates in your message. Greyed-out dates are
-                  already booked.
-                </small>
+                <small id="date-hint" className="tf-field-hint">{t("Celebrating over more than one day? Choose the first day and list the other dates in your message. Greyed-out dates are already booked.")}</small>
               </div>
               <TextField
-                label="Venue of the event(s)"
+                label={t("Venue of the event(s)")}
                 name="venue"
                 form={form}
                 onChange={change}
-                placeholder="Can be anywhere!"
+                placeholder={t("Can be anywhere!")}
               />
               <label className="tf-field">
-                <span>How did you hear about us? *</span>
+                <span>{t("How did you hear about us? *")}</span>
                 <select name="heard" value={form.heard} onChange={change} required>
-                  <option value="" disabled>
-                    Select option
-                  </option>
+                  <option value="" disabled>{t("Select option")}</option>
                   {HEARD_OPTIONS.map((option) => (
-                    <option key={option}>{option}</option>
+                    <option key={option} value={option}>{t(option)}</option>
                   ))}
                 </select>
               </label>
@@ -514,35 +483,31 @@ export function ContactPage({ client, auth, preselectId = null }) {
                 setChosen={setChosen}
               />
               <label className="tf-field">
-                <span>Message</span>
+                <span>{t("Message")}</span>
                 <textarea
                   name="message"
                   rows={4}
                   value={form.message}
                   onChange={change}
-                  placeholder="Drop us a message here"
+                  placeholder={t("Drop us a message here")}
                 />
               </label>
-              <Notice error>{error}</Notice>
+              <Notice error>{t(error)}</Notice>
               {error && sent && (
                 <a className="tf-pill tf-pill-outline" href={sent.url} target="_blank" rel="noreferrer">
-                  <Icon name="whatsapp" size={18} />
-                  Open WhatsApp
-                </a>
+                  <Icon name="whatsapp" size={18} />{t("Open WhatsApp")}</a>
               )}
               <div className="tf-form-actions">
                 <button className="tf-pill" type="submit" disabled={busy || dateTaken}>
                   <Icon name="whatsapp" size={18} />
-                  {busy ? "Saving your enquiry…" : "Send on WhatsApp"}
+                  {busy ? t("Saving your enquiry…") : t("Send on WhatsApp")}
                 </button>
               </div>
             </form>
           )}
         </section>
         <section className="tf-contact-direct page-width">
-          <p>
-            Prefer to chat straight away? Message the studio directly on
-            WhatsApp at {WHATSAPP_DISPLAY}.
+          <p>{t("Prefer to chat straight away? Message the studio directly on WhatsApp at ")}{WHATSAPP_DISPLAY}.
           </p>
           <a
             className="tf-pill tf-pill-outline"
@@ -550,9 +515,7 @@ export function ContactPage({ client, auth, preselectId = null }) {
             target="_blank"
             rel="noreferrer"
           >
-            <Icon name="whatsapp" size={18} />
-            WhatsApp us directly
-          </a>
+            <Icon name="whatsapp" size={18} />{t("WhatsApp us directly")}</a>
         </section>
       </main>
       <Footer />

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { t } from "../lib/i18n";
 import { listCollections, listPhotos } from "../lib/gallery";
 import {
   Footer,
@@ -64,14 +65,14 @@ function HorizontalGallery({ items, intro, outro }) {
   const track = useRef(null);
   useHorizontalGallery(section, track);
   return (
-    <section className="hg" ref={section} aria-label="Selected stories gallery">
+    <section className="hg" ref={section} aria-label={t("Selected stories gallery")}>
       <div className="hg-track" ref={track}>
         <div className="hg-panel hg-intro">{intro}</div>
         {items.map((item, i) => (
           <figure key={i} className="hg-card" style={{ "--w": item.w, "--top": item.top }}>
             <PhotoSlot image={item.image} label={`[Photo ${pad(i + 1)}]`} tone={i} />
             <figcaption className="hg-caption">
-              <span>{item.label}</span>
+              <span>{t(item.label)}</span>
               <span>{pad(i + 1)}</span>
             </figcaption>
           </figure>
@@ -130,7 +131,7 @@ function useCarousel(count, interval = 0) {
 function SlideControls({ index, count, onStep, label }) {
   return (
     <div className="tf-controls">
-      <button onClick={() => onStep(-1)} aria-label={`Previous ${label}`}>
+      <button onClick={() => onStep(-1)} aria-label={t(`Previous ${label}`)}>
         <LongArrow dir="left" />
       </button>
       <span className="tf-counter">
@@ -138,7 +139,7 @@ function SlideControls({ index, count, onStep, label }) {
         <span aria-hidden="true">/</span>
         <span>{pad(count)}</span>
       </span>
-      <button onClick={() => onStep(1)} aria-label={`Next ${label}`}>
+      <button onClick={() => onStep(1)} aria-label={t(`Next ${label}`)}>
         <LongArrow />
       </button>
     </div>
@@ -151,7 +152,7 @@ function HeroSlider() {
     <section
       className="tf-hero"
       aria-roledescription="carousel"
-      aria-label="Featured photographs"
+      aria-label={t("Featured photographs")}
     >
       {HERO_SLIDES.map((slide, i) => (
         <div
@@ -169,20 +170,20 @@ function HeroSlider() {
       <div className="tf-hero-copy">
         <h1 className="tf-hero-title" data-reveal-lines>
           <span className="reveal-line">
-            <span>Welcome to </span>
+            <span>{t("Welcome to ")}</span>
           </span>
           <span className="reveal-line">
-            <span>ThenFrame</span>
+            <span>{t("ThenFrame")}</span>
           </span>
         </h1>
         <p key={index} className="tf-hero-line">
-          {HERO_SLIDES[index].line}
+          {t(HERO_SLIDES[index].line)}
         </p>
         <SlideControls
           index={index}
           count={HERO_SLIDES.length}
           onStep={step}
-          label="slide"
+          label={t("slide")}
         />
       </div>
     </section>
@@ -197,7 +198,7 @@ function PackagesCarousel() {
       className="tf-band tf-dark tf-packages"
       id="packages"
       aria-roledescription="carousel"
-      aria-label="Packages"
+      aria-label={t("Packages")}
     >
       <div className="tf-narrow">
         <PhotoSlot
@@ -207,21 +208,17 @@ function PackagesCarousel() {
           label={`[Package photograph ${pad(index + 1)}]`}
           tone={index + 1}
         />
-        <span className="tf-eyebrow">Packages</span>
-        <h2>{current.title}</h2>
-        <p className="tf-quote">“{current.text}”</p>
+        <span className="tf-eyebrow">{t("Packages")}</span>
+        <h2>{t(current.title)}</h2>
+        <p className="tf-quote">“{t(current.text)}”</p>
         <SlideControls
           index={index}
           count={PACKAGES.length}
           onStep={step}
-          label="package"
+          label={t("package")}
         />
-        <a className="tf-pill" href="#/contact">
-          Ready to connect
-        </a>
-        <a className="tf-text-link" href="#/packages">
-          See all packages
-        </a>
+        <a className="tf-pill" href="#/contact">{t("Ready to connect")}</a>
+        <a className="tf-text-link" href="#/packages">{t("See all packages")}</a>
       </div>
     </section>
   );
@@ -237,48 +234,36 @@ export function Home({ client, auth }) {
         <HeroSlider />
         <section className="tf-tagline">
           <RevealLines lines={["“Defining Timeless Moments”"]} />
-          <p data-reveal>Wedding photography for the stories you’ll keep</p>
+          <p data-reveal>{t("Wedding photography for the stories you’ll keep")}</p>
         </section>
         <HorizontalGallery
           items={GALLERY_FRAMES}
           intro={
             <>
-              <span className="tf-eyebrow">Selected stories</span>
-              <h2>Moments we have been trusted to keep</h2>
-              <p>Keep scrolling to wander through the frames.</p>
+              <span className="tf-eyebrow">{t("Selected stories")}</span>
+              <h2>{t("Moments we have been trusted to keep")}</h2>
+              <p>{t("Keep scrolling to wander through the frames.")}</p>
             </>
           }
           outro={
             <>
-              <h2>Every story deserves its own frame</h2>
-              <a className="tf-pill" href="#/portfolio">
-                View the portfolio
-              </a>
+              <h2>{t("Every story deserves its own frame")}</h2>
+              <a className="tf-pill" href="#/portfolio">{t("View the portfolio")}</a>
             </>
           }
         />
         <section className="tf-story" id="our-story">
           <div className="tf-story-image">
-            <PhotoSlot className="js-parallax" image={STORY_IMAGE} label="[Landscape photograph]" tone={1} />
+            <PhotoSlot className="js-parallax" image={STORY_IMAGE} label={t("[Landscape photograph]")} tone={1} />
           </div>
           <div className="tf-story-copy page-width">
             <RevealLines className="tf-story-title" lines={["Our story,", "where every story begins"]} />
             <div className="tf-story-text">
-              <p data-reveal>
-                Not just how your day looked, but how it felt: the tenderness,
-                the traditions and everything in between.
-              </p>
-              <p data-reveal>
-                ThenFrame captures the honest moments of your celebration and
-                keeps them beautifully for the years to come.
-              </p>
+              <p data-reveal>{t("Not just how your day looked, but how it felt: the tenderness, the traditions and everything in between.")}</p>
+              <p data-reveal>{t("ThenFrame captures the honest moments of your celebration and keeps them beautifully for the years to come.")}</p>
               <div className="tf-story-actions" data-reveal>
-                <a className="tf-pill" href="#/contact">
-                  Begin your story
-                </a>
-                <a className="tf-text-link" href="#/packages">
-                  See our packages
-                </a>
+                <a className="tf-pill" href="#/contact">{t("Begin your story")}</a>
+                <a className="tf-text-link" href="#/packages">{t("See our packages")}</a>
               </div>
             </div>
           </div>
@@ -344,7 +329,7 @@ export function PortfolioSection({
   // On the portfolio, search and event type also apply to Most Loved.
   const shown = lovedTab && fullPortfolio ? loved.filter(matches) : filtered;
   const lovedTabs = (
-    <div className="tf-chips tf-loved-tabs" role="group" aria-label="Show collections">
+    <div className="tf-chips tf-loved-tabs" role="group" aria-label={t("Show collections")}>
       {[
         ["latest", "Latest"],
         ["loved", "Most Loved"],
@@ -356,7 +341,7 @@ export function PortfolioSection({
           aria-pressed={tab === key}
           onClick={() => setTab(key)}
         >
-          {label}
+          {t(label)}
         </button>
       ))}
     </div>
@@ -375,80 +360,67 @@ export function PortfolioSection({
         <div className="section-heading">
           <div>
             <span className="eyebrow">
-              {preview ? "FRESH FROM THE STUDIO" : "A FEW FRAMES / OUR PORTFOLIO"}
+              {preview ? t("FRESH FROM THE STUDIO") : t("A FEW FRAMES / OUR PORTFOLIO")}
             </span>
             <h2>
-              {preview ? (lovedTab ? "Most Loved" : "Latest Work") : "A story, in frames."}
+              {preview ? (lovedTab ? t("Most Loved") : t("Latest Work")) : t("A story, in frames.")}
             </h2>
             {showTabs && preview && lovedTabs}
           </div>
           {preview ? (
-            <a className="text-link" href="#/portfolio">
-              View All <Icon name="arrow" size={16} />
+            <a className="text-link" href="#/portfolio">{t("View All ")}<Icon name="arrow" size={16} />
             </a>
           ) : (
-            <button className="text-button" onClick={reload}>
-              Refresh portfolio ↻
-            </button>
+            <button className="text-button" onClick={reload}>{t("Refresh portfolio ↻")}</button>
           )}
         </div>
       )}
       {fullPortfolio && showTabs && lovedTabs}
       {fullPortfolio && (
         <div className="filters tf-filters">
-          <label>
-            Event type
-            <select
-              aria-label="Event type"
+          <label>{t("Event type")}<select
+              aria-label={t("Event type")}
               value={eventType}
               onChange={(e) => setEventType(e.target.value)}
             >
-              <option value="">All event types</option>
+              <option value="">{t("All event types")}</option>
               {[
                 ...new Set(collections.map((c) => c.style).filter(Boolean)),
               ].map((s) => (
-                <option key={s}>{s}</option>
+                <option key={s} value={s}>{t(s)}</option>
               ))}
             </select>
           </label>
-          <button className="text-button" onClick={reload}>
-            Refresh portfolio ↻
-          </button>
+          <button className="text-button" onClick={reload}>{t("Refresh portfolio ↻")}</button>
         </div>
       )}
       {!client ? (
-        <Notice>
-          The studio’s portfolio connection is not configured yet.
-        </Notice>
+        <Notice>{t("The studio’s portfolio connection is not configured yet.")}</Notice>
       ) : loading ? (
-        <p role="status" className="loading">
-          Gathering the stories…
-        </p>
+        <p role="status" className="loading">{t("Gathering the stories…")}</p>
       ) : error ? (
         <Notice error>
-          {error}{" "}
-          <button className="text-button" onClick={reload}>
-            Try again
-          </button>
+          {t(error)}{" "}
+          <button className="text-button" onClick={reload}>{t("Try again")}</button>
         </Notice>
       ) : selectedId && !shown.length ? (
         <div className="empty-state">
           <Icon name="photo" size={30} />
-          <h3>This album is no longer available.</h3>
-          <p>The studio may have taken it down. Have a look at the other collections.</p>
+          <h3>{t("This album is no longer available.")}</h3>
+          <p>{t("The studio may have taken it down. Have a look at the other collections.")}</p>
         </div>
       ) : !shown.length ? (
         <div className="empty-state">
           <Icon name="photo" size={30} />
           <h3>
             {eventType
-              ? "No stories of this event type yet."
-              : "Every story begins with a frame."}
+              ? t("No stories of this event type yet.")
+              : t("Every story begins with a frame.")}
           </h3>
           <p>
             {eventType
-              ? "Try another event type."
-              : "The studio has not published any collections yet. Come back soon."}
+              ? t("Try another event type.")
+              : t("The studio has not published any collections yet. Come back soon.")}
           </p>
         </div>
       ) : fullPortfolio ? (
@@ -479,9 +451,7 @@ export function PortfolioSection({
         </div>
       )}
       {selectedId && (
-        <a className="text-link" href="#/portfolio">
-          ← All collections
-        </a>
+        <a className="text-link" href="#/portfolio">{t("← All collections")}</a>
       )}
     </section>
   );
@@ -585,9 +555,9 @@ function PublicCollection({
           </div>
           <h3>{collection.title}</h3>
           <span>
-            {collection.style || "ThenFrame stories"}
+            {collection.style || t("ThenFrame stories")}
             {saves != null && (
-              <span className="tf-loved-count" aria-label={`Saved ${saves} ${saves === 1 ? "time" : "times"}`}>
+              <span className="tf-loved-count" aria-label={t(saves === 1 ? "Saved {n} time" : "Saved {n} times", { n: saves })}>
                 <Icon name="heart-filled" size={13} />
                 {saves}
               </span>
@@ -595,7 +565,7 @@ function PublicCollection({
           </span>
         </a>
         {saveButton}
-        <Notice error>{error}</Notice>
+        <Notice error>{t(error)}</Notice>
       </article>
     );
   return (
@@ -625,10 +595,10 @@ function PublicCollection({
       <div className="collection-heading">
         <div>
           <span className="eyebrow">
-            {collection.style || "THENFRAME STORIES"}
+            {collection.style || t("THENFRAME STORIES")}
           </span>
           {saves != null && (
-            <span className="tf-loved-count" aria-label={`Saved ${saves} ${saves === 1 ? "time" : "times"}`}>
+            <span className="tf-loved-count" aria-label={t(saves === 1 ? "Saved {n} time" : "Saved {n} times", { n: saves })}>
               <Icon name="heart-filled" size={13} />
               {saves}
             </span>
@@ -659,20 +629,18 @@ function PublicCollection({
                 setError("");
                 setVersion((n) => n + 1);
               }}
-            >
-              Refresh photo links
-            </button>
+            >{t("Refresh photo links")}</button>
           )}
         </div>
       </div>
-      <Notice error>{error}</Notice>
+      <Notice error>{t(error)}</Notice>
       {detail ? (
         loading ? (
-          <p role="status">Loading photographs…</p>
+          <p role="status">{t("Loading photographs…")}</p>
         ) : (
           <>
             {!photos.length && (
-              <Notice>This collection has no published photographs yet.</Notice>
+              <Notice>{t("This collection has no published photographs yet.")}</Notice>
             )}
             <div className="photo-grid">
               {photos.map((photo) => (
@@ -681,7 +649,7 @@ function PublicCollection({
                     <button
                       className="photo-open"
                       onClick={() => setLightbox(photo)}
-                      aria-label={`View ${photo.caption || "photograph"}`}
+                      aria-label={photo.caption ? t("View {caption}", { caption: photo.caption }) : t("View photograph")}
                     >
                       <img
                         src={photo.url}
@@ -694,24 +662,19 @@ function PublicCollection({
                       />
                     </button>
                   ) : (
-                    <div className="photo-unavailable">
-                      Photo unavailable. Refresh photo links.
-                    </div>
+                    <div className="photo-unavailable">{t("Photo unavailable. Refresh photo links.")}</div>
                   )}
                   <figcaption>{photo.caption}</figcaption>
                 </figure>
               ))}
             </div>
             <div className="tf-album-book">
-              <a className="tf-pill" href={`#/contact/${collection.id}`}>
-                I like this style · Book your date
-              </a>
+              <a className="tf-pill" href={`#/contact/${collection.id}`}>{t("I like this style · Book your date")}</a>
             </div>
           </>
         )
       ) : (
-        <a className="text-link" href={`#/portfolio/${collection.id}`}>
-          View collection <Icon name="arrow" size={16} />
+        <a className="text-link" href={`#/portfolio/${collection.id}`}>{t("View collection ")}<Icon name="arrow" size={16} />
         </a>
       )}
       {lightbox && (
@@ -746,23 +709,18 @@ export function PortfolioPage({ client, auth, selectedId }) {
               <div className="tf-hero-slide active">
                 <PhotoSlot
                   image={PORTFOLIO_HERO_IMAGE}
-                  label="[Portfolio cover photograph]"
+                  label={t("[Portfolio cover photograph]")}
                   tone={2}
                 />
               </div>
               <div className="tf-hero-copy">
-                <h1>Portfolio</h1>
-                <p className="tf-hero-line">Every photo tells a story</p>
+                <h1>{t("Portfolio")}</h1>
+                <p className="tf-hero-line">{t("Every photo tells a story")}</p>
               </div>
             </section>
             <section className="tf-portfolio-intro page-width">
-              <p>
-                This is our portfolio of weddings and celebrations. Take a
-                peek at some of the stories we have been trusted to keep.
-              </p>
-              <p className="tf-note">
-                Tip: click an album to see all its photos.
-              </p>
+              <p>{t("This is our portfolio of weddings and celebrations. Take a peek at some of the stories we have been trusted to keep.")}</p>
+              <p className="tf-note">{t("Tip: click an album to see all its photos.")}</p>
             </section>
           </>
         )}
@@ -780,20 +738,18 @@ function PackageCard({ pkg, kind = "Photography", extras = [] }) {
       <PhotoSlot className="tf-pk-card-photo" image={null} label="" tone={1} />
       <div className="tf-pk-card-body">
         <span className="tf-pk-kind">
-          {kind}
-          {pkg.featured && <em>Most complete</em>}
+          {t(kind)}
+          {pkg.featured && <em>{t("Most complete")}</em>}
         </span>
         <h3>{pkg.name}</h3>
         <p className="tf-pk-price">{formatPrice(pkg.price)}</p>
         <ul>
-          {[...pkg.features, `Deposit ${formatPrice(pkg.deposit)} (non-refundable)`, ...extras].map((f) => (
+          {[...pkg.features.map((f) => t(f)), t("Deposit {amount} (non-refundable)", { amount: formatPrice(pkg.deposit) }), ...extras.map((f) => t(f))].map((f) => (
             <li key={f}>{f}</li>
           ))}
         </ul>
-        <p className="tf-pk-note">** Excludes transport **</p>
-        <a className="tf-pill" href="#/contact">
-          Book this package
-        </a>
+        <p className="tf-pk-note">{t("** Excludes transport **")}</p>
+        <a className="tf-pill" href="#/contact">{t("Book this package")}</a>
       </div>
     </article>
   );
@@ -805,37 +761,30 @@ export function PackagesPage({ auth }) {
       <Header auth={auth} />
       <main id="main-content" className="tf-packages-page">
         <section className="page-width tf-pk-top">
-          <h1 className="tf-pk-label">Packages</h1>
+          <h1 className="tf-pk-label">{t("Packages")}</h1>
           <div className="tf-pk-intro">
-            <h2>Your day, your way</h2>
+            <h2>{t("Your day, your way")}</h2>
             <PhotoSlot
               className="tf-pk-portrait"
               image={PACKAGES_PORTRAIT_IMAGE}
-              label="[Portrait]"
+              label={t("[Portrait]")}
               tone={3}
             />
             <div className="tf-pk-text">
-              <p>
-                ThenFrame is a wedding photography studio in Malaysia, capturing
-                akad, reception and every celebration in between.
-              </p>
-              <p>
-                Every package is shaped around your day: the traditions you
-                hold close, the people who matter and the moments you will
-                want to return to for years to come.
-              </p>
+              <p>{t("ThenFrame is a wedding photography studio in Malaysia, capturing akad, reception and every celebration in between.")}</p>
+              <p>{t("Every package is shaped around your day: the traditions you hold close, the people who matter and the moments you will want to return to for years to come.")}</p>
             </div>
           </div>
         </section>
         <section className="page-width tf-pk-banner">
           <PhotoSlot
             image={PACKAGES_BANNER_IMAGE}
-            label="[Wide wedding photograph]"
+            label={t("[Wide wedding photograph]")}
             tone={1}
           />
         </section>
         <div className="tf-pk-body">
-          <nav className="tf-chips page-width" aria-label="Package sections">
+          <nav className="tf-chips page-width" aria-label={t("Package sections")}>
             {[
               ["#/packages#photography", "Photography"],
               ["#/packages#add-ons", "Add-ons"],
@@ -844,14 +793,14 @@ export function PackagesPage({ auth }) {
               ["#/packages#contact-us", "Contact"],
             ].map(([href, label]) => (
               <a key={href} className="tf-chip" href={href}>
-                {label}
+                {t(label)}
               </a>
             ))}
           </nav>
           <section className="page-width tf-pk-section" id="photography">
             <div className="tf-pk-head">
-              <span className="tf-eyebrow">Photography</span>
-              <h2>Wedding photography</h2>
+              <span className="tf-eyebrow">{t("Photography")}</span>
+              <h2>{t("Wedding photography")}</h2>
             </div>
             <div className="tf-pk-grid">
               {PHOTO_PACKAGES.map((pkg) => (
@@ -861,13 +810,13 @@ export function PackagesPage({ auth }) {
           </section>
           <section className="page-width tf-pk-section" id="add-ons">
             <div className="tf-pk-head">
-              <span className="tf-eyebrow">Make it yours</span>
-              <h2>Add-ons</h2>
+              <span className="tf-eyebrow">{t("Make it yours")}</span>
+              <h2>{t("Add-ons")}</h2>
             </div>
             <ul className="tf-addons">
               {ADD_ONS.map((a) => (
                 <li key={a.id}>
-                  <span>{a.name}</span>
+                  <span>{t(a.name)}</span>
                   <strong>{formatPrice(a.price)}</strong>
                 </li>
               ))}
@@ -875,11 +824,11 @@ export function PackagesPage({ auth }) {
           </section>
           <section className="page-width tf-pk-section" id="videography">
             <div className="tf-pk-head">
-              <span className="tf-eyebrow">Videography</span>
-              <h2>Wedding films</h2>
+              <span className="tf-eyebrow">{t("Videography")}</span>
+              <h2>{t("Wedding films")}</h2>
             </div>
             <div className="tf-pk-grid tf-pk-grid-video">
-              <PhotoSlot className="tf-pk-video-photo" image={null} label="[Videography photograph]" tone={3} />
+              <PhotoSlot className="tf-pk-video-photo" image={null} label={t("[Videography photograph]")} tone={3} />
               {VIDEO_PACKAGES.map((pkg) => (
                 <PackageCard key={pkg.id} pkg={pkg} kind="Videography" extras={VIDEO_EXTRAS} />
               ))}
@@ -887,19 +836,19 @@ export function PackagesPage({ auth }) {
           </section>
           <section className="page-width tf-pk-section" id="terms">
             <div className="tf-pk-head">
-              <span className="tf-eyebrow">Before you book</span>
-              <h2>Terms &amp; conditions</h2>
+              <span className="tf-eyebrow">{t("Before you book")}</span>
+              <h2>{t("Terms & conditions")}</h2>
             </div>
             <div className="tf-terms">
-              {TERMS.map((t, i) => (
-                <details key={t.title} open={i === 0}>
+              {TERMS.map((term, i) => (
+                <details key={term.title} open={i === 0}>
                   <summary>
                     <span>{pad(i + 1)}</span>
-                    {t.title}
+                    {t(term.title)}
                   </summary>
                   <ul>
-                    {t.points.map((point) => (
-                      <li key={point}>{point}</li>
+                    {term.points.map((point) => (
+                      <li key={point}>{t(point)}</li>
                     ))}
                   </ul>
                 </details>
@@ -910,29 +859,22 @@ export function PackagesPage({ auth }) {
         <section className="tf-pk-contact" id="contact-us">
           <div className="page-width tf-pk-contact-inner">
             <div>
-              <blockquote>
-                “When people look at my pictures, I want them to feel the way they
-                do when they want to read a line of a poem twice.”
-              </blockquote>
-              <h2>Contact us</h2>
+              <blockquote>{t("“When people look at my pictures, I want them to feel the way they do when they want to read a line of a poem twice.”")}</blockquote>
+              <h2>{t("Contact us")}</h2>
               <ul>
                 <li>
-                  <Icon name="whatsapp" size={18} />
-                  WhatsApp: {WHATSAPP_DISPLAY}
+                  <Icon name="whatsapp" size={18} />{t("WhatsApp: ")}{WHATSAPP_DISPLAY}
                 </li>
                 <li>
-                  <Icon name="instagram" size={18} />
-                  Instagram:{" "}
+                  <Icon name="instagram" size={18} />{t("Instagram:")}{" "}
                   <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
                     {INSTAGRAM_HANDLE}
                   </a>
                 </li>
               </ul>
-              <a className="tf-pill tf-pill-light" href="#/contact">
-                Book your date
-              </a>
+              <a className="tf-pill tf-pill-light" href="#/contact">{t("Book your date")}</a>
             </div>
-            <PhotoSlot className="tf-pk-contact-photo" image={null} label="[Contact photograph]" tone={2} />
+            <PhotoSlot className="tf-pk-contact-photo" image={null} label={t("[Contact photograph]")} tone={2} />
           </div>
         </section>
       </main>
