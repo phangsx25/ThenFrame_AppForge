@@ -9,8 +9,10 @@ import {
   PhotoSlot,
   Placeholder,
   SaveAlbumButton,
+  ShareButton,
 } from "./UI";
 import { toggleSavedAlbum, useSavedAlbums } from "../lib/savedAlbums";
+import { albumLink } from "../lib/share";
 import { MOST_LOVED_MIN, listMostLoved, mostLovedCollections } from "../lib/collectionSaves";
 import { Header } from "./Layout";
 import { ReviewsSection } from "./ReviewsPage";
@@ -429,6 +431,12 @@ export function PortfolioSection({
             Try again
           </button>
         </Notice>
+      ) : selectedId && !shown.length ? (
+        <div className="empty-state">
+          <Icon name="photo" size={30} />
+          <h3>This album is no longer available.</h3>
+          <p>The studio may have taken it down. Have a look at the other collections.</p>
+        </div>
       ) : !shown.length ? (
         <div className="empty-state">
           <Icon name="photo" size={30} />
@@ -636,6 +644,13 @@ function PublicCollection({
         </div>
         <div className="collection-actions">
           {saveButton}
+          {detail && (
+            <ShareButton
+              title={collection.title}
+              text={`${collection.title} by ThenFrame`}
+              url={() => albumLink(collection.id)}
+            />
+          )}
           {detail && (
             <a className="tf-pill" href={`#/contact/${collection.id}`}>
               I like this style · Book your date

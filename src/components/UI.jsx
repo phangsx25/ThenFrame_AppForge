@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { shareLink } from "../lib/share";
 import {
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
@@ -60,6 +61,14 @@ export function Icon({ name = "camera", size = 20 }) {
     "chevron-left": <path d="m15 5-7 7 7 7" />,
     "chevron-right": <path d="m9 5 7 7-7 7" />,
     close: <path d="M6 6l12 12M18 6 6 18" />,
+    share: (
+      <>
+        <circle cx="18" cy="5" r="2.5" />
+        <circle cx="6" cy="12" r="2.5" />
+        <circle cx="18" cy="19" r="2.5" />
+        <path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4" />
+      </>
+    ),
     heart: <path d="M12 20s-7-4.4-9-8.6C1.6 8.2 3.6 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.4 3.2 4 6.4C19 15.6 12 20 12 20z" />,
     "heart-filled": <path fill="currentColor" d="M12 20s-7-4.4-9-8.6C1.6 8.2 3.6 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.4 3.2 4 6.4C19 15.6 12 20 12 20z" />,
     menu: <path d="M3 7h18M3 12h18M3 17h18" />,
@@ -116,6 +125,48 @@ export function SaveAlbumButton({ collection, saved, onToggle, className = "" })
       <Icon name={saved ? "heart-filled" : "heart"} size={18} />
       <span>{saved ? "Saved" : "Save"}</span>
     </button>
+  );
+}
+// US16: shares a link on phones (share sheet) or copies it on computers.
+export function ShareButton({ title, text, url, label = "Share", className = "button-outline small" }) {
+  const [state, setState] = useState("");
+  useEffect(() => {
+    if (state !== "copied") return;
+    const t = setTimeout(() => setState(""), 2500);
+    return () => clearTimeout(t);
+  }, [state]);
+  return (
+    <span className="tf-share">
+      <button
+        type="button"
+        className={className}
+        onClick={async (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          try {
+            const result = await shareLink({ title, text, url: url() });
+            setState(result === "copied" ? "copied" : "");
+          } catch {
+            setState("manual");
+          }
+        }}
+      >
+        <Icon name="share" size={16} />
+        <span>{label}</span>
+      </button>
+      <span className="tf-share-status" role="status">
+        {state === "copied" ? "Link copied" : ""}
+      </span>
+      {state === "manual" && (
+        <input
+          className="tf-share-manual"
+          readOnly
+          value={url()}
+          aria-label="Link to copy"
+          onFocus={(e) => e.target.select()}
+        />
+      )}
+    </span>
   );
 }
 export function Wordmark({ light = false }) {

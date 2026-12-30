@@ -12,7 +12,7 @@ import { ContactPage } from "./components/ContactPage";
 import { HeritagePage } from "./components/HeritagePage";
 import { HeritageAdminPage } from "./components/HeritageAdminPage";
 import BookingPage from "./components/BookingPage";
-import SavedPage from "./components/SavedPage";
+import SavedPage, { SharedListPage } from "./components/SavedPage";
 import { ReviewFormPage, ReviewsPage } from "./components/ReviewsPage";
 import ReviewsAdminPage from "./components/ReviewsAdminPage";
 import ReportsPage from "./components/ReportsPage";
@@ -208,6 +208,8 @@ export default function App({ client = supabase }) {
   else if (route === "/packages") page = <PackagesPage auth={auth} />;
   else if (route === "/heritage") page = <HeritagePage client={client} auth={auth} />;
   else if (route === "/saved") page = <SavedPage client={client} auth={auth} />;
+  else if (route.startsWith("/shared/") || route === "/shared")
+    page = <SharedListPage key={route} client={client} auth={auth} route={route} />;
   else if (route === "/reviews") page = <ReviewsPage client={client} auth={auth} />;
   else if (route === "/review" || route.startsWith("/review/"))
     page = <ReviewFormPage key={route} client={client} auth={auth} token={route.split("/")[2] || ""} />;
@@ -267,6 +269,8 @@ function isPublicRoute(route) {
   return (
     ["/", "/packages", "/saved", "/portfolio", "/contact", "/heritage", "/reviews", "/review"].includes(route) ||
     route.startsWith("/review/") ||
+    route === "/shared" ||
+    route.startsWith("/shared/") ||
     route.startsWith("/portfolio/") ||
     route.startsWith("/contact/")
   );
