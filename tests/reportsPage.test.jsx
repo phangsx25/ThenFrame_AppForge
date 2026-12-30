@@ -32,7 +32,7 @@ describe("ReportsPage (US17)", () => {
     expect(await screen.findByText("Aina & Hakim")).toBeInTheDocument();
     expect(screen.getByText("ThenFrame studio report · December 2026")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Print" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Export CSV" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Export Excel" })).toBeInTheDocument();
   });
 
   it("says each section is empty for a month with no data (AC02, AC07)", async () => {

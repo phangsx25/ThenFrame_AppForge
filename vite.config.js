@@ -11,6 +11,8 @@ export default defineConfig({
       registerType: "autoUpdate",
       workbox: {
         cleanupOutdatedCaches: true,
+        // The Excel export library (US17) is only for the admin; load it on demand.
+        globIgnores: ["**/exceljs*.js"],
         clientsClaim: true,
         skipWaiting: true,
       },

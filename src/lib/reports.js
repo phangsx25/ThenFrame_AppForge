@@ -1,4 +1,4 @@
-import { ENQUIRY_STATUSES, PAYMENT_LABELS, STATUS_LABELS, paymentStatusFor, paymentSummary } from "./enquiries";
+import { ENQUIRY_STATUSES, STATUS_LABELS, paymentSummary } from "./enquiries";
 import { formatDay, packageName } from "./overview";
 import { reviewVisibility } from "./reviews";
 
@@ -58,12 +58,7 @@ export function monthlyReport({ enquiries = [], reviews = [], saves = {}, collec
         reference: e.reference,
         date: e.shoot_date,
         couple: e.name,
-        eventType: e.event_type || "",
-        venue: e.venue || "",
         package: (e.packages || []).map(packageName).join(" + ") || "—",
-        addOns: (e.add_ons || []).map(packageName).join(" + "),
-        payment: PAYMENT_LABELS[paymentStatusFor(pay.total, pay.received)],
-        delivered: e.delivered_at ? monthOfDay(e.delivered_at) : "",
         total: pay.total,
         paid: pay.received,
         balance: pay.balance,
@@ -113,77 +108,146 @@ export function monthlyReport({ enquiries = [], reviews = [], saves = {}, collec
   };
 }
 
-const csvCell = (value) => {
-  const text = String(value ?? "");
-  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-};
-
-// Amounts as plain numbers with 2 decimals, so Excel can add them up.
-const money = (amount) => Number(amount || 0).toFixed(2);
+const WINE = "FF6E1A16";
+const LINE = { style: "thin", color: { argb: "FFD9CFCB" } };
+const BOX = { top: LINE, left: LINE, bottom: LINE, right: LINE };
+const RM = '#,##0.00';
 
 // "30 Dec 2026, 14:05" for when the report was made.
 const stamp = (date) =>
   `${formatDay(monthOfDay(date))}, ${pad(date.getHours())}:${pad(date.getMinutes())}`;
 
-// The whole report as one CSV file (US17 AC08): a title block, the summary,
-// the bookings table with totals, enquiries by status and reviews. It starts
-// with a byte-order mark so Excel reads "—" and other characters correctly.
-export function reportCsv(report, generatedAt = new Date()) {
-  const b = report.bookings;
-  const rows = [
-    ["ThenFrame Creative — Monthly Studio Report"],
-    ["Report period", monthLabel(report.month)],
-    ["Generated", stamp(generatedAt)],
-    ["Amounts", "Malaysian Ringgit (RM)"],
-    [],
-    ["SUMMARY"],
-    ["Measure", "Value", "Notes"],
-    ["Enquiries received", report.enquiries.count, `Last month: ${report.enquiries.lastMonth}`],
-    ["Bookings confirmed", report.confirmed.count, `${report.confirmed.rate}% of enquiries received this month`],
-    ["Payments collected (RM)", money(report.collected), "Received on shoots dated this month"],
-    ["Still to collect (RM)", money(report.toCollect), "Balance on shoots dated this month"],
-    ["Shoots delivered", report.delivered, "Drive link sent this month"],
-    [],
-    ["BOOKINGS"],
-    ["No.", "Shoot date", "Reference", "Couple", "Event", "Venue", "Package", "Add-ons", "Total (RM)", "Paid (RM)", "Balance (RM)", "Payment", "Status", "Delivered"],
-    ...b.map((x, i) => [
-      i + 1,
-      formatDay(x.date),
-      x.reference,
-      x.couple,
-      x.eventType,
-      x.venue,
-      x.package,
-      x.addOns,
-      money(x.total),
-      money(x.paid),
-      money(x.balance),
-      x.payment,
-      x.status,
-      x.delivered ? formatDay(x.delivered) : "",
-    ]),
-    b.length
-      ? ["", "", "", `Total (${b.length} ${b.length === 1 ? "booking" : "bookings"})`, "", "", "", "", money(report.totals.total), money(report.totals.paid), money(report.totals.balance), "", "", ""]
-      : ["", "No shoots this month"],
-    [],
-    ["ENQUIRIES BY STATUS"],
-    ["Status", "Count", "Share (%)"],
-    ...report.byStatus.map((s) => [s.label, s.count, s.share]),
-    ["Total", report.enquiries.count, report.enquiries.count ? 100 : 0],
-    [],
-    ["REVIEWS"],
-    ["Measure", "Value"],
-    ["New reviews", report.reviews.count],
-    ["Average rating (out of 5)", report.reviews.average === null ? "—" : report.reviews.average.toFixed(1)],
-    ["Shown on the website", report.reviews.shown],
-    ["Hidden by the studio", report.reviews.hidden],
-    ["Private", report.reviews.private],
-    [],
-    ["MOST SAVED COLLECTIONS (ALL TIME)"],
-    ["Rank", "Collection", "Saves"],
-    ...(report.topSaved.length ? report.topSaved.map((c, i) => [i + 1, c.title, c.saves]) : [["", "No saved collections yet"]]),
-    [],
-    ["Figures come from the ThenFrame booking system. Example reviews are not counted."],
+// The bookings table as a styled Excel sheet laid out like a printed studio
+// report form (US17 AC08): a letterhead, the report period, the table with a
+// totals row, and a "prepared by" line. ExcelJS is passed in so the page can
+// load it only when the admin exports.
+export function buildReportWorkbook(ExcelJS, report, generatedAt = new Date()) {
+  const wb = new ExcelJS.Workbook();
+  wb.creator = "ThenFrame Creative";
+  wb.created = generatedAt;
+  const ws = wb.addWorksheet(monthLabel(report.month), {
+    pageSetup: { paperSize: 9, orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0, margins: { left: 0.5, right: 0.5, top: 0.6, bottom: 0.6, header: 0.3, footer: 0.3 } },
+    headerFooter: { oddFooter: "&LThenFrame Creative — Monthly Bookings Report&RPage &P of &N" },
+    views: [{ showGridLines: false }],
+  });
+  ws.columns = [
+    { key: "no", width: 6 },
+    { key: "date", width: 14 },
+    { key: "ref", width: 12 },
+    { key: "couple", width: 26 },
+    { key: "package", width: 30 },
+    { key: "total", width: 14 },
+    { key: "paid", width: 14 },
+    { key: "balance", width: 14 },
+    { key: "status", width: 13 },
   ];
-  return "\uFEFF" + rows.map((row) => row.map(csvCell).join(",")).join("\r\n");
+  const last = "I";
+
+  // Letterhead
+  ws.mergeCells(`A1:${last}1`);
+  Object.assign(ws.getCell("A1"), { value: "THENFRAME CREATIVE" });
+  ws.getCell("A1").font = { name: "Calibri", size: 18, bold: true, color: { argb: WINE } };
+  ws.mergeCells(`A2:${last}2`);
+  ws.getCell("A2").value = "Wedding Photography & Videography Studio";
+  ws.getCell("A2").font = { size: 10, italic: true, color: { argb: "FF7A6F6B" } };
+  ws.getRow(3).height = 6;
+  for (let c = 1; c <= 9; c += 1) ws.getRow(3).getCell(c).border = { bottom: { style: "medium", color: { argb: WINE } } };
+
+  ws.mergeCells(`A5:${last}5`);
+  ws.getCell("A5").value = "MONTHLY BOOKINGS REPORT";
+  ws.getCell("A5").font = { size: 14, bold: true };
+  ws.getCell("A5").alignment = { horizontal: "center" };
+
+  const info = [
+    ["Report period:", monthLabel(report.month), "Generated:", stamp(generatedAt)],
+    ["Bookings:", `${report.bookings.length}`, "Currency:", "Malaysian Ringgit (RM)"],
+  ];
+  info.forEach(([l1, v1, l2, v2], i) => {
+    const row = 7 + i;
+    ws.getCell(`A${row}`).value = l1;
+    ws.mergeCells(`A${row}:B${row}`);
+    ws.getCell(`C${row}`).value = v1;
+    ws.mergeCells(`C${row}:D${row}`);
+    ws.getCell(`F${row}`).value = l2;
+    ws.getCell(`G${row}`).value = v2;
+    ws.mergeCells(`G${row}:${last}${row}`);
+    for (const ref of [`A${row}`, `F${row}`]) ws.getCell(ref).font = { bold: true, color: { argb: "FF7A6F6B" } };
+  });
+
+  // Table
+  const head = ws.getRow(10);
+  head.values = ["No.", "Shoot date", "Reference", "Couple", "Package", "Total (RM)", "Paid (RM)", "Balance (RM)", "Status"];
+  head.height = 22;
+  head.eachCell((cell, col) => {
+    cell.font = { bold: true, color: { argb: "FFFFFFFF" } };
+    cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: WINE } };
+    cell.alignment = { vertical: "middle", horizontal: col >= 6 && col <= 8 ? "right" : col === 1 ? "center" : "left", indent: col === 1 ? 0 : 1 };
+    cell.border = BOX;
+  });
+  ws.views = [{ state: "frozen", ySplit: 10, showGridLines: false }];
+
+  let r = 11;
+  if (!report.bookings.length) {
+    ws.mergeCells(`A${r}:${last}${r}`);
+    ws.getCell(`A${r}`).value = `No shoots in ${monthLabel(report.month)}.`;
+    ws.getCell(`A${r}`).font = { italic: true, color: { argb: "FF7A6F6B" } };
+    ws.getCell(`A${r}`).alignment = { horizontal: "center" };
+    ws.getCell(`A${r}`).border = BOX;
+    r += 1;
+  }
+  report.bookings.forEach((b, i) => {
+    const row = ws.getRow(r);
+    row.values = [i + 1, formatDay(b.date), b.reference, b.couple, b.package, b.total, b.paid, b.balance, b.status];
+    row.height = 20;
+    row.eachCell({ includeEmpty: true }, (cell, col) => {
+      cell.border = BOX;
+      cell.alignment = { vertical: "middle", horizontal: col === 1 ? "center" : col >= 6 && col <= 8 ? "right" : "left", indent: col === 1 ? 0 : 1 };
+      if (i % 2) cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF8F3F1" } };
+      if (col >= 6 && col <= 8) cell.numFmt = RM;
+    });
+    r += 1;
+  });
+  const first = 11;
+  const lastData = r - 1;
+  const total = ws.getRow(r);
+  total.values = ["", "", "", "TOTAL", "", report.totals.total, report.totals.paid, report.totals.balance, ""];
+  if (report.bookings.length) {
+    ["F", "G", "H"].forEach((col, k) => {
+      ws.getCell(`${col}${r}`).value = {
+        formula: `SUM(${col}${first}:${col}${lastData})`,
+        result: [report.totals.total, report.totals.paid, report.totals.balance][k],
+      };
+    });
+  }
+  total.height = 22;
+  total.eachCell({ includeEmpty: true }, (cell, col) => {
+    if (col > 9) return;
+    cell.font = { bold: true };
+    cell.alignment = { vertical: "middle", horizontal: col >= 6 && col <= 8 ? "right" : "left", indent: 1 };
+    cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFEFE4E0" } };
+    cell.border = { ...BOX, top: { style: "medium", color: { argb: WINE } } };
+    if (col >= 6 && col <= 8) cell.numFmt = RM;
+  });
+
+  // Sign-off, as on a paper form
+  r += 3;
+  ws.getCell(`A${r}`).value = "Prepared by:";
+  ws.getCell(`F${r}`).value = "Checked by:";
+  r += 2;
+  for (const [from, to] of [["A", "D"], ["F", last]]) {
+    for (let c = from.charCodeAt(0); c <= to.charCodeAt(0); c += 1)
+      ws.getCell(`${String.fromCharCode(c)}${r}`).border = { bottom: { style: "thin", color: { argb: "FF000000" } } };
+  }
+  r += 1;
+  ws.getCell(`A${r}`).value = "Name / Signature / Date";
+  ws.getCell(`F${r}`).value = "Name / Signature / Date";
+  for (const ref of [`A${r}`, `F${r}`]) ws.getCell(ref).font = { size: 9, color: { argb: "FF7A6F6B" } };
+  r += 2;
+  ws.mergeCells(`A${r}:${last}${r}`);
+  ws.getCell(`A${r}`).value =
+    "Bookings are booked and completed shoots dated in the report period. Figures come from the ThenFrame booking system.";
+  ws.getCell(`A${r}`).font = { size: 9, italic: true, color: { argb: "FF7A6F6B" } };
+
+  ws.pageSetup.printArea = `A1:${last}${r}`;
+  return wb;
 }

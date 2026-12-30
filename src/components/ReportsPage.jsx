@@ -5,7 +5,7 @@ import { listAllReviews } from "../lib/reviews";
 import { listSaveCounts } from "../lib/collectionSaves";
 import { listCollections } from "../lib/gallery";
 import { formatDay } from "../lib/overview";
-import { reportCsv, monthKey, monthLabel, monthlyReport } from "../lib/reports";
+import { buildReportWorkbook, monthKey, monthLabel, monthlyReport } from "../lib/reports";
 
 // US17: a monthly report of enquiries, bookings, payments and reviews that the
 // admin can print or export. The page sits behind the admin login, and every
@@ -39,16 +39,31 @@ export default function ReportsPage({ client, today = new Date() }) {
   const show = (value) => (loading ? "—" : value);
   const change = r.enquiries.change;
 
-  function exportCsv() {
-    const blob = new Blob([reportCsv(r)], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `thenframe-monthly-report-${month}.csv`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
+  const [exporting, setExporting] = useState(false);
+
+  async function exportExcel() {
+    setExporting(true);
+    setError("");
+    try {
+      // Loaded only when the admin exports, so the website stays light.
+      const { default: ExcelJS } = await import("exceljs");
+      const buffer = await buildReportWorkbook(ExcelJS, r).xlsx.writeBuffer();
+      const blob = new Blob([buffer], {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `ThenFrame-bookings-report-${month}.xlsx`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      setError(`The report couldn't be exported. ${e.message}`);
+    } finally {
+      setExporting(false);
+    }
   }
 
   return (
@@ -68,8 +83,8 @@ export default function ReportsPage({ client, today = new Date() }) {
           <button type="button" className="button-outline small" onClick={() => window.print()}>
             Print
           </button>
-          <button type="button" className="button-outline small" onClick={exportCsv} disabled={loading}>
-            Export CSV
+          <button type="button" className="button-outline small" onClick={exportExcel} disabled={loading || exporting}>
+            {exporting ? "Exporting…" : "Export Excel"}
           </button>
         </div>
       </div>
