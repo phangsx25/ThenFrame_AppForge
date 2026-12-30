@@ -1,0 +1,201 @@
+{
+  "sprint": 4,
+  "start": "2026-12-24",
+  "end": "2027-01-06",
+  "timezone": "Asia/Kuala_Lumpur",
+  "totalPoints": 16,
+  "estimateSource": "../PRODUCT_BACKLOG.md: US13=2, US14=5, US15=2, US16=2, US17=5",
+  "snapshots": [
+    {
+      "date": "2026-12-31",
+      "recordedAt": "2026-12-30T16:14:27.989Z",
+      "completedPoints": 0,
+      "remainingPoints": 16,
+      "stories": [
+        {
+          "id": "US13",
+          "points": 2,
+          "status": "Open (subtasks remaining)",
+          "url": "https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/42"
+        },
+        {
+          "id": "US14",
+          "points": 5,
+          "status": "Open (subtasks remaining)",
+          "url": "https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/43"
+        },
+        {
+          "id": "US15",
+          "points": 2,
+          "status": "Open (subtasks remaining)",
+          "url": "https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/49"
+        },
+        {
+          "id": "US16",
+          "points": 2,
+          "status": "Open (subtasks remaining)",
+          "url": "https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/50"
+        },
+        {
+          "id": "US17",
+          "points": 5,
+          "status": "Open (subtasks remaining)",
+          "url": "https://github.com/phangsx25/AppDev_G03_AppForge_ThenFrame/issues/51"
+        }
+      ]
+    }
+  ],
+  "method": "Story points split evenly across each story's subtasks; a subtask burns its share on the day it is closed (Kuala Lumpur time).",
+  "subtasks": [
+    {
+      "story": "US13",
+      "number": 129,
+      "closedAt": "2026-12-30T11:42:28Z"
+    },
+    {
+      "story": "US13",
+      "number": 130,
+      "closedAt": "2026-12-30T10:53:08Z"
+    },
+    {
+      "story": "US13",
+      "number": 131,
+      "closedAt": "2026-12-30T10:53:13Z"
+    },
+    {
+      "story": "US13",
+      "number": 132,
+      "closedAt": null
+    },
+    {
+      "story": "US14",
+      "number": 134,
+      "closedAt": "2026-12-30T16:06:11Z"
+    },
+    {
+      "story": "US14",
+      "number": 135,
+      "closedAt": "2026-12-30T16:06:16Z"
+    },
+    {
+      "story": "US14",
+      "number": 136,
+      "closedAt": "2026-12-30T16:12:25Z"
+    },
+    {
+      "story": "US14",
+      "number": 137,
+      "closedAt": null
+    },
+    {
+      "story": "US15",
+      "number": 148,
+      "closedAt": "2026-12-30T10:53:29Z"
+    },
+    {
+      "story": "US15",
+      "number": 149,
+      "closedAt": "2026-12-30T10:53:35Z"
+    },
+    {
+      "story": "US15",
+      "number": 150,
+      "closedAt": null
+    },
+    {
+      "story": "US16",
+      "number": 151,
+      "closedAt": "2026-12-30T16:06:20Z"
+    },
+    {
+      "story": "US16",
+      "number": 152,
+      "closedAt": "2026-12-30T16:06:25Z"
+    },
+    {
+      "story": "US16",
+      "number": 153,
+      "closedAt": "2026-12-30T16:06:29Z"
+    },
+    {
+      "story": "US16",
+      "number": 154,
+      "closedAt": null
+    },
+    {
+      "story": "US17",
+      "number": 155,
+      "closedAt": "2026-12-30T16:06:33Z"
+    },
+    {
+      "story": "US17",
+      "number": 156,
+      "closedAt": "2026-12-30T16:06:38Z"
+    },
+    {
+      "story": "US17",
+      "number": 157,
+      "closedAt": "2026-12-30T16:06:42Z"
+    },
+    {
+      "story": "US17",
+      "number": 158,
+      "closedAt": "2026-12-30T16:06:46Z"
+    },
+    {
+      "story": "US17",
+      "number": 159,
+      "closedAt": null
+    }
+  ],
+  "subtaskBurndown": [
+    {
+      "date": "2026-12-24",
+      "closedSubtasks": 0,
+      "completedPoints": 0,
+      "remainingPoints": 16
+    },
+    {
+      "date": "2026-12-25",
+      "closedSubtasks": 0,
+      "completedPoints": 0,
+      "remainingPoints": 16
+    },
+    {
+      "date": "2026-12-26",
+      "closedSubtasks": 0,
+      "completedPoints": 0,
+      "remainingPoints": 16
+    },
+    {
+      "date": "2026-12-27",
+      "closedSubtasks": 0,
+      "completedPoints": 0,
+      "remainingPoints": 16
+    },
+    {
+      "date": "2026-12-28",
+      "closedSubtasks": 0,
+      "completedPoints": 0,
+      "remainingPoints": 16
+    },
+    {
+      "date": "2026-12-29",
+      "closedSubtasks": 0,
+      "completedPoints": 0,
+      "remainingPoints": 16
+    },
+    {
+      "date": "2026-12-30",
+      "closedSubtasks": 5,
+      "completedPoints": 2.83,
+      "remainingPoints": 13.17
+    },
+    {
+      "date": "2026-12-31",
+      "closedSubtasks": 15,
+      "completedPoints": 12.08,
+      "remainingPoints": 3.92
+    }
+  ]
+}
