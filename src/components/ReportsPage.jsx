@@ -5,7 +5,7 @@ import { listAllReviews } from "../lib/reviews";
 import { listSaveCounts } from "../lib/collectionSaves";
 import { listCollections } from "../lib/gallery";
 import { formatDay } from "../lib/overview";
-import { bookingsCsv, monthKey, monthLabel, monthlyReport } from "../lib/reports";
+import { reportCsv, monthKey, monthLabel, monthlyReport } from "../lib/reports";
 
 // US17: a monthly report of enquiries, bookings, payments and reviews that the
 // admin can print or export. The page sits behind the admin login, and every
@@ -40,11 +40,11 @@ export default function ReportsPage({ client, today = new Date() }) {
   const change = r.enquiries.change;
 
   function exportCsv() {
-    const blob = new Blob([bookingsCsv(r)], { type: "text/csv;charset=utf-8" });
+    const blob = new Blob([reportCsv(r)], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `thenframe-bookings-${month}.csv`;
+    link.download = `thenframe-monthly-report-${month}.csv`;
     document.body.appendChild(link);
     link.click();
     link.remove();

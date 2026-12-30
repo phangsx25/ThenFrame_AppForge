@@ -1,5 +1,5 @@
-import { ENQUIRY_STATUSES, STATUS_LABELS, paymentSummary } from "./enquiries";
-import { packageName } from "./overview";
+import { ENQUIRY_STATUSES, PAYMENT_LABELS, STATUS_LABELS, paymentStatusFor, paymentSummary } from "./enquiries";
+import { formatDay, packageName } from "./overview";
 import { reviewVisibility } from "./reviews";
 
 // US17: the monthly studio report. Every figure is worked out here from the
@@ -34,6 +34,12 @@ export function monthOf(value) {
   return Number.isNaN(date.getTime()) ? "" : monthKey(date);
 }
 
+// "2026-12-28" for a timestamp, in the admin's time zone.
+function monthOfDay(value) {
+  const date = new Date(value);
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
 const share = (part, whole) => (whole ? Math.round((part / whole) * 100) : 0);
 
 export function monthlyReport({ enquiries = [], reviews = [], saves = {}, collections = [] }, month) {
@@ -52,7 +58,12 @@ export function monthlyReport({ enquiries = [], reviews = [], saves = {}, collec
         reference: e.reference,
         date: e.shoot_date,
         couple: e.name,
+        eventType: e.event_type || "",
+        venue: e.venue || "",
         package: (e.packages || []).map(packageName).join(" + ") || "—",
+        addOns: (e.add_ons || []).map(packageName).join(" + "),
+        payment: PAYMENT_LABELS[paymentStatusFor(pay.total, pay.received)],
+        delivered: e.delivered_at ? monthOfDay(e.delivered_at) : "",
         total: pay.total,
         paid: pay.received,
         balance: pay.balance,
@@ -104,15 +115,75 @@ export function monthlyReport({ enquiries = [], reviews = [], saves = {}, collec
 
 const csvCell = (value) => {
   const text = String(value ?? "");
-  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 };
 
-// The bookings table as CSV, with a totals row (US17 AC08).
-export function bookingsCsv(report) {
+// Amounts as plain numbers with 2 decimals, so Excel can add them up.
+const money = (amount) => Number(amount || 0).toFixed(2);
+
+// "30 Dec 2026, 14:05" for when the report was made.
+const stamp = (date) =>
+  `${formatDay(monthOfDay(date))}, ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+
+// The whole report as one CSV file (US17 AC08): a title block, the summary,
+// the bookings table with totals, enquiries by status and reviews. It starts
+// with a byte-order mark so Excel reads "—" and other characters correctly.
+export function reportCsv(report, generatedAt = new Date()) {
+  const b = report.bookings;
   const rows = [
-    ["Date", "Reference", "Couple", "Package", "Total (RM)", "Paid (RM)", "Balance (RM)", "Status"],
-    ...report.bookings.map((b) => [b.date, b.reference, b.couple, b.package, b.total, b.paid, b.balance, b.status]),
-    ["Total", "", `${report.bookings.length} bookings`, "", report.totals.total, report.totals.paid, report.totals.balance, ""],
+    ["ThenFrame Creative — Monthly Studio Report"],
+    ["Report period", monthLabel(report.month)],
+    ["Generated", stamp(generatedAt)],
+    ["Amounts", "Malaysian Ringgit (RM)"],
+    [],
+    ["SUMMARY"],
+    ["Measure", "Value", "Notes"],
+    ["Enquiries received", report.enquiries.count, `Last month: ${report.enquiries.lastMonth}`],
+    ["Bookings confirmed", report.confirmed.count, `${report.confirmed.rate}% of enquiries received this month`],
+    ["Payments collected (RM)", money(report.collected), "Received on shoots dated this month"],
+    ["Still to collect (RM)", money(report.toCollect), "Balance on shoots dated this month"],
+    ["Shoots delivered", report.delivered, "Drive link sent this month"],
+    [],
+    ["BOOKINGS"],
+    ["No.", "Shoot date", "Reference", "Couple", "Event", "Venue", "Package", "Add-ons", "Total (RM)", "Paid (RM)", "Balance (RM)", "Payment", "Status", "Delivered"],
+    ...b.map((x, i) => [
+      i + 1,
+      formatDay(x.date),
+      x.reference,
+      x.couple,
+      x.eventType,
+      x.venue,
+      x.package,
+      x.addOns,
+      money(x.total),
+      money(x.paid),
+      money(x.balance),
+      x.payment,
+      x.status,
+      x.delivered ? formatDay(x.delivered) : "",
+    ]),
+    b.length
+      ? ["", "", "", `Total (${b.length} ${b.length === 1 ? "booking" : "bookings"})`, "", "", "", "", money(report.totals.total), money(report.totals.paid), money(report.totals.balance), "", "", ""]
+      : ["", "No shoots this month"],
+    [],
+    ["ENQUIRIES BY STATUS"],
+    ["Status", "Count", "Share (%)"],
+    ...report.byStatus.map((s) => [s.label, s.count, s.share]),
+    ["Total", report.enquiries.count, report.enquiries.count ? 100 : 0],
+    [],
+    ["REVIEWS"],
+    ["Measure", "Value"],
+    ["New reviews", report.reviews.count],
+    ["Average rating (out of 5)", report.reviews.average === null ? "—" : report.reviews.average.toFixed(1)],
+    ["Shown on the website", report.reviews.shown],
+    ["Hidden by the studio", report.reviews.hidden],
+    ["Private", report.reviews.private],
+    [],
+    ["MOST SAVED COLLECTIONS (ALL TIME)"],
+    ["Rank", "Collection", "Saves"],
+    ...(report.topSaved.length ? report.topSaved.map((c, i) => [i + 1, c.title, c.saves]) : [["", "No saved collections yet"]]),
+    [],
+    ["Figures come from the ThenFrame booking system. Example reviews are not counted."],
   ];
-  return rows.map((row) => row.map(csvCell).join(",")).join("\r\n");
+  return "\uFEFF" + rows.map((row) => row.map(csvCell).join(",")).join("\r\n");
 }
