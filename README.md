@@ -2,26 +2,25 @@
 
 [Backlog](docs/PRODUCT_BACKLOG.md) | [Daily Log](docs/daily-log.md) | [Sprint 1](docs/sprint-1/README.md) | [Sprint 2](docs/sprint-2/README.md) | [Sprint 3](docs/sprint-3/README.md) | [Sprint 4](docs/sprint-4/README.md)
 
-Wedding photography portfolio and gallery management PWA.
+Wedding photography portfolio, booking and gallery management PWA for a partner studio.
+
+**Live site:** https://then-frame-app-forge.vercel.app
 
 Browse the [documentation index](docs/README.md) for sprint plans, daily logs,
-test reports, user review and progress tracking.
-
-Product requirements, user stories and Sprint 1 acceptance criteria are in
-[PRODUCT_BACKLOG.md](docs/PRODUCT_BACKLOG.md), transcribed from the original backlog PDF.
-Sprint progress is shown in [Sprint 1 Burndown](docs/sprint-1/sprint1-burndown.md).
-Manage task statuses on the [GitHub Projects Kanban](https://github.com/users/phangsx25/projects/1).
-Hourly burndown synchronization is configured in GitHub Actions; see
+test reports, user reviews and progress tracking. Product requirements are in the
+[product backlog](docs/PRODUCT_BACKLOG.md) and each sprint's user stories.
+Task statuses are managed on the [GitHub Projects Kanban](https://github.com/users/phangsx25/projects/1).
+Hourly burndown synchronization runs in GitHub Actions; see
 [activation and credential setup](docs/BURNDOWN_SYNC.md).
 
 ## Stack
 
 - Frontend: React, Vite, Tailwind CSS
 - PWA: vite-plugin-pwa; shared ThenFrame wordmark icons for desktop, Android and Apple devices
-- Backend, database, Auth and Storage: Supabase
+- Backend, database, Auth and Storage: Supabase (home page photos load from the studio's Cloudflare R2)
 - Hosting: Vercel
 - Testing: Vitest and manual testing
-- Planned AI: Gemini API to help customers write their enquiry message (US10) and an FAQ chatbot (US09)
+- AI: Gemini API for the FAQ assistant, called from a Supabase Edge Function
 - Runtime: Node.js 24 or newer (24 LTS recommended) and npm
 - Repository, collaboration and Kanban: GitHub
 
@@ -45,34 +44,30 @@ Only the URL and publishable key belong in browser configuration. Never commit
 passwords, secret/service-role keys or `.env.local`. Restart Vite after env changes.
 Use the agreed existing Supabase project; do not recreate or clear its tables.
 
-## Implemented scope
+## Features on the live site
 
-- US01: registration, username/password login, sessions, logout and email-based password recovery. Customers and admins use username/password only; usernames can be changed in Account settings.
-- US02: admin login and profile-role checks; protected pages fail closed.
-- US03: collection/photo CRUD, captions, Public/Private visibility and JPG/JPEG,
-  PNG or WebP uploads up to 8 MB. Admins can confirm deletion of a collection
-  together with its photos and stored files; partial failures are reported.
-- US04: public collections, search/event-type filtering, details and photo viewer.
-- US01 was retired after the Sprint 1 review: there are no customer accounts;
-  only the studio admin logs in.
-- Public site (redesigned 19 November, #76): Packages page and a Contact page whose
-  enquiry form opens the studio's WhatsApp.
-- Booking and Heritage navigation currently show later-sprint notices.
+| Sprint | Stories |
+| --- | --- |
+| 1 | Studio admin login (US02), gallery upload and management (US03), public portfolio browsing (US04). Customer registration (US01) was retired: there are no customer accounts. |
+| 2 | Booking enquiry form with WhatsApp (US05), enquiry, booking and payment tracking (US06), Malay wedding heritage guide (US07) and its admin editor (US08). |
+| 3 | AI FAQ assistant in English and Malay (US09), customer reviews (US10), one-use feedback links and review moderation (US11), Most Loved collections (US12). |
 
-UI uses the wine editorial theme and intentional placeholders. Public photographs
-come from Supabase. Enquiries and booking/consultation management (US05–US06), Heritage (US07), AI help writing the enquiry message (US10), FAQ chatbot (US09) and feedback (US11) remain planned. Private albums (US08–US09) were retired on 19 November at the studio's request. No AI photo categorization is planned or implemented.
+**Sprint 4, in progress on the `sprint-4` branch and not yet live:** booking
+confirmation and reminders (US13), English / BM toggle (US14), saved enquiry
+drafts (US15), sharing albums with family (US16) and a monthly studio report (US17).
+See [Sprint 4](docs/sprint-4/README.md).
 
 ## Portfolio classification
 
 Collections use event types: Akad / Nikah, Reception, Akad & Reception, Engagement, Pre/Post Wedding, Others. Admin and visitor screens use the same Event type terminology. The existing database `style` column stores this value for compatibility; no columns or existing collection values are removed. Legacy custom values remain editable until the owner reclassifies them. Portfolio uploads remain photographs only, with the existing 8 MB limit.
 
-## Username login
+## Admin login
 
-New registrations require a unique username (3–40 characters, starting with a letter; letters, numbers and underscores). Names are case-insensitive. Email is still required for confirmation and password recovery.
-
-The `username-login` Supabase Edge Function privately resolves usernames and verifies passwords through Auth. A service-only RPC limits attempts to 10 per username per 15 minutes; generic failures do not disclose emails. Its platform JWT check is disabled because it is a pre-login credential exchange, while password validation is performed inside the handler. Both login forms accept username/password only. Assign and communicate usernames to existing users before enabling the frontend; their passwords and roles remain unchanged.
-
-The additive migration in `supabase/migrations/20261115104633_username_login.sql` preserves existing roles, emails and passwords. Apply it and deploy the function before deploying the frontend to a separate environment. Keep backend elevated keys in Edge Function environment variables only.
+Only studio admins log in, with a username and password. The `username-login`
+Supabase Edge Function resolves the username and verifies the password through
+Auth, and limits attempts to 10 per username per 15 minutes. Its platform JWT
+check is disabled because it runs before login; the password check happens inside
+the function. Keep elevated keys in Edge Function environment variables only.
 
 ## Development checks
 
