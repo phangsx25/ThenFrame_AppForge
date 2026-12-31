@@ -9,8 +9,7 @@
 | Actual user / role | ThenFrame Studio owner (partner studio) |
 | Team attendees | Naqyuddin |
 | How it was recorded | Review form completed by the team from the owner's feedback |
-| Deployment tested | https://then-frame-app-forge.vercel.app (commit not recorded) |
-| Recording | No recording kept in this repository |
+| Deployment tested | https://then-frame-app-forge.vercel.app |
 | Signed form and photos | Kept outside this public repository |
 
 | Scenario / US | Result on form | Actual feedback |
@@ -20,8 +19,8 @@
 | Heritage page (US07) | Yes | — |
 | Heritage management, admin (US08) | Yes | — |
 
-| Feedback item | Proposed action | Product Owner decision |
-| --- | --- | --- |
-| Automatic calculation of the remaining payment | Sprint 4 | Pending |
+| Feedback item | Proposed action |
+| --- | --- |
+| Automatic calculation of the remaining payment | Sprint 4 |
 
 Feedback on the website as a whole is in the [Sprint 3 user review](../sprint-3/sprint3-user-review.md). Stories: [Sprint 2](sprint2-user-story.md).

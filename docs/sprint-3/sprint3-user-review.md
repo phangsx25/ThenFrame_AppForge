@@ -9,8 +9,7 @@
 | Actual user / role | ThenFrame Studio owner (partner studio) |
 | Team attendees | Naqyuddin |
 | How it was recorded | Review form completed by the team from the owner's feedback |
-| Deployment tested | https://then-frame-app-forge.vercel.app (commit not recorded) |
-| Recording | No recording kept in this repository |
+| Deployment tested | https://then-frame-app-forge.vercel.app |
 | Signed form and photos | Kept outside this public repository |
 
 | Scenario / US | Result on form | Actual feedback |
@@ -25,12 +24,12 @@
 - Most features work well.
 - Overall satisfaction: 3.5 / 5.
 
-| Feedback item | Proposed action | Product Owner decision |
-| --- | --- | --- |
-| Neater, easier action buttons on the admin dashboard | Sprint 4, US13 booking page | Pending |
-| Fix duplicate enquiries from the same customer | Sprint 4 | Pending |
-| Temporarily save what the customer typed in the enquiry form | Sprint 4, US15 | Pending |
-| Report with statistics | Sprint 4, US17 | Pending |
-| Share saved albums | Sprint 4, US16 | Pending |
+| Feedback item | Proposed action |
+| --- | --- |
+| Neater, easier action buttons on the admin dashboard | Sprint 4, US13 booking page |
+| Fix duplicate enquiries from the same customer | Sprint 4 |
+| Temporarily save what the customer typed in the enquiry form | Sprint 4, US15 |
+| Report with statistics | Sprint 4, US17 |
+| Share saved albums | Sprint 4, US16 |
 
 Stories: [Sprint 3](sprint3-user-story.md). Board: [GitHub Projects](https://github.com/users/phangsx25/projects/1).

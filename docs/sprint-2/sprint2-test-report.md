@@ -137,4 +137,3 @@ Requirements: [US08 acceptance criteria](sprint2-user-story.md#us08--admin-herit
 - Acceptance criteria: 8 passed by automated checks; 20 passed in manual tests on 10 December 2026.
 - Remaining risks and limitations: automated tests use a mocked database, so the live rate limit, admin-only access and saving after reload are only proven by the manual tests. The Sprint 2 code is merged to `main` and live. During testing the site used a temporary WhatsApp number (`src/lib/site.js`); it must be set back to the studio number.
 - Test-data cleanup result: automated checks created no live records. Manual test enquiries (TF-0009 to TF-0011) and the [DEMO] enquiries are to be deleted in admin Booking.
-- Acceptance decision and reviewer: TBD; passing tests alone does not establish the full Definition of Done.

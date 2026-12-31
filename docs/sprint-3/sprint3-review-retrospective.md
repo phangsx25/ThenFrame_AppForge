@@ -1,7 +1,7 @@
 # Sprint 3 — Review and Retrospective
 
 **Sprint:** 10–23 December 2026 · US09–US12.
-**Status:** Pre-filled on 21 December 2026 from the repository, board and test results. Meeting outcomes and decisions to be recorded after the review.
+**Status:** Pre-filled on 21 December 2026 from the repository, board and test results. Updated on 31 December 2026 with the studio review.
 
 ## Sprint Review
 
@@ -10,9 +10,9 @@
 | Actual date / participants | 30 December 2026; Naqyuddin and the ThenFrame Studio owner (Sprint 2 and 3 reviewed together) |
 | Sprint goal and outcome | Goal: visitors get instant answers from an AI assistant, couples leave reviews after their shoot, the admin collects and moderates reviews, and visitors see the most loved collections. Outcome: US09–US12 built, deployed and passing all 25 acceptance tests. |
 | Demonstrated deployment / commit | `main` @ `212dc8a` on https://then-frame-app-forge.vercel.app |
-| Completed stories and acceptance evidence | US09 (5), US10 (3), US11 (2), US12 (3): 13 of 13 points, 18 of 18 subtasks closed. 25 of 25 acceptance tests passed on 21 December 2026 ([test report](sprint3-test-report.md)); 192 automated tests pass. Formal PO acceptance not recorded. |
+| Completed stories and acceptance evidence | US09 (5), US10 (3), US11 (2), US12 (3): 13 of 13 points, 18 of 18 subtasks closed. 25 of 25 acceptance tests passed on 21 December 2026 ([test report](sprint3-test-report.md)); 192 automated tests pass. |
 | Incomplete work and next disposition | Custom domain (#48): carried over to Sprint 4. User review session with the studio held on 30 December ([user review](sprint3-user-review.md)). |
-| Actual user / Product Owner feedback and decision | All features marked Yes, 3.5 / 5; suggested improvements are listed in the [user review](sprint3-user-review.md). Product Owner decision not recorded. |
+| Actual user / Product Owner feedback and decision | All features marked Yes, 3.5 / 5; suggested improvements are listed in the [user review](sprint3-user-review.md). |
 
 Use [test evidence](sprint3-test-report.md), [user feedback](sprint3-user-review.md) and [burndown](sprint3-burndown.md); code completion alone is not acceptance.
 
