@@ -11,7 +11,7 @@ Work progress and responsibility are recorded in the [shared daily log](../daily
 | | Automated tests | Manual tests |
 | --- | --- | --- |
 | Who runs them | The computer: Vitest, the burndown script tests, lint, build and audit | A person, in a real browser or on a phone |
-| What they check | Form validation, enquiry and status logic, payment sums, package totals, heritage page behaviour | What a customer, admin or visitor sees and does on the site, with the real database |
+| What they check | Form validation, enquiry and status logic, payment sums, package totals, heritage page behaviour | What a wedding couple, admin or wedding couple sees and does on the site, with the real database |
 | Where results are recorded | [Automated tests](#automated-tests) | The manual test tables under each user story |
 | Current result | All checks pass (141 tests, 10 December 2026); 8 acceptance criteria passed | 20 criteria passed (10 December 2026) |
 
@@ -53,9 +53,9 @@ These criteria were checked with unit tests using a mocked Supabase client. They
 
 | Test ID | What was checked | Result | Status | Date |
 | --- | --- | --- | --- | --- |
-| US05-AC01 | Customers can choose Photography, Videography, or Combo Photo & Video. | An empty or unknown service ("Drone") is rejected; Combo combines one photo and one video package (tests/enquiries.test.js, tests/packages.test.js). | Pass | 8 December 2026 |
-| US05-AC02 | Customers can choose their event type. | An enquiry with no event type is rejected (tests/enquiries.test.js). | Pass | 8 December 2026 |
-| US05-AC05 | Customers tick a package and add-ons with prices and deposits and see an estimated total; ticking a package chooses the service. | Package lists follow the service; the package chooses the service; package, add-ons and deposit add up; the choice is sent with the enquiry and in the WhatsApp message (tests/packages.test.js). | Pass | 8 December 2026 |
+| US05-AC01 | Wedding couples can choose Photography, Videography, or Combo Photo & Video. | An empty or unknown service ("Drone") is rejected; Combo combines one photo and one video package (tests/enquiries.test.js, tests/packages.test.js). | Pass | 8 December 2026 |
+| US05-AC02 | Wedding couples can choose their event type. | An enquiry with no event type is rejected (tests/enquiries.test.js). | Pass | 8 December 2026 |
+| US05-AC05 | Wedding couples tick a package and add-ons with prices and deposits and see an estimated total; ticking a package chooses the service. | Package lists follow the service; the package chooses the service; package, add-ons and deposit add up; the choice is sent with the enquiry and in the WhatsApp message (tests/packages.test.js). | Pass | 8 December 2026 |
 | US06-AC03 | Admin sees a warning when the date is already booked. | Other bookings on the same date produce a warning (tests/enquiries.test.js). | Pass | 8 December 2026 |
 | US06-AC04 | New → Booked → Completed, or New → Declined; a booking can return to New and a declined enquiry can be reopened. | Skipping steps is blocked; booking needs a shoot date; completing needs a Drive link; only the chosen enquiry is changed (tests/enquiries.test.js). | Pass | 8 December 2026 |
 | US06-AC05 | Admin records total price, deposit and payment status; dashboard shows received and balance. | Bookings save with or without a price; five invalid payment inputs are rejected; received and owed amounts are worked out correctly (tests/enquiries.test.js). | Pass | 8 December 2026 |
@@ -90,9 +90,9 @@ Already passed by automated checks: US06-AC03, US06-AC04, US06-AC05 (see [Automa
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | US06-AC01 | Log in as admin, open `#/booking` and find the US05 test enquiry. | The list shows service, package, add-ons, estimate, event type, date, venue, contact details, message and liked albums. | As expected | Manual check on the live site | Pass | Phang | 10 December 2026 |
 | US06-AC02 | Click All, New, Booked, Completed and Declined. | The list filters by status; the same actions are available in every tab. | As expected | Manual check on the live site | Pass | Phang | 10 December 2026 |
-| US06-AC06 | Mark a booking as Completed with a Google Drive link, then press resend. | The link is saved and WhatsApp opens with the link for the customer. | As expected | Manual check on the live site | Pass | Phang | 10 December 2026 |
+| US06-AC06 | Mark a booking as Completed with a Google Drive link, then press resend. | The link is saved and WhatsApp opens with the link for the wedding couple. | As expected | Manual check on the live site | Pass | Phang | 10 December 2026 |
 | US06-AC07 | Change a status and a payment, then reload the page. | The changes are still shown after reloading. | As expected | Manual check on the live site | Pass | Phang | 10 December 2026 |
-| US06-AC08 | Log out and open `#/booking` directly. | The enquiry list cannot be opened; only studio admins can view or change enquiries. | As expected | Manual check on the live site | Pass | Phang | 10 December 2026 |
+| US06-AC08 | Log out and open `#/booking` directly. | The enquiry list cannot be opened; only studio staff can view or change enquiries. | As expected | Manual check on the live site | Pass | Phang | 10 December 2026 |
 
 ## US07 — Traditional Malay wedding heritage guide
 
@@ -106,8 +106,8 @@ US07-AC02 and AC03 were blocked by [#93](https://github.com/phangsx25/ThenFrame_
 
 | Test ID | Steps | Expected result | Actual result | Evidence | Status | Tester | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| US07-AC01 | Without logging in, open `#/heritage`. | Visitors can open the heritage guide without logging in. | As expected | Manual check on the live site | Pass | Phang | 10 December 2026 |
-| US07-AC02 | Browse the attire and customs sections. | Visitors can browse information about traditional Malay wedding attire and customs. | As expected | Manual check on the live site | Pass | Phang | 10 December 2026 |
+| US07-AC01 | Without logging in, open `#/heritage`. | Wedding couples can open the heritage guide without logging in. | As expected | Manual check on the live site | Pass | Phang | 10 December 2026 |
+| US07-AC02 | Browse the attire and customs sections. | Wedding couples can browse information about traditional Malay wedding attire and customs. | As expected | Manual check on the live site | Pass | Phang | 10 December 2026 |
 | US07-AC03 | Read each tradition's description. | Descriptions explain the meaning of each tradition. | As expected | Manual check on the live site | Pass | Phang | 10 December 2026 |
 | US07-AC05 | Open the guide on a phone and on a laptop. | Text and images display correctly on both. | As expected | Manual check on the live site | Pass | Phang | 10 December 2026 |
 

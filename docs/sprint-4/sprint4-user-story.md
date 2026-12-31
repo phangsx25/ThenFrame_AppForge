@@ -10,17 +10,17 @@ Booking Reminders, Language Toggle, Smoother Enquiry, Album Sharing and Studio R
 
 | US | Story | User | Priority | Points |
 | --- | --- | --- | --- | --- |
-| US13 | Booking confirmation and reminders on WhatsApp | Admin | Must | 2 |
-| US14 | English / BM language toggle | Visitor / couple | Could | 5 |
-| US15 | Smoother enquiry | Customer | Should | 2 |
-| US16 | Share albums with family | Couple | Should | 2 |
-| US17 | Monthly studio report | Admin | Must | 5 |
+| US13 | Booking confirmation and reminders on WhatsApp | Studio staff | Must | 2 |
+| US14 | English / BM language toggle | Wedding couple | Could | 5 |
+| US15 | Smoother enquiry | Wedding couple | Should | 2 |
+| US16 | Share albums with family | Wedding couple | Should | 2 |
+| US17 | Monthly studio report | Studio staff | Must | 5 |
 
 ## US13 — Booking confirmation and reminders on WhatsApp
 
-**User story:** As the studio admin, I want to send confirmation and reminder messages on WhatsApp from the Booking page, so that couples are kept informed and I know what has been sent.
+**User story:** As a ThenFrame studio staff member, I want to send confirmation and reminder messages on WhatsApp from the Booking page, so that wedding couples are kept informed and I know what has been sent.
 
-**Priority:** Must · **Estimate:** 2 points · **User:** Admin · **Evidence:** ASM02
+**Priority:** Must · **Estimate:** 2 points · **User:** Studio staff · **Evidence:** ASM02
 
 ### Scope
 
@@ -30,17 +30,17 @@ Booking Reminders, Language Toggle, Smoother Enquiry, Album Sharing and Studio R
 
 ### Dependencies and risks
 
-- Depends on US06 (bookings and the couple's phone number).
+- Depends on US06 (bookings and the wedding couple's phone number).
 - The page records when the message was opened in WhatsApp, not whether it was delivered.
 
 ### Acceptance criteria
 
 1. Each booking appears in the tab for its stage.
-2. From a booking, the admin can open a ready-made confirmation or reminder message in WhatsApp.
+2. From a booking, the staff member can open a ready-made confirmation or reminder message in WhatsApp.
 3. The confirmation message includes an Add to Google Calendar link.
 4. The booking shows when the confirmation and the reminder were last sent.
-5. The admin can change the shoot date; days already booked cannot be chosen.
-6. The admin can save a private price note.
+5. The staff member can change the shoot date; days already booked cannot be chosen.
+6. The staff member can save a private price note.
 
 ### Tasks
 
@@ -53,15 +53,15 @@ Booking Reminders, Language Toggle, Smoother Enquiry, Album Sharing and Studio R
 
 ## US14 — English / BM language toggle
 
-**User story:** As a visitor, I want to switch the public website between English and Bahasa Melayu, so that I can read it in the language I prefer.
+**User story:** As a wedding couple, I want to switch the public website between English and Bahasa Melayu, so that I can read it in the language I prefer.
 
-**Priority:** Could · **Estimate:** 5 points · **User:** Visitor / couple · **Evidence:** Team backlog
+**Priority:** Could · **Estimate:** 5 points · **User:** Wedding couple · **Evidence:** Team backlog
 
 ### Scope
 
 - **In scope:** a toggle for the public pages and forms, remembered on the device.
 - **Out of scope:** translating the admin pages.
-- **Data rules:** only the chosen language is stored, on the visitor's device.
+- **Data rules:** only the chosen language is stored, on the wedding couple's device.
 
 ### Dependencies and risks
 
@@ -70,7 +70,7 @@ Booking Reminders, Language Toggle, Smoother Enquiry, Album Sharing and Studio R
 
 ### Acceptance criteria
 
-1. The visitor can switch between English and Bahasa Melayu on the public website.
+1. The wedding couple can switch between English and Bahasa Melayu on the public website.
 2. Public pages and forms show the chosen language.
 3. The choice is still applied after the page is reloaded.
 4. Admin pages stay in English.
@@ -87,15 +87,15 @@ Booking Reminders, Language Toggle, Smoother Enquiry, Album Sharing and Studio R
 
 ## US15 — Smoother enquiry
 
-**User story:** As a customer, I want my unfinished enquiry to be saved, so that I do not have to type it again.
+**User story:** As a wedding couple, I want my unfinished enquiry to be saved, so that I do not have to type it again.
 
-**Priority:** Should · **Estimate:** 2 points · **User:** Customer · **Evidence:** Sprint 2 and 3 review
+**Priority:** Should · **Estimate:** 2 points · **User:** Wedding couple · **Evidence:** Sprint 2 and 3 review
 
 ### Scope
 
 - **In scope:** saving a draft while typing, asking to continue or start new, and showing what happens next after sending.
 - **Out of scope:** saving drafts in the database or sharing them between devices.
-- **Data rules:** the draft stays on the customer's device, is kept for 30 days and is deleted once the enquiry is sent.
+- **Data rules:** the draft stays on the wedding couple's device, is kept for 30 days and is deleted once the enquiry is sent.
 
 ### Dependencies and risks
 
@@ -104,12 +104,12 @@ Booking Reminders, Language Toggle, Smoother Enquiry, Album Sharing and Studio R
 
 ### Acceptance criteria
 
-1. What the customer types is saved on their device.
-2. On returning, the customer can continue the draft or start a new one.
+1. What the wedding couple types is saved on their device.
+2. On returning, the wedding couple can continue the draft or start a new one.
 3. Start new clears the form and deletes the draft.
 4. A draft older than 30 days is not restored.
 5. The draft is deleted after the enquiry is sent.
-6. After sending, the customer sees what happens next.
+6. After sending, the wedding couple sees what happens next.
 
 ### Tasks
 
@@ -121,9 +121,9 @@ Booking Reminders, Language Toggle, Smoother Enquiry, Album Sharing and Studio R
 
 ## US16 — Share albums with family
 
-**User story:** As a newlywed couple, I want to share a list of saved albums with family by link, so that we can choose together.
+**User story:** As a wedding couple, I want to share a list of saved albums with family by link, so that we can choose together.
 
-**Priority:** Should · **Estimate:** 2 points · **User:** Couple · **Evidence:** Sprint 2 and 3 review
+**Priority:** Should · **Estimate:** 2 points · **User:** Wedding couple · **Evidence:** Sprint 2 and 3 review
 
 ### Scope
 
@@ -140,9 +140,9 @@ Booking Reminders, Language Toggle, Smoother Enquiry, Album Sharing and Studio R
 
 1. On phones the share sheet opens; on computers the link is copied.
 2. Anyone with the link sees the shared albums without logging in.
-3. When nothing is saved, the couple is asked to save albums first.
+3. When nothing is saved, the wedding couple is asked to save albums first.
 4. Albums that are no longer public are not shown, and a message says so.
-5. Opening a shared list does not change the visitor's own saved list.
+5. Opening a shared list does not change the wedding couple's own saved list.
 
 ### Tasks
 
@@ -155,15 +155,15 @@ Booking Reminders, Language Toggle, Smoother Enquiry, Album Sharing and Studio R
 
 ## US17 — Monthly studio report
 
-**User story:** As the studio admin, I want a monthly report of enquiries, bookings, payments, reviews and most saved albums, so that I can see how the studio is doing.
+**User story:** As a ThenFrame studio staff member, I want a monthly report of enquiries, bookings, payments, reviews and most saved albums, so that I can see how the studio is doing.
 
-**Priority:** Must · **Estimate:** 5 points · **User:** Admin · **Evidence:** Sprint 2 and 3 review
+**Priority:** Must · **Estimate:** 5 points · **User:** Studio staff · **Evidence:** Sprint 2 and 3 review
 
 ### Scope
 
 - **In scope:** choosing a month, summary cards and tables, printing and Excel export of the bookings.
 - **Out of scope:** AI summaries.
-- **Data rules:** only the logged-in admin can open the report; save counts are all-time totals.
+- **Data rules:** only the logged-in staff member can open the report; save counts are all-time totals.
 
 ### Dependencies and risks
 
@@ -172,12 +172,12 @@ Booking Reminders, Language Toggle, Smoother Enquiry, Album Sharing and Studio R
 ### Acceptance criteria
 
 1. The report opens on the current month.
-2. The admin can choose an earlier month.
+2. The staff member can choose an earlier month.
 3. Figures are calculated from the stored enquiries, bookings and reviews.
 4. A section with no data says so.
-5. The admin can print the report.
-6. The admin can export the bookings to Excel.
-7. Only the logged-in admin can see the report.
+5. The staff member can print the report.
+6. The staff member can export the bookings to Excel.
+7. Only the logged-in staff member can see the report.
 
 ### Tasks
 

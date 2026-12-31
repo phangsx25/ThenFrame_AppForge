@@ -8,7 +8,7 @@
 | Field | Value |
 | --- | --- |
 | Actual date / participants | 30 December 2026; Naqyuddin and the ThenFrame Studio owner (Sprint 2 and 3 reviewed together) |
-| Sprint goal and outcome | Goal: customers send a booking enquiry that reaches the studio on WhatsApp; the admin tracks enquiries, bookings and payments; visitors read a public Malay wedding heritage guide. Outcome: US05–US08 built, merged to `main` and live. |
+| Sprint goal and outcome | Goal: wedding couples send a booking enquiry that reaches the studio on WhatsApp; the staff member tracks enquiries, bookings and payments; wedding couples read a public Malay wedding heritage guide. Outcome: US05–US08 built, merged to `main` and live. |
 | Demonstrated deployment / commit | `main` @ `14125f6` on https://then-frame-app-forge.vercel.app (10 December 2026) |
 | Completed stories and acceptance evidence | US05–US08: 8 criteria passed by automated checks and 20 by manual tests on 10 December 2026 ([test report](sprint2-test-report.md)); 141 automated tests pass. |
 | Actual user feedback | All features marked Yes; suggested improvement: automatic calculation of the remaining payment, planned for Sprint 4 ([user review](sprint2-user-review.md)). |

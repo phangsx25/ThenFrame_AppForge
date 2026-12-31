@@ -22,7 +22,7 @@ The manager reviewed the deployed website. The individual tasks the manager perf
 | Scenario | User action | Observation / difficulty | User feedback | Evidence |
 | --- | --- | --- | --- | --- |
 | Overall design (US03, US04) | Reviewed the website | Some icons and text are hard to tell apart because their colours are too similar | Design is good overall; would like lighter colours and noted that some shading or font combinations do not suit | Manager’s feedback (FB01) |
-| Customer account (US01) | Reviewed the customer sign-up and login | Not recorded | Customers do not need an account | Manager’s feedback (FB02) |
+| Wedding couple account (US01) | Reviewed the wedding couple sign-up and login | Not recorded | Wedding couples do not need an account | Manager’s feedback (FB02) |
 | Admin access (US02) | Not recorded | Not recorded | Not recorded | — |
 | Public portfolio (US04) | Reviewed the public site | Not recorded | The PWA is mainly a portfolio to show the studio’s work | Manager’s feedback (FB03) |
 
@@ -31,7 +31,7 @@ The manager reviewed the deployed website. The individual tasks the manager perf
 | ID | Actual comment / observed problem | Related US | Proposed action | Priority | Owner | GitHub card / status |
 | --- | --- | --- | --- | --- | --- | --- |
 | FB01 | (Paraphrased) The design is good, but some shading or font combinations do not suit, and some icons and text are hard to read because their colours are too close. The manager would like lighter colours. | US03, US04 | Darken helper text on light backgrounds for contrast, remove unnecessary descriptions, then ask the manager which screens and icons were meant | Not set by the manager | Frontend | Helper text and descriptions changed on branch `ui/readable-text`; manager to confirm the result |
-| FB02 | (Paraphrased) Customers do not need to register an account, because a wedding is usually booked once. The manager prefers a one-time booking form that sends the enquiry to the studio’s email, after which the studio follows up on WhatsApp. | US01, US05 | Remove customer accounts from the website; build a guest booking form with email notification and a WhatsApp follow-up link in Sprint 2 | Not set by the manager | Team | Customer accounts removed on branch `ui/readable-text`; booking form planned for Sprint 2 (US05) |
+| FB02 | (Paraphrased) Wedding couples do not need to register an account, because a wedding is usually booked once. The manager prefers a one-time booking form that sends the enquiry to the studio’s email, after which the studio follows up on WhatsApp. | US01, US05 | Remove wedding couple accounts from the website; build a guest booking form with email notification and a WhatsApp follow-up link in Sprint 2 | Not set by the manager | Team | Wedding couple accounts removed on branch `ui/readable-text`; booking form planned for Sprint 2 (US05) |
 | FB03 | (Paraphrased) The manager sees the PWA mainly as a portfolio to show the studio’s work. | US04 | Keep the portfolio as the main experience; keep the studio login small; confirm with the manager which later features (photo delivery, ratings) are still wanted | Not set by the manager | Team | Open |
 
 Separate the user's actual words from the team's interpretation. Add feedback to the GitHub backlog and record Product Owner prioritization; do not silently expand current sprint scope.
@@ -41,7 +41,7 @@ Separate the user's actual words from the team's interpretation. Add feedback to
 The website was updated based on the manager’s requests:
 
 - Helper text is darker and easier to read, and unnecessary descriptions were removed (FB01).
-- Customer accounts were removed. Customers browse and book without an account; booking buttons lead to a Coming soon page until the booking form with email and WhatsApp follow-up is ready in Sprint 2 (FB02).
+- Wedding couple accounts were removed. Wedding couples browse and book without an account; booking buttons lead to a Coming soon page until the booking form with email and WhatsApp follow-up is ready in Sprint 2 (FB02).
 - The portfolio remains the main experience, with a small studio login icon in the header (FB03).
 
 The resulting backlog changes are recorded in [Sprint 1 refinement](sprint1-refinement.md#refinement-2--18-november-2026-after-the-sprint-1-user-review).

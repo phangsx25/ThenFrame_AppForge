@@ -27,8 +27,8 @@
 | Feedback item | Proposed action |
 | --- | --- |
 | Neater, easier action buttons on the admin dashboard | Sprint 4, US13 booking page |
-| Fix duplicate enquiries from the same customer | Sprint 4 |
-| Temporarily save what the customer typed in the enquiry form | Sprint 4, US15 |
+| Fix duplicate enquiries from the same wedding couple | Sprint 4 |
+| Temporarily save what the wedding couple typed in the enquiry form | Sprint 4, US15 |
 | Report with statistics | Sprint 4, US17 |
 | Share saved albums | Sprint 4, US16 |
 

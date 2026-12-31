@@ -17,7 +17,7 @@ The source provides detailed stories and acceptance criteria on pp. 7–10. On 1
 
 **Test results:** [US01 test report](sprint1-test-report.md#us01--customer-registration-and-login). Record actual outcomes in the linked report.
 
-**User story:** As a newlywed couple or new user, I want to register a secure account and log in, so that my personal details and booking history are saved and tracked.
+**User story:** As a wedding couple, I want to register a secure account and log in, so that my personal details and booking history are saved and tracked.
 
 **Priority:** Must · **Estimate:** 3 points · **Evidence:** ASM01
 
@@ -49,18 +49,18 @@ The source provides detailed stories and acceptance criteria on pp. 7–10. On 1
 
 **Test results:** [US02 test report](sprint1-test-report.md#us02--administrator-login). Record actual outcomes in the linked report.
 
-**User story:** As a ThenFrame studio admin, I want to log in securely with administrator credentials, so that I can access the backend dashboard without unauthorized users breaking in.
+**User story:** As a ThenFrame studio staff member, I want to log in securely with administrator credentials, so that I can access the backend dashboard without unauthorized users breaking in.
 
 **Priority:** Must · **Estimate:** 3 points · **Evidence:** Security assumption
 
 ### Acceptance criteria
 
-1. Authorized admins log in with their username and password.
+1. Authorized studio staff log in with their username and password.
 2. Successful admin login redirects to the admin dashboard.
 3. Incorrect login details display an error message.
-4. Regular customers cannot access admin-only pages.
-5. Admins can log out, and protected dashboard pages cannot be accessed after logout.
-6. Public users cannot register themselves as administrators.
+4. Regular wedding couples cannot access admin-only pages.
+5. Studio staff can log out, and protected dashboard pages cannot be accessed after logout.
+6. Public users cannot register themselves as studio staff.
 
 **Dependencies and risks:**
 
@@ -81,19 +81,19 @@ The source provides detailed stories and acceptance criteria on pp. 7–10. On 1
 
 **Test results:** [US03 test report](sprint1-test-report.md#us03--gallery-management). Record actual outcomes in the linked report.
 
-**User story:** As a ThenFrame studio admin, I want to upload and manage wedding photos in the gallery, so that I can organize and display my photography collections online.
+**User story:** As a ThenFrame studio staff member, I want to upload and manage wedding photos in the gallery, so that I can organize and display my photography collections online.
 
 **Priority:** Must · **Estimate:** 5 points · **Evidence:** INT01
 
 ### Acceptance criteria
 
-1. Logged-in admins can upload wedding photos to the system.
-2. Admins can create a gallery collection with a title, description and event type.
-3. Admins can add uploaded photos to a selected collection.
-4. Admins can view, edit and delete their uploaded photos and collections.
+1. Logged-in studio staff can upload wedding photos to the system.
+2. Studio staff can create a gallery collection with a title, description and event type.
+3. Studio staff can add uploaded photos to a selected collection.
+4. Studio staff can view, edit and delete their uploaded photos and collections.
 5. The system accepts JPG/JPEG, PNG and WebP images up to 8 MB (8,388,608 bytes) per file, and rejects unsupported file types or larger files.
 6. Uploaded photos and collection details remain saved after refreshing the page.
-7. Regular customers and visitors cannot access photo upload or gallery management functions.
+7. Regular wedding couples and wedding couples cannot access photo upload or gallery management functions.
 
 **Dependencies and risks:**
 
@@ -117,25 +117,25 @@ The source provides detailed stories and acceptance criteria on pp. 7–10. On 1
 
 **Test results:** [US04 test report](sprint1-test-report.md#us04--public-portfolio-browsing). Record actual outcomes in the linked report.
 
-**User story:** As a visitor or newlywed couple, I want to browse wedding events and collections, so that I can find ideas for my wedding before deciding to book.
+**User story:** As a wedding couple, I want to browse wedding events and collections, so that I can find ideas for my wedding before deciding to book.
 
 **Priority:** Must · **Estimate:** 5 points · **Evidence:** ASM01
 
 ### Acceptance criteria
 
-1. Visitors can browse public wedding photography collections without logging in.
-2. Visitors can open a collection to view its wedding photos and details.
-3. Visitors can browse and filter collections by event type.
-4. Only photos and collections marked as public are displayed to visitors.
+1. Wedding couples can browse public wedding photography collections without logging in.
+2. Wedding couples can open a collection to view its wedding photos and details.
+3. Wedding couples can browse and filter collections by event type.
+4. Only photos and collections marked as public are displayed to wedding couples.
 5. The gallery works properly on both mobile and desktop screens.
 6. The system displays a message when a collection has no photos.
-7. Visitors cannot upload, edit or delete gallery photos or collections.
+7. Wedding couples cannot upload, edit or delete gallery photos or collections.
 8. The homepage displays the three most recently published public collections in Latest Work, with links to each collection and View All; private collections are excluded and ordinary edits do not change publication order.
 
 **Dependencies and risks:**
 
 - Requires gallery management (US03).
-- Requires collections and photos uploaded by the admin.
+- Requires collections and photos uploaded by the staff member.
 - Requires permission from ThenFrame to display selected photographs publicly.
 - Large images may affect page loading speed.
 - Incorrect access permissions may expose private photographs.

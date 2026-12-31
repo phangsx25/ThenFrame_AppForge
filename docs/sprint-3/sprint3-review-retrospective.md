@@ -8,7 +8,7 @@
 | Field | Value |
 | --- | --- |
 | Actual date / participants | 30 December 2026; Naqyuddin and the ThenFrame Studio owner (Sprint 2 and 3 reviewed together) |
-| Sprint goal and outcome | Goal: visitors get instant answers from an AI assistant, couples leave reviews after their shoot, the admin collects and moderates reviews, and visitors see the most loved collections. Outcome: US09–US12 built, deployed and passing all 25 acceptance tests. |
+| Sprint goal and outcome | Goal: wedding couples get instant answers from an AI assistant, wedding couples leave reviews after their shoot, the staff member collects and moderates reviews, and wedding couples see the most loved collections. Outcome: US09–US12 built, deployed and passing all 25 acceptance tests. |
 | Demonstrated deployment / commit | `main` @ `212dc8a` on https://then-frame-app-forge.vercel.app |
 | Completed stories and acceptance evidence | US09 (5), US10 (3), US11 (2), US12 (3): 13 of 13 points, 18 of 18 subtasks closed. 25 of 25 acceptance tests passed on 21 December 2026 ([test report](sprint3-test-report.md)); 192 automated tests pass. |
 | Incomplete work and next disposition | Custom domain (#48): carried over to Sprint 4. User review session with the studio held on 30 December ([user review](sprint3-user-review.md)). |

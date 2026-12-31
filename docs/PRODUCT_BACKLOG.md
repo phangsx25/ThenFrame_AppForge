@@ -6,9 +6,16 @@ ThenFrame's product backlog covers US01–US17 (renumbered on 4 and 10 December 
 
 Use the sprint documents for detailed requirements and tasks (Sprint 1 tasks are role-based: Frontend — Munif, Ezz; Backend — Naqyuddin, Phang; QA — Awwab; setup [#35](https://github.com/phangsx25/ThenFrame_AppForge/issues/35)), [GitHub Projects](https://github.com/users/phangsx25/projects/1) for current ownership and status, and [VERIFICATION.md](VERIFICATION.md) for implementation and test evidence.
 
+## Users
+
+As in the Lean Canvas, ThenFrame has two types of user:
+
+- **Wedding couples** (and their families): view the latest albums, check the services offered and contact the studio. They need no account.
+- **ThenFrame studio staff** (the studio owner and his team): log in as admin to upload photos, create albums, update past work and manage bookings.
+
 ## Product outcome and evidence
 
-ThenFrame: Wedding Photography Portfolio & Gallery Management Website serves couples, visitors and ThenFrame Photography Studio administrators. The intended outcome is one system for exploring photography, customized booking enquiries, studio management and eventual photo selection/delivery, with traditional Malay wedding education.
+ThenFrame: Wedding Photography Portfolio & Gallery Management Website serves wedding couples, wedding couples and ThenFrame Photography Studio staff. The intended outcome is one system for exploring photography, customized booking enquiries, studio management and eventual photo selection/delivery, with traditional Malay wedding education.
 
 Partner: ThenFrame Photography Studio; contact: Encik Izzudin, studio owner, via WhatsApp.
 
@@ -16,7 +23,7 @@ Partner: ThenFrame Photography Studio; contact: Encik Izzudin, studio owner, via
 | --- | --- | --- |
 | INT01 | Written owner interview in the “ThenFrame AD Stakeholder” WhatsApp group, 28 October 2026 | Manual booking, communication, photo organization and final delivery take too much time. Supports US03, US05–US06 and US08–US09. Consultation scheduling and confirmation are included in US06. |
 | OBS01 | Planned studio observation on 19 November 2026 in the supplied refinement; partner availability remains to be confirmed | Pending. Record response/delivery baselines and verify actual tools; findings may change US05–US06 ordering. |
-| ASM01 | Team assumption, not confirmed in INT01 | Customer accounts were not confirmed: at the Sprint 1 user review (17 November 2026) the studio manager said a wedding is usually booked once, so customers do not need an account, and US01 was retired. Public browsing was demonstrated; AI summaries, AI FAQ and customer feedback still need owner validation. |
+| ASM01 | Team assumption, not confirmed in INT01 | Wedding couple accounts were not confirmed: at the Sprint 1 user review (17 November 2026) the studio manager said a wedding is usually booked once, so wedding couples do not need an account, and US01 was retired. Public browsing was demonstrated; AI summaries, AI FAQ and customer feedback still need owner validation. |
 | ASM02 | S02 assumption, not confirmed in INT01 | WhatsApp, calls, Google Drive and hard disks are assumed current tools; verify through OBS01. |
 | SULAM01 | Course community objective | Supports US07; course goal rather than partner evidence. |
 
@@ -33,7 +40,7 @@ Estimates use Fibonacci story points (1, 2, 3, 5, 8, 13), representing relative 
 
 | Order / ID | Feature | Priority | Points | Planned sprint | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| 1 / US01 | Customer registration and login (**retired 18 Nov 2026** after the Sprint 1 review) | Retired | 3 | 1 | ASM01 |
+| 1 / US01 | Wedding couple registration and login (**retired 18 Nov 2026** after the Sprint 1 review) | Retired | 3 | 1 | ASM01 |
 | 2 / US02 | Secure administrator login | Must | 3 | 1 | Security assumption |
 | 3 / US03 | Gallery upload and management | Must | 5 | 1 | INT01 |
 | 4 / US04 | Public portfolio browsing | Must | 5 | 1 | ASM01 |
@@ -42,7 +49,7 @@ Estimates use Fibonacci story points (1, 2, 3, 5, 8, 13), representing relative 
 | 7 / US07 | Traditional Malay wedding heritage guide | Should | 3 | 2 | SULAM01 |
 | 8 / US08 | Admin heritage content management (**new 10 Dec 2026**; split from US07) | Should | 2 | 2 | SULAM01 |
 | 9 / US09 | AI FAQ assistant (previously US11) | Could | 5 | 3 | ASM01 |
-| 10 / US10 | Customer reviews, customer chooses whether to show (moved from Sprint 4; **refined 21 Dec 2026**) | Could | 3 | 3 | ASM01 |
+| 10 / US10 | Customer reviews, wedding couple chooses whether to show (moved from Sprint 4; **refined 21 Dec 2026**) | Could | 3 | 3 | ASM01 |
 | 11 / US11 | Admin feedback link, review hiding and save counts (**new 21 Dec 2026**) | Could | 2 | 3 | INT01 |
 | 12 / US12 | "Most Loved" section (**new 21 Dec 2026**) | Could | 3 | 3 | ASM01 |
 | 13 / US13 | Booking confirmation and reminders on WhatsApp | Must | 2 | 4 | ASM02 |
@@ -51,7 +58,7 @@ Estimates use Fibonacci story points (1, 2, 3, 5, 8, 13), representing relative 
 | 16 / US16 | Share albums with family (**new 30 Dec 2026**) | Should | 2 | 4 | Sprint 3 review |
 | 17 / US17 | Monthly studio report (**new 30 Dec 2026**) | Must | 5 | 4 | Sprint 3 review |
 
-**Retired:** US01 (18 November 2026); the original US08 *private client albums and final photo delivery* and US09 *customer private album viewing, selection and download* (19 November 2026: the studio sends full-quality files directly); and the original US10 *AI booking enquiry summaries* (4 December 2026, replaced by the new US09). On 4 December 2026 the numbers US08–US10 were reused for the remaining stories; see [story mapping](#backlog-refinement-and-story-mapping).
+**Retired:** US01 (18 November 2026); the original US08 *private client albums and final photo delivery* and US09 *wedding couple private album viewing, selection and download* (19 November 2026: the studio sends full-quality files directly); and the original US10 *AI booking enquiry summaries* (4 December 2026, replaced by the new US09). On 4 December 2026 the numbers US08–US10 were reused for the remaining stories; see [story mapping](#backlog-refinement-and-story-mapping).
 
 **Refined forecast (4 December 2026):** 10 story IDs; active stories total 48 points: Sprint 1 = 16, Sprint 2 = 19, Sprint 3 = 10 (US08, US09), Sprint 4 = 3 (US10). These are planned estimates, not completed or committed work. US01's 3 points stay in the Sprint 1 total as historical work; it is retired and will not be developed further.
 
@@ -63,23 +70,23 @@ Estimates use Fibonacci story points (1, 2, 3, 5, 8, 13), representing relative 
 
 ### User stories
 
-- **US01:** As a newlywed couple or new user, I want to register a secure account and log in, so that my personal details and booking history are saved and tracked. *(Retired 18 November 2026 after the Sprint 1 review: customers book without an account.)*
-- **US02:** As a ThenFrame studio admin, I want to log in securely with administrator credentials, so that I can access the backend dashboard without unauthorized users breaking in.
-- **US03:** As a ThenFrame studio admin, I want to upload and manage wedding photos in the gallery, so that I can organize and display my photography collections online.
-- **US04:** As a visitor or newlywed couple, I want to browse wedding events and collections, so that I can find ideas for my wedding before deciding to book.
-- **US05:** As a customer, I want to send a booking enquiry with my event details without creating an account, so that the studio gets everything it needs in one message and can reply on WhatsApp.
-- **US06:** As the ThenFrame studio admin, I want to see all booking enquiries in one list, update their status and record payments and delivery, so that I do not miss any customer or payment.
-- **US07:** As a visitor or customer from any cultural background, I want to browse and learn about traditional Malay wedding attire and heritage stories on the website so that I can appreciate local Malay customs and explore traditional Malay wedding photography styles.
-- **US08:** As the ThenFrame studio admin, I want to add, edit and delete heritage guide sections, so that the guide stays accurate and up to date without changing code. *(New 10 December 2026; split from US07, which covers only the visitor view. US07 AC7 moved here as AC3.)*
-- **US09:** As a newlywed couple or visitor, I want to interact with an AI assistant to get instant answers to common questions (FAQ) about packages and studio information, so that I can get quick information anytime without waiting for manual replies. *(Previously US11. The original US08 was retired on 19 November 2026.)*
-- **US10:** As a newlywed couple, I want to submit a rating and review after our photo session and choose whether it is shown on the website, so that I can share my experience and help future couples decide. *(Moved from Sprint 4 on 10 December 2026; refined 21 December 2026.)*
-- **US11:** As the studio admin, I want to send couples the feedback link, hide inappropriate reviews and see how many people saved each collection, so that I can collect genuine reviews, keep the website professional and know which styles are popular. *(New 21 December 2026; replaces the admin collection stats idea.)*
-- **US12:** As a visitor or newlywed couple, I want to see the studio's most loved collections, so that I can quickly find the styles other couples liked. *(New 21 December 2026.)*
+- **US01:** As a wedding couple, I want to register a secure account and log in, so that my personal details and booking history are saved and tracked. *(Retired 18 November 2026 after the Sprint 1 review: wedding couples book without an account.)*
+- **US02:** As a ThenFrame studio staff member, I want to log in securely with administrator credentials, so that I can access the backend dashboard without unauthorized users breaking in.
+- **US03:** As a ThenFrame studio staff member, I want to upload and manage wedding photos in the gallery, so that I can organize and display my photography collections online.
+- **US04:** As a wedding couple, I want to browse wedding events and collections, so that I can find ideas for my wedding before deciding to book.
+- **US05:** As a wedding couple, I want to send a booking enquiry with my event details without creating an account, so that the studio gets everything it needs in one message and can reply on WhatsApp.
+- **US06:** As a ThenFrame studio staff member, I want to see all booking enquiries in one list, update their status and record payments and delivery, so that I do not miss any wedding couple or payment.
+- **US07:** As a wedding couple from any cultural background, I want to browse and learn about traditional Malay wedding attire and heritage stories on the website so that I can appreciate local Malay customs and explore traditional Malay wedding photography styles.
+- **US08:** As a ThenFrame studio staff member, I want to add, edit and delete heritage guide sections, so that the guide stays accurate and up to date without changing code. *(New 10 December 2026; split from US07, which covers only the wedding couple view. US07 AC7 moved here as AC3.)*
+- **US09:** As a wedding couple, I want to interact with an AI assistant to get instant answers to common questions (FAQ) about packages and studio information, so that I can get quick information anytime without waiting for manual replies. *(Previously US11. The original US08 was retired on 19 November 2026.)*
+- **US10:** As a wedding couple, I want to submit a rating and review after our photo session and choose whether it is shown on the website, so that I can share my experience and help future wedding couples decide. *(Moved from Sprint 4 on 10 December 2026; refined 21 December 2026.)*
+- **US11:** As a ThenFrame studio staff member, I want to send wedding couples the feedback link, hide inappropriate reviews and see how many people saved each collection, so that I can collect genuine reviews, keep the website professional and know which styles are popular. *(New 21 December 2026; replaces the admin collection stats idea.)*
+- **US12:** As a wedding couple, I want to see the studio's most loved collections, so that I can quickly find the styles other wedding couples liked. *(New 21 December 2026.)*
 - **US13:** booking confirmation and reminder messages on WhatsApp.
 - **US14:** English / Bahasa Melayu language toggle on the public website.
 - **US15:** the enquiry form keeps a draft and shows what happens next after sending.
-- **US16:** As a newlywed couple, I want to share a list of saved albums with family by link.
-- **US17:** monthly report for the studio admin.
+- **US16:** As a wedding couple, I want to share a list of saved albums with family by link.
+- **US17:** monthly report for the staff member.
 
 ### Epics and dependencies
 
@@ -123,12 +130,12 @@ These are requirement lists, not completed checklists. Record results and eviden
 
 ### US02 — Administrator login
 
-1. Authorized admins log in with their username and password.
+1. Authorized studio staff log in with their username and password.
 2. Successful admin login redirects to the admin dashboard.
 3. Incorrect login details display an error message.
-4. Regular customers cannot access admin-only pages.
-5. Admins can log out, and protected dashboard pages cannot be accessed after logout.
-6. Public users cannot register themselves as administrators.
+4. Regular wedding couples cannot access admin-only pages.
+5. Studio staff can log out, and protected dashboard pages cannot be accessed after logout.
+6. Public users cannot register themselves as studio staff.
 
 **Dependencies and risks:**
 
@@ -147,13 +154,13 @@ These are requirement lists, not completed checklists. Record results and eviden
 
 ### US03 — Gallery management
 
-1. Logged-in admins can upload wedding photos to the system.
-2. Admins can create a gallery collection with a title, description and event type.
-3. Admins can add uploaded photos to a selected collection.
-4. Admins can view, edit and delete their uploaded photos and collections.
+1. Logged-in studio staff can upload wedding photos to the system.
+2. Studio staff can create a gallery collection with a title, description and event type.
+3. Studio staff can add uploaded photos to a selected collection.
+4. Studio staff can view, edit and delete their uploaded photos and collections.
 5. The system accepts JPG/JPEG, PNG and WebP images up to 8 MB (8,388,608 bytes) per file, and rejects unsupported file types or larger files.
 6. Uploaded photos and collection details remain saved after refreshing the page.
-7. Regular customers and visitors cannot access photo upload or gallery management functions.
+7. Regular wedding couples and wedding couples cannot access photo upload or gallery management functions.
 
 **Dependencies and risks:**
 
@@ -175,19 +182,19 @@ These are requirement lists, not completed checklists. Record results and eviden
 
 ### US04 — Public portfolio browsing
 
-1. Visitors can browse public wedding photography collections without logging in.
-2. Visitors can open a collection to view its wedding photos and details.
-3. Visitors can browse and filter collections by event type.
-4. Only photos and collections marked as public are displayed to visitors.
+1. Wedding couples can browse public wedding photography collections without logging in.
+2. Wedding couples can open a collection to view its wedding photos and details.
+3. Wedding couples can browse and filter collections by event type.
+4. Only photos and collections marked as public are displayed to wedding couples.
 5. The gallery works properly on both mobile and desktop screens.
 6. The system displays a message when a collection has no photos.
-7. Visitors cannot upload, edit or delete gallery photos or collections.
+7. Wedding couples cannot upload, edit or delete gallery photos or collections.
 8. The homepage displays the three most recently published public collections in Latest Work, with links to each collection and View All; private collections are excluded and ordinary edits do not change publication order.
 
 **Dependencies and risks:**
 
 - Requires gallery management (US03).
-- Requires collections and photos uploaded by the admin.
+- Requires collections and photos uploaded by the staff member.
 - Requires permission from ThenFrame to display selected photographs publicly.
 - Large images may affect page loading speed.
 - Incorrect access permissions may expose private photographs.
@@ -208,20 +215,20 @@ US05–US07 follow the supplied refinement. Approval and task allocation remain 
 
 ### US05 — Booking enquiry form
 
-**Updated 19 November 2026** ([Refinement 3](sprint-1/sprint1-refinement.md#refinement-3--19-november-2026-studio-follow-up)): renamed and simplified after the studio follow-up. The enquiry is saved in the system and then opens the studio's WhatsApp; the admin tracks each enquiry's status. The acceptance criteria below were revised on 29 November and 4 December 2026 ([Sprint 2 refinement](sprint-2/sprint2-refinement.md#refinement-1--29-november-2026)); Product Owner approval is pending.
+**Updated 19 November 2026** ([Refinement 3](sprint-1/sprint1-refinement.md#refinement-3--19-november-2026-studio-follow-up)): renamed and simplified after the studio follow-up. The enquiry is saved in the system and then opens the studio's WhatsApp; the staff member tracks each enquiry's status. The acceptance criteria below were revised on 29 November and 4 December 2026 ([Sprint 2 refinement](sprint-2/sprint2-refinement.md#refinement-1--29-november-2026)); Product Owner approval is pending.
 
-**User story:** As a customer, I want to send a booking enquiry with my event details without creating an account, so that the studio gets everything it needs in one message and can reply on WhatsApp.
+**User story:** As a wedding couple, I want to send a booking enquiry with my event details without creating an account, so that the studio gets everything it needs in one message and can reply on WhatsApp.
 
 **Priority:** Must · **Estimate:** 8 points · **Evidence:** INT01
 
-1. Customers can choose Photography, Videography, or Combo Photo & Video.
-2. Customers can choose their event type.
-3. Customers enter one event date (today or later), the venue and their name, phone number and email. Other days of a multi-day event go in the message.
-4. Customers can tick their saved portfolio albums as their preferred style; the chosen albums are linked in the enquiry and in the WhatsApp message.
-5. Customers can tick a package and add-ons from the studio's package list (prices and deposits shown) and see an estimated total; ticking a package chooses the matching service. They can add other requirements in a message.
+1. Wedding couples can choose Photography, Videography, or Combo Photo & Video.
+2. Wedding couples can choose their event type.
+3. Wedding couples enter one event date (today or later), the venue and their name, phone number and email. Other days of a multi-day event go in the message.
+4. Wedding couples can tick their saved portfolio albums as their preferred style; the chosen albums are linked in the enquiry and in the WhatsApp message.
+5. Wedding couples can tick a package and add-ons from the studio's package list (prices and deposits shown) and see an estimated total; ticking a package chooses the matching service. They can add other requirements in a message.
 6. The system displays an error when required information is missing or invalid.
-7. A successful enquiry is saved, the customer sees its reference number (for example TF-0012), and WhatsApp opens with the enquiry filled in.
-8. If saving fails, an error is shown and the customer can still send the enquiry on WhatsApp; repeated enquiries from one phone number are limited to 3 in 10 minutes.
+7. A successful enquiry is saved, the wedding couple sees its reference number (for example TF-0012), and WhatsApp opens with the enquiry filled in.
+8. If saving fails, an error is shown and the wedding couple can still send the enquiry on WhatsApp; repeated enquiries from one phone number are limited to 3 in 10 minutes.
 
 **Dependencies and risks:**
 
@@ -229,7 +236,7 @@ US05–US07 follow the supplied refinement. Approval and task allocation remain 
 - Requires a booking enquiry database.
 - Package options and customization details need confirmation from ThenFrame.
 - Booking availability checking depends on US06.
-- Customer information must be stored securely.
+- Wedding couple information must be stored securely.
 
 **Tasks:**
 
@@ -244,9 +251,9 @@ US05–US07 follow the supplied refinement. Approval and task allocation remain 
 
 ### US06 — Enquiry list and status
 
-**Updated 19 November 2026** ([Refinement 3](sprint-1/sprint1-refinement.md#refinement-3--19-november-2026-studio-follow-up)): renamed and simplified after the studio follow-up. The enquiry is saved in the system and then opens the studio's WhatsApp; the admin tracks each enquiry's status. The acceptance criteria below were revised on 29 November and 4 December 2026 ([Sprint 2 refinement](sprint-2/sprint2-refinement.md#refinement-1--29-november-2026)); Product Owner approval is pending.
+**Updated 19 November 2026** ([Refinement 3](sprint-1/sprint1-refinement.md#refinement-3--19-november-2026-studio-follow-up)): renamed and simplified after the studio follow-up. The enquiry is saved in the system and then opens the studio's WhatsApp; the staff member tracks each enquiry's status. The acceptance criteria below were revised on 29 November and 4 December 2026 ([Sprint 2 refinement](sprint-2/sprint2-refinement.md#refinement-1--29-november-2026)); Product Owner approval is pending.
 
-**User story:** As the ThenFrame studio admin, I want to see all booking enquiries in one list, update their status and record payments and delivery, so that I do not miss any customer or payment.
+**User story:** As a ThenFrame studio staff member, I want to see all booking enquiries in one list, update their status and record payments and delivery, so that I do not miss any wedding couple or payment.
 
 **Priority:** Must · **Estimate:** 8 points · **Evidence:** INT01
 
@@ -254,19 +261,19 @@ US05–US07 follow the supplied refinement. Approval and task allocation remain 
 2. Admin can filter the list by All, New, Booked, Completed or Declined; the same actions are available in every tab.
 3. Admin sees a warning when a new enquiry's date is already booked, and again when confirming a booking on that date.
 4. Admin can move an enquiry from New to Booked to Completed, or from New to Declined; a booking can return to New and a declined enquiry can be reopened.
-5. When confirming a booking, admin sees the customer's package, add-ons and estimate, and records package notes, total price (starting from the estimate), deposit received and payment status (Unpaid, Deposit paid, Fully paid), and can update the payment later. The dashboard shows payments received and the balance to collect. Payment itself is taken outside the website.
-6. When marking a booking as delivered, admin saves the Google Drive link and can resend it to the customer on WhatsApp.
+5. When confirming a booking, admin sees the wedding couple's package, add-ons and estimate, and records package notes, total price (starting from the estimate), deposit received and payment status (Unpaid, Deposit paid, Fully paid), and can update the payment later. The dashboard shows payments received and the balance to collect. Payment itself is taken outside the website.
+6. When marking a booking as delivered, admin saves the Google Drive link and can resend it to the wedding couple on WhatsApp.
 7. Status, booking and payment updates are saved in the database and still shown after reloading.
-8. Only studio admins can view or change enquiries.
+8. Only studio staff can view or change enquiries.
 
 **Dependencies and risks:**
 
-- Requires submitted customer enquiries from US05.
+- Requires submitted wedding couple enquiries from US05.
 - Requires secure admin authentication.
 - Requires booking and payment database structures.
 - Daily booking capacity and payment details need confirmation from ThenFrame.
 - Incorrect booking status or scheduling information may cause conflicts.
-- Customer contact details must be protected from unauthorized access.
+- Wedding couple contact details must be protected from unauthorized access.
 
 **Tasks:**
 
@@ -281,13 +288,13 @@ US05–US07 follow the supplied refinement. Approval and task allocation remain 
 
 ### US07 — Traditional Malay wedding heritage guide
 
-**User story:** As a visitor or customer from any cultural background, I want to browse and learn about traditional Malay wedding attire and heritage stories on the website so that I can appreciate local Malay customs and explore traditional Malay wedding photography styles.
+**User story:** As a wedding couple from any cultural background, I want to browse and learn about traditional Malay wedding attire and heritage stories on the website so that I can appreciate local Malay customs and explore traditional Malay wedding photography styles.
 
 **Priority:** Should · **Estimate:** 3 points · **Evidence:** SULAM01
 
-1. Visitors can access the heritage guide without logging in.
-2. Visitors can browse information about traditional Malay wedding attire and customs.
-3. Visitors can read descriptions explaining the meaning of different wedding traditions.
+1. Wedding couples can access the heritage guide without logging in.
+2. Wedding couples can browse information about traditional Malay wedding attire and customs.
+3. Wedding couples can read descriptions explaining the meaning of different wedding traditions.
 4. The content is organized into clear sections for easy browsing.
 5. Text and images display correctly on mobile and desktop devices.
 6. The system displays an appropriate message if no heritage content is available.
@@ -313,7 +320,7 @@ US05–US07 follow the supplied refinement. Approval and task allocation remain 
 
 ## MVP scope and validation
 
-**Included MVP:** US02–US07 (US01 retired 18 November 2026). Customers browse collections without an account, specify services, event details and preferences, select available package options if supplied, submit an enquiry and receive confirmation after consultation. Admins log in, manage galleries, review enquiries, check availability, schedule consultations and confirm bookings. Package options are included only when provided by the studio; an admin package-catalogue editor is not an agreed requirement. Visitors can access the Malay wedding heritage guide without logging in.
+**Included MVP:** US02–US07 (US01 retired 18 November 2026). Wedding couples browse collections without an account, specify services, event details and preferences, select available package options if supplied, submit an enquiry and receive confirmation after consultation. Studio staff log in, manage galleries, review enquiries, check availability, schedule consultations and confirm bookings. Package options are included only when provided by the studio; a staff member package-catalogue editor is not an agreed requirement. Wedding couples can access the Malay wedding heritage guide without logging in.
 
 **Retired:** US01 (18 November 2026), the original US08–US09 (19 November 2026) at the studio's request, and the original US10 AI enquiry summaries (4 December 2026, replaced). Their numbers US08–US10 are reused (see mapping).
 
@@ -332,7 +339,7 @@ Enquiry response time and photo delivery time targets must be agreed after OBS01
 
 Partner validation: the Sprint 1 user review with the studio manager took place online on 17 November 2026 (see [Sprint 1 user review](sprint-1/sprint1-user-review.md)); the class demo is on 20 November 2026; OBS01 timing remains to be confirmed. Planned next: MVP demonstration after Sprint 2; studio testing of gallery/booking management; simulated enquiries and consultations; interviews/usability feedback; improvements ordered by partner feedback. Collect community feedback on the heritage guide during Sprint 2. Apart from the 17 November review, these are proposed activities subject to partner availability/agreement.
 
-Feasibility requirements: desktop/mobile browser access, development/test environment before public deployment, an admin role (no customer accounts since US01 was retired), secure authentication, restricted management access, protection of customer information/private photos, advance coordination of partner sessions and core booking before AI/advanced photo management.
+Feasibility requirements: desktop/mobile browser access, development/test environment before public deployment, an admin role (no wedding couple accounts since US01 was retired), secure authentication, restricted management access, protection of wedding couple information/private photos, advance coordination of partner sessions and core booking before AI/advanced photo management.
 
 ## Four-sprint schedule
 
@@ -340,7 +347,7 @@ Sprint 2 includes a one-week holiday extension. Sprints 3 and 4 each run for two
 
 | Sprint | Current dates | Stories | Usable increment / review |
 | --- | --- | --- | --- |
-| 1 | 5–18 November 2026 | US01–US04 | Admin login, upload/collections and public portfolio; customer registration built, then retired after the review. |
+| 1 | 5–18 November 2026 | US01–US04 | Admin login, upload/collections and public portfolio; wedding couple registration built, then retired after the review. |
 | 2 | 19 November–9 December 2026 | US05–US08 | Enquiries, booking/consultation management, heritage education and admin heritage management. |
 | 3 | 10–23 December 2026 | US09–US12 | AI FAQ assistant, customer reviews, admin feedback link and review hiding, Most Loved section; 13 points (re-planned 21 December 2026). |
 | 4 | 24 December 2026–6 January 2027 | US13–US17 | Booking reminders, English/BM toggle, saved enquiry drafts, album sharing and monthly studio report; 16 points (planned 30 December 2026). |
@@ -375,25 +382,25 @@ Burndown starts at 16 points. Since 18 November 2026, each story's points are sp
 6. No client data or private photos in Git.
 7. Accepted by the Product Owner.
 
-Review scenario: owner logs in as admin, creates a collection and uploads sample photos; opens the public portfolio on a phone without login; checks that a customer account cannot open the admin page. Feedback receives a `feedback` tag and Product Owner ordering at Sprint 2 Planning. A separate Start/Stop/Continue retrospective agrees one improvement action, for example PR review within 24 hours.
+Review scenario: owner logs in as admin, creates a collection and uploads sample photos; opens the public portfolio on a phone without login; checks that a wedding couple account cannot open the admin page. Feedback receives a `feedback` tag and Product Owner ordering at Sprint 2 Planning. A separate Start/Stop/Continue retrospective agrees one improvement action, for example PR review within 24 hours.
 
 ## Booking availability and management rules
 
 > **Proposed change, 29 November and 4 December 2026 (pending PO approval):** the built increment uses one event date per enquiry and warns about bookings on the same day instead of enforcing time intervals; consultations are arranged on WhatsApp, as the studio asked on 19 November. See the [Sprint 2 refinement](sprint-2/sprint2-refinement.md#refinement-1--29-november-2026). The rules below are kept for reference until the Product Owner decides.
 
 - Confirmed by the contributor on 16 November 2026: check event time intervals, not whole-day capacity. Overlapping confirmed events are rejected; adjacent bookings may share an end/start boundary. Times are entered and displayed in Asia/Kuala_Lumpur.
-- Pending enquiries and consultations do not reserve event capacity. An admin supplies a future start and later end when confirming. Each enquiry currently has one continuous reserved window, including its full reserved span for a multi-day event.
+- Pending enquiries and consultations do not reserve event capacity. A staff member supplies a future start and later end when confirming. Each enquiry currently has one continuous reserved window, including its full reserved span for a multi-day event.
 - The database enforces non-overlap and saves the reservation and Confirmed status together. Version checks reject stale admin edits. A failed confirmation or reschedule leaves the previously saved record intact.
-- Admins can review Pending, Under review and Rejected enquiries; confirmed records remain Confirmed while their event times can be rescheduled without conflicts. Cancellation/reopening of confirmed bookings is not implemented in this increment.
-- One consultation record per enquiry supports Online/Offline and Scheduled/Completed/Cancelled. Online requires a manually supplied HTTPS meeting link; Offline requires a location. Changes are saved and visible only to admins and the enquiry's customer.
+- Studio staff can review Pending, Under review and Rejected enquiries; confirmed records remain Confirmed while their event times can be rescheduled without conflicts. Cancellation/reopening of confirmed bookings is not implemented in this increment.
+- One consultation record per enquiry supports Online/Offline and Scheduled/Completed/Cancelled. Online requires a manually supplied HTTPS meeting link; Offline requires a location. Changes are saved and visible only to studio staff and the enquiry's wedding couple.
 - Initial implementation allows manual booking confirmation without enforcing consultation completion. The studio's final consultation prerequisite, travel buffers, split multi-day slots and booking-cancellation rules still require agreement. No automatic WhatsApp/email notification or meeting-link generation is included.
 
 ## Enquiry phone and reference rules
 
-- Customers may enter Malaysian mobile numbers without spaces, including a missing leading zero. For example, `0181234567` and `181234567` identify the same number; the form displays `0181234567` after validation. Existing `+60` and formatted inputs remain supported. Valid international numbers require an explicit country code.
+- Wedding couples may enter Malaysian mobile numbers without spaces, including a missing leading zero. For example, `0181234567` and `181234567` identify the same number; the form displays `0181234567` after validation. Existing `+60` and formatted inputs remain supported. Valid international numbers require an explicit country code.
 - Save normalized phone numbers with their country code, and display Malaysian numbers locally without spaces. Phone validation checks numbering format; it is not an OTP or ownership check.
-- Display a server-assigned reference such as `TF-ENQ-000001`. The database sequence produces unique, increasing references; gaps can occur after failed or retried transactions. Customers cannot select or overwrite a reference.
-- Existing enquiries receive references without changing their UUIDs or rewriting existing contact information. Retrying the same saved enquiry retains its reference. UUIDs remain internal retry keys and are not shown as the customer reference.
+- Display a server-assigned reference such as `TF-ENQ-000001`. The database sequence produces unique, increasing references; gaps can occur after failed or retried transactions. Wedding couples cannot select or overwrite a reference.
+- Existing enquiries receive references without changing their UUIDs or rewriting existing contact information. Retrying the same saved enquiry retains its reference. UUIDs remain internal retry keys and are not shown as the wedding couple reference.
 
 ## Latest Work
 
@@ -405,7 +412,7 @@ Portfolio collections are classified by event type, not photography style or eth
 
 ## Username login
 
-Customers and admins use a unique username and password. Usernames have 3–40 characters, start with a letter and contain only letters, numbers or underscores; comparison is case-insensitive. Email remains required for confirmation and password recovery. Existing accounts have usernames assigned and can change them in Account settings. Email is not offered as a website login method. Username changes affect only the current account and never its role.
+Wedding couples and studio staff use a unique username and password. Usernames have 3–40 characters, start with a letter and contain only letters, numbers or underscores; comparison is case-insensitive. Email remains required for confirmation and password recovery. Existing accounts have usernames assigned and can change them in Account settings. Email is not offered as a website login method. Username changes affect only the current account and never its role.
 
 ## Items to refine
 
@@ -415,7 +422,7 @@ Customers and admins use a unique username and password. Usernames have 3–40 c
 - **Test framework:** use Vitest and actual manual/integration checks for this React/Vite project; the earlier Pest reference is superseded.
 - **Partner validation:** the 17 November review is done; confirm the OBS01 observation and use findings to refine the backlog.
 - **Studio follow-up (19 November 2026):** enquiries go to the studio's WhatsApp through the contact form (email optional later); booking management stays simple; booking tracking by reference number is not needed; US08–US09 retired. See [Refinement 3](sprint-1/sprint1-refinement.md#refinement-3--19-november-2026-studio-follow-up).
-- **Customer feedback without accounts (US10):** decided 21 December 2026: the admin sends a feedback link on WhatsApp (US11) and the couple submits without an account.
+- **Customer feedback without accounts (US10):** decided 21 December 2026: the staff member sends a feedback link on WhatsApp (US11) and the wedding couple submits without an account.
 - **Sprint 3 scope:** re-planned on 21 December 2026 as US09–US12 (13 points); confirm with the Product Owner.
 
 Record approved scope changes and their reasons in the relevant sprint refinement document.
@@ -460,4 +467,4 @@ Sprint 1 remains US01–US04. Retain subsequent agreed details: username-only lo
 
 **Update 19 November 2026 (studio follow-up, relayed by Naqyuddin):** US08–US09 retired; WhatsApp enquiries are enough for now; booking tracking is not needed. The public site redesign with Packages and Contact pages was merged in [#76](https://github.com/phangsx25/ThenFrame_AppForge/pull/76).
 
-**Update 18 November 2026 (after the Sprint 1 review):** US01–US04 are Done on the Kanban and all 26 Sprint 1 subtasks are closed. US01 is retired and customer accounts were removed from the website; the review changes are recorded in [Sprint 1 refinement](sprint-1/sprint1-refinement.md#refinement-2--18-november-2026-after-the-sprint-1-user-review) and [#75](https://github.com/phangsx25/ThenFrame_AppForge/issues/75).
+**Update 18 November 2026 (after the Sprint 1 review):** US01–US04 are Done on the Kanban and all 26 Sprint 1 subtasks are closed. US01 is retired and wedding couple accounts were removed from the website; the review changes are recorded in [Sprint 1 refinement](sprint-1/sprint1-refinement.md#refinement-2--18-november-2026-after-the-sprint-1-user-review) and [#75](https://github.com/phangsx25/ThenFrame_AppForge/issues/75).
