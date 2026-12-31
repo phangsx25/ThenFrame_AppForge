@@ -55,7 +55,7 @@ const GALLERY_FRAMES = [
       "thaqif-uzma",
       "yana-hariz",
     ][i]
-  }/cover-800.webp`,
+  }/cover-2400.webp`,
 }));
 
 function RevealLines({ as: Tag = "h2", lines, className = "" }) {
@@ -116,7 +116,7 @@ const PACKAGES = [
     image: "https://thenframecreative.com/media/package-5-1200.webp",
   },
 ];
-const STORY_IMAGE = "https://thenframecreative.com/media/home-page-3-1200.webp";
+const STORY_IMAGE = "https://thenframecreative.com/media/home-page-3-2400.webp";
 
 const pad = (n) => String(n).padStart(2, "0");
 
