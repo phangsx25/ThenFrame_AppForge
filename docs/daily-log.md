@@ -138,7 +138,7 @@ Git timestamps below identify when code was committed, not the start date of eve
 | 30 December | US13 Booking Page | One tab per stage, Send WhatsApp menu, confirmation and reminder messages with a calendar link, change date and private price note. Payment status worked out from the amounts; a new enquiry replaces older New ones from the same number. | Phang | Test US13. | On the `sprint-4` branch, not yet on the live site |
 | 30 December | US14 Language Toggle | English / BM toggle on the public website; admin pages stay in English. | Munif, Ezz, Naqyuddin | Studio checks the Malay text; test US14. | On the `sprint-4` branch, not yet on the live site |
 | 30 December | US15–US16 Build | Enquiry draft is saved and restored with next steps after sending; couples can share albums and their saved list with family. | Phang (US15); Ezz, Munif, Naqyuddin (US16) | Test US15 and US16. | On the `sprint-4` branch, not yet on the live site |
-| 30 December | US17 Monthly Studio Report | Admin-only monthly report with print, CSV and Excel export. | Naqyuddin, Phang, Munif, Ezz | Test US17. | On the `sprint-4` branch, not yet on the live site |
+| 30 December | US17 Monthly Studio Report | Admin-only monthly report with print and Excel export. | Naqyuddin, Phang, Munif, Ezz | Test US17. | On the `sprint-4` branch, not yet on the live site |
 | 31 December | Studio Photos and Sprint Documents | Show the studio's photos on the home page; update the Sprint 2 and 3 review documents. | Phang | Sprint 4 testing (Awwab). | US13–US17 testing not yet done |
 
 ### Supporting references
