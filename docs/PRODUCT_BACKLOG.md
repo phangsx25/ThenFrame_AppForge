@@ -35,7 +35,7 @@ Detailed stories and refinement templates by sprint:
 - [Sprint 1 — US01–US04](sprint-1/sprint1-user-story.md): acceptance criteria and task allocation.
 - [Sprint 2 — US05–US08](sprint-2/sprint2-user-story.md): refined stories, acceptance criteria and tasks.
 - [Sprint 3 — US09–US12](sprint-3/sprint3-user-story.md): AI FAQ assistant, customer reviews, admin feedback link and review hiding, and the Most Loved section.
-- [Sprint 4 — US13–US17](https://github.com/phangsx25/ThenFrame_AppForge/blob/sprint-4/docs/sprint-4/sprint4-refinement.md): booking confirmation and reminders, English/BM toggle, smoother enquiry, album sharing and the monthly studio report (16 points).
+- [Sprint 4 — US13–US17](sprint-4/sprint4-user-story.md): booking confirmation and reminders, English/BM toggle, smoother enquiry, album sharing and the monthly studio report (16 points).
 
 Estimates use Fibonacci story points (1, 2, 3, 5, 8, 13), representing relative effort, complexity and uncertainty, not hours. Sprint allocation is a forecast and may change with progress and partner feedback.
 
@@ -83,21 +83,21 @@ Estimates use Fibonacci story points (1, 2, 3, 5, 8, 13), representing relative 
 - **US10:** As a wedding couple, I want to submit a rating and review after our photo session and choose whether it is shown on the website, so that I can share my experience and help future wedding couples decide. *(Moved from Sprint 4 on 10 December 2026; refined 21 December 2026.)*
 - **US11:** As a ThenFrame studio staff member, I want to send wedding couples the feedback link, hide inappropriate reviews and see how many people saved each collection, so that I can collect genuine reviews, keep the website professional and know which styles are popular. *(New 21 December 2026; replaces the admin collection stats idea.)*
 - **US12:** As a wedding couple, I want to see the studio's most loved collections, so that I can quickly find the styles other wedding couples liked. *(New 21 December 2026.)*
-- **US13:** booking confirmation and reminder messages on WhatsApp.
-- **US14:** English / Bahasa Melayu language toggle on the public website.
-- **US15:** the enquiry form keeps a draft and shows what happens next after sending.
-- **US16:** As a wedding couple, I want to share a list of saved albums with family by link.
-- **US17:** monthly report for the staff member.
+- **US13:** As a ThenFrame studio staff member, I want to send confirmation and reminder messages on WhatsApp from the Booking page, so that wedding couples are kept informed and I know what has been sent.
+- **US14:** As a wedding couple, I want to switch the public website between English and Bahasa Melayu, so that I can read it in the language I prefer.
+- **US15:** As a wedding couple, I want my unfinished enquiry to be saved, so that I do not have to type it again.
+- **US16:** As a wedding couple, I want to share a list of saved albums with family by link, so that we can choose together.
+- **US17:** As a ThenFrame studio staff member, I want a monthly report of enquiries, bookings, payments, reviews and most saved albums, so that I can see how the studio is doing.
 
 ### Epics and dependencies
 
 | Epic | Stories | Outcome |
 | --- | --- | --- |
-| 1. Customer Experience & Booking | US01, US04, US05 | Browse, register and submit customized enquiries. |
-| 2. Studio Operations & Management | US02, US03, US06 | Secure management, galleries, requests, availability and consultations. |
+| 1. Customer Experience & Booking | US01, US04, US05, US14, US15 | Browse, choose a language and submit enquiries without losing them. |
+| 2. Studio Operations & Management | US02, US03, US06, US13, US17 | Secure management, galleries, bookings, reminders and monthly reports. |
 | 3. Client Photo Management and Delivery | Retired (original US08–US09) | Retired 19 November 2026: the studio delivers full-quality files directly. |
 | 4. AI-Powered Automation & Support | US09 | Service FAQ answers. |
-| 5. Customer Feedback and Cultural Heritage | US07, US08, US10, US11, US12 | Reviews, popular collections and traditional Malay wedding knowledge. |
+| 5. Customer Feedback and Cultural Heritage | US07, US08, US10, US11, US12, US16 | Reviews, popular and shared collections, and traditional Malay wedding knowledge. |
 
 US02 enables US03; US03 supplies US04. US05 supplies enquiries for US06; US06 supplies the completed bookings that US11 sends feedback links for, and US10 reviews arrive through those links. US12 counts the albums saved in US05. US06 includes review, availability and booking confirmation. US07–US08 provide the heritage guide in Sprint 2; US09–US12 follow in Sprint 3, and US13–US17 are planned for Sprint 4. Risks include authentication, uploads, storage, booking conflicts, package requirements, cultural content accuracy and AI integration.
 
@@ -418,13 +418,14 @@ Wedding couples and studio staff use a unique username and password. Usernames h
 ## Items to refine
 
 - **US05–US07:** refined criteria are documented; confirm remaining package, availability, consultation and heritage-content decisions before implementation.
-- **US09–US12:** built and live; all acceptance criteria passed manual tests on 21 December 2026 ([test report](sprint-3/sprint3-test-report.md)). Product Owner sign-off at the Sprint 3 review is pending; see [Sprint 3 user stories](sprint-3/sprint3-user-story.md).
+- **US09–US12:** built and live; all acceptance criteria passed manual tests on 21 December 2026 ([test report](sprint-3/sprint3-test-report.md)); reviewed by the studio on 30 December 2026 ([user review](sprint-3/sprint3-user-review.md)).
+- **US13–US17:** built on the `sprint-4` branch; manual testing and Product Owner approval are pending ([Sprint 4 user stories](sprint-4/sprint4-user-story.md)).
 - **US03 upload acceptance:** verify JPG/JPEG, PNG and WebP uploads at or below 8 MB, and rejection of unsupported formats and files above 8 MB.
 - **Test framework:** use Vitest and actual manual/integration checks for this React/Vite project; the earlier Pest reference is superseded.
 - **Partner validation:** the 17 November review is done; confirm the OBS01 observation and use findings to refine the backlog.
 - **Studio follow-up (19 November 2026):** enquiries go to the studio's WhatsApp through the contact form (email optional later); booking management stays simple; booking tracking by reference number is not needed; US08–US09 retired. See [Refinement 3](sprint-1/sprint1-refinement.md#refinement-3--19-november-2026-studio-follow-up).
 - **Customer feedback without accounts (US10):** decided 21 December 2026: the staff member sends a feedback link on WhatsApp (US11) and the wedding couple submits without an account.
-- **Sprint 3 scope:** re-planned on 21 December 2026 as US09–US12 (13 points); confirm with the Product Owner.
+- **Sprint 3 scope:** re-planned on 21 December 2026 as US09–US12 (13 points).
 
 Record approved scope changes and their reasons in the relevant sprint refinement document.
 
