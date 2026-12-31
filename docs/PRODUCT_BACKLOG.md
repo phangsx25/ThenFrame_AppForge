@@ -343,7 +343,7 @@ Sprint 2 includes a one-week holiday extension. Sprints 3 and 4 each run for two
 | 1 | 5–18 November 2026 | US01–US04 | Admin login, upload/collections and public portfolio; customer registration built, then retired after the review. |
 | 2 | 19 November–9 December 2026 | US05–US08 | Enquiries, booking/consultation management, heritage education and admin heritage management. |
 | 3 | 10–23 December 2026 | US09–US12 | AI FAQ assistant, customer reviews, admin feedback link and review hiding, Most Loved section; 13 points (re-planned 21 December 2026). |
-| 4 | 24 December 2026–6 January 2027 | 16 | US13–US17: booking reminders, English/BM toggle, saved enquiry drafts, album sharing and monthly studio report. |
+| 4 | 24 December 2026–6 January 2027 | US13–US17 | Booking reminders, English/BM toggle, saved enquiry drafts, album sharing and monthly studio report; 16 points (planned 30 December 2026). |
 
 ## Sprint 1 calendar and completion rules
 
