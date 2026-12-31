@@ -2,7 +2,7 @@
 
 ## Overview
 
-ThenFrame's product backlog covers US01–US14 (renumbered on 4 and 10 December 2026, Sprint 3 re-planned on 21 December 2026; see [story mapping](#backlog-refinement-and-story-mapping)), their priorities, estimates, dependencies and four-sprint delivery plan. The MVP includes US02–US07. US01 was retired on 18 November 2026 after the Sprint 1 review (see [Sprint 1 refinement](sprint-1/sprint1-refinement.md#refinement-2--18-november-2026-after-the-sprint-1-user-review)).
+ThenFrame's product backlog covers US01–US17 (renumbered on 4 and 10 December 2026, Sprint 3 re-planned on 21 December 2026; see [story mapping](#backlog-refinement-and-story-mapping)), their priorities, estimates, dependencies and four-sprint delivery plan. The MVP includes US02–US07. US01 was retired on 18 November 2026 after the Sprint 1 review (see [Sprint 1 refinement](sprint-1/sprint1-refinement.md#refinement-2--18-november-2026-after-the-sprint-1-user-review)).
 
 Use the sprint documents for detailed requirements and tasks (Sprint 1 tasks are role-based: Frontend — Munif, Ezz; Backend — Naqyuddin, Phang; QA — Awwab; setup [#35](https://github.com/phangsx25/ThenFrame_AppForge/issues/35)), [GitHub Projects](https://github.com/users/phangsx25/projects/1) for current ownership and status, and [VERIFICATION.md](VERIFICATION.md) for implementation and test evidence.
 
@@ -27,7 +27,7 @@ Detailed stories and refinement templates by sprint:
 - [Sprint 1 — US01–US04](sprint-1/sprint1-user-story.md): acceptance criteria and task allocation.
 - [Sprint 2 — US05–US08](sprint-2/sprint2-user-story.md): refined stories, acceptance criteria and tasks.
 - [Sprint 3 — US09–US12](sprint-3/sprint3-user-story.md): AI FAQ assistant, customer reviews, admin feedback link and review hiding, and the Most Loved section.
-- [Sprint 4](sprint-4/sprint4-user-story.md): to be planned from the backlog (US13 booking reminders, US14 English/BM toggle).
+- [Sprint 4 — US13–US17](https://github.com/phangsx25/ThenFrame_AppForge/blob/sprint-4/docs/sprint-4/sprint4-refinement.md): booking confirmation and reminders, English/BM toggle, smoother enquiry, album sharing and the monthly studio report (16 points).
 
 Estimates use Fibonacci story points (1, 2, 3, 5, 8, 13), representing relative effort, complexity and uncertainty, not hours. Sprint allocation is a forecast and may change with progress and partner feedback.
 
@@ -45,8 +45,11 @@ Estimates use Fibonacci story points (1, 2, 3, 5, 8, 13), representing relative 
 | 10 / US10 | Customer reviews, customer chooses whether to show (moved from Sprint 4; **refined 21 Dec 2026**) | Could | 3 | 3 | ASM01 |
 | 11 / US11 | Admin feedback link, review hiding and save counts (**new 21 Dec 2026**) | Could | 2 | 3 | INT01 |
 | 12 / US12 | "Most Loved" section (**new 21 Dec 2026**) | Could | 3 | 3 | ASM01 |
-| 13 / US13 | Booking reminders | — | TBC | Backlog | — |
-| 14 / US14 | English / Bahasa Melayu language toggle | — | TBC | Backlog | — |
+| 13 / US13 | Booking confirmation and reminders on WhatsApp | Must | 2 | 4 | ASM02 |
+| 14 / US14 | English / Bahasa Melayu language toggle | Could | 5 | 4 | — |
+| 15 / US15 | Smoother enquiry: saved draft and next steps (**new 30 Dec 2026**) | Should | 2 | 4 | Sprint 3 review |
+| 16 / US16 | Share albums with family (**new 30 Dec 2026**) | Should | 2 | 4 | Sprint 3 review |
+| 17 / US17 | Monthly studio report (**new 30 Dec 2026**) | Must | 5 | 4 | Sprint 3 review |
 
 **Retired:** US01 (18 November 2026); the original US08 *private client albums and final photo delivery* and US09 *customer private album viewing, selection and download* (19 November 2026: the studio sends full-quality files directly); and the original US10 *AI booking enquiry summaries* (4 December 2026, replaced by the new US09). On 4 December 2026 the numbers US08–US10 were reused for the remaining stories; see [story mapping](#backlog-refinement-and-story-mapping).
 
@@ -55,6 +58,8 @@ Estimates use Fibonacci story points (1, 2, 3, 5, 8, 13), representing relative 
 **Update 10 December 2026:** US08 admin heritage management added to Sprint 2 (2 points); active stories total 50 points: Sprint 2 = 21 (US05–US08), Sprint 3 = 10 (US09–US10), Sprint 4 = 3 (US11).
 
 **Update 21 December 2026 (Sprint 3 re-plan):** the AI enquiry message story was dropped; customer reviews moved into Sprint 3 as US10 (3 points); the admin collection stats idea was replaced by US11 admin feedback link, review hiding and save counts (2 points); US12 Most Loved section added (3 points). Sprint 3 = 13 points (US09–US12). Booking reminders (US13) and the English/BM toggle (US14) stay in the backlog. Each story covers one user's view.
+
+**Update 30 December 2026 (Sprint 4 planning):** Sprint 4 is US13–US17 (16 points), planned from the backlog and the Sprint 2 and 3 review. Active and historical stories total 66 points: Sprint 1 = 16, Sprint 2 = 21, Sprint 3 = 13, Sprint 4 = 16.
 
 ### User stories
 
@@ -70,7 +75,11 @@ Estimates use Fibonacci story points (1, 2, 3, 5, 8, 13), representing relative 
 - **US10:** As a newlywed couple, I want to submit a rating and review after our photo session and choose whether it is shown on the website, so that I can share my experience and help future couples decide. *(Moved from Sprint 4 on 10 December 2026; refined 21 December 2026.)*
 - **US11:** As the studio admin, I want to send couples the feedback link, hide inappropriate reviews and see how many people saved each collection, so that I can collect genuine reviews, keep the website professional and know which styles are popular. *(New 21 December 2026; replaces the admin collection stats idea.)*
 - **US12:** As a visitor or newlywed couple, I want to see the studio's most loved collections, so that I can quickly find the styles other couples liked. *(New 21 December 2026.)*
-- **US13 (backlog):** booking reminders. **US14 (backlog):** English / Bahasa Melayu language toggle. Not yet refined.
+- **US13:** booking confirmation and reminder messages on WhatsApp.
+- **US14:** English / Bahasa Melayu language toggle on the public website.
+- **US15:** the enquiry form keeps a draft and shows what happens next after sending.
+- **US16:** As a newlywed couple, I want to share a list of saved albums with family by link.
+- **US17:** monthly report for the studio admin.
 
 ### Epics and dependencies
 
@@ -82,7 +91,7 @@ Estimates use Fibonacci story points (1, 2, 3, 5, 8, 13), representing relative 
 | 4. AI-Powered Automation & Support | US09 | Service FAQ answers. |
 | 5. Customer Feedback and Cultural Heritage | US07, US08, US10, US11, US12 | Reviews, popular collections and traditional Malay wedding knowledge. |
 
-US02 enables US03; US03 supplies US04. US05 supplies enquiries for US06; US06 supplies the completed bookings that US11 sends feedback links for, and US10 reviews arrive through those links. US12 counts the albums saved in US05. US06 includes review, availability and booking confirmation. US07–US08 provide the heritage guide in Sprint 2; US09–US12 follow in Sprint 3, and US13–US14 stay in the backlog. Risks include authentication, uploads, storage, booking conflicts, package requirements, cultural content accuracy and AI integration.
+US02 enables US03; US03 supplies US04. US05 supplies enquiries for US06; US06 supplies the completed bookings that US11 sends feedback links for, and US10 reviews arrive through those links. US12 counts the albums saved in US05. US06 includes review, availability and booking confirmation. US07–US08 provide the heritage guide in Sprint 2; US09–US12 follow in Sprint 3, and US13–US17 are planned for Sprint 4. Risks include authentication, uploads, storage, booking conflicts, package requirements, cultural content accuracy and AI integration.
 
 ## Sprint 1 acceptance criteria
 
