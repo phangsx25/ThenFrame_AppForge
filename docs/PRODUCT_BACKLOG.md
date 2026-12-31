@@ -10,7 +10,7 @@ Use the sprint documents for detailed requirements and tasks (Sprint 1 tasks are
 
 As in the Lean Canvas, ThenFrame has two types of user:
 
-- **Wedding couples** (and their families): view the latest albums, check the services offered and contact the studio. They need no account.
+- **Wedding couples** (and their families): view the latest albums, check the services offered and contact the studio. They need no account. Wedding couples include their families and other public visitors to the website.
 - **ThenFrame studio staff** (the studio owner and his team): log in as admin to upload photos, create albums, update past work and manage bookings.
 
 ## Product outcome and evidence
@@ -76,7 +76,7 @@ Estimates use Fibonacci story points (1, 2, 3, 5, 8, 13), representing relative 
 - **US04:** As a wedding couple, I want to browse wedding events and collections, so that I can find ideas for my wedding before deciding to book.
 - **US05:** As a wedding couple, I want to send a booking enquiry with my event details without creating an account, so that the studio gets everything it needs in one message and can reply on WhatsApp.
 - **US06:** As a ThenFrame studio staff member, I want to see all booking enquiries in one list, update their status and record payments and delivery, so that I do not miss any wedding couple or payment.
-- **US07:** As a wedding couple from any cultural background, I want to browse and learn about traditional Malay wedding attire and heritage stories on the website so that I can appreciate local Malay customs and explore traditional Malay wedding photography styles.
+- **US07:** As a wedding couple or member of the community from any cultural background, I want to browse and learn about traditional Malay wedding attire and heritage stories on the website so that I can appreciate local Malay customs and explore traditional Malay wedding photography styles.
 - **US08:** As a ThenFrame studio staff member, I want to add, edit and delete heritage guide sections, so that the guide stays accurate and up to date without changing code. *(New 10 December 2026; split from US07, which covers only the wedding couple view. US07 AC7 moved here as AC3.)*
 - **US09:** As a wedding couple, I want to interact with an AI assistant to get instant answers to common questions (FAQ) about packages and studio information, so that I can get quick information anytime without waiting for manual replies. *(Previously US11. The original US08 was retired on 19 November 2026.)*
 - **US10:** As a wedding couple, I want to submit a rating and review after our photo session and choose whether it is shown on the website, so that I can share my experience and help future wedding couples decide. *(Moved from Sprint 4 on 10 December 2026; refined 21 December 2026.)*
@@ -288,7 +288,7 @@ US05–US07 follow the supplied refinement. Approval and task allocation remain 
 
 ### US07 — Traditional Malay wedding heritage guide
 
-**User story:** As a wedding couple from any cultural background, I want to browse and learn about traditional Malay wedding attire and heritage stories on the website so that I can appreciate local Malay customs and explore traditional Malay wedding photography styles.
+**User story:** As a wedding couple or member of the community from any cultural background, I want to browse and learn about traditional Malay wedding attire and heritage stories on the website so that I can appreciate local Malay customs and explore traditional Malay wedding photography styles.
 
 **Priority:** Should · **Estimate:** 3 points · **Evidence:** SULAM01
 

@@ -97,7 +97,7 @@ The previous US07 consultation story is merged into US06. Current US07 is herita
 
 **Test results:** [US07 test report](sprint2-test-report.md#us07--traditional-malay-wedding-heritage-guide). Expected evidence remains in the task table; record actual outcomes in the linked report.
 
-**User story:** As a wedding couple from any cultural background, I want to browse and learn about traditional Malay wedding attire and heritage stories on the website so that I can appreciate local Malay customs and explore traditional Malay wedding photography styles.
+**User story:** As a wedding couple or member of the community from any cultural background, I want to browse and learn about traditional Malay wedding attire and heritage stories on the website so that I can appreciate local Malay customs and explore traditional Malay wedding photography styles.
 
 **Priority:** Should · **Estimate:** 3 points · **Evidence:** SULAM01
 
