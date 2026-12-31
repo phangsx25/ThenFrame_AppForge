@@ -211,7 +211,13 @@ export function Footer() {
                 rel="noreferrer"
                 aria-label={`Instagram post ${n} on ${INSTAGRAM_HANDLE}`}
               >
-                <PhotoSlot label={`[Instagram 0${n}]`} tone={n} />
+                <PhotoSlot
+                  image={`https://pub-547d1120ad2848b287906af4c24b1063.r2.dev/${
+                    ["azeera-syukri", "saziana-najmi", "thaqif-uzma", "yana-hariz"][n - 1]
+                  }/cover-800.webp`}
+                  label={`[Instagram 0${n}]`}
+                  tone={n}
+                />
               </a>
             ))}
           </div>
