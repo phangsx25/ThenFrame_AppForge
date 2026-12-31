@@ -25,7 +25,8 @@ Partner: ThenFrame Photography Studio; contact: Encik Izzudin, studio owner, via
 | OBS01 | Planned studio observation on 19 November 2026 in the supplied refinement; partner availability remains to be confirmed | Pending. Record response/delivery baselines and verify actual tools; findings may change US05–US06 ordering. |
 | ASM01 | Team assumption, not confirmed in INT01 | Wedding couple accounts were not confirmed: at the Sprint 1 user review (17 November 2026) the studio manager said a wedding is usually booked once, so wedding couples do not need an account, and US01 was retired. Public browsing was demonstrated; AI summaries, AI FAQ and customer feedback still need owner validation. |
 | ASM02 | S02 assumption, not confirmed in INT01 | WhatsApp, calls, Google Drive and hard disks are assumed current tools; verify through OBS01. |
-| SULAM01 | Course community objective | Supports US07; course goal rather than partner evidence. |
+| SULAM01 | Course community objective | Supports US07 and US08, and US14 (English / BM toggle), which aims to make the website and heritage content easier for the community to read; US14 is built but not yet tested or live. Course goal rather than partner evidence. |
+| REV01 | Sprint 2 and 3 studio user review, 30 December 2026 ([record](sprint-3/sprint3-user-review.md)) | Partner feedback that shaped Sprint 4: payment balance, duplicate enquiries, saved enquiry drafts (US15), album sharing (US16) and the monthly report (US17). |
 
 ## Ordered backlog
 
@@ -54,9 +55,9 @@ Estimates use Fibonacci story points (1, 2, 3, 5, 8, 13), representing relative 
 | 12 / US12 | "Most Loved" section (**new 21 Dec 2026**) | Could | 3 | 3 | ASM01 |
 | 13 / US13 | Booking confirmation and reminders on WhatsApp | Must | 2 | 4 | ASM02 |
 | 14 / US14 | English / Bahasa Melayu language toggle | Could | 5 | 4 | — |
-| 15 / US15 | Smoother enquiry: saved draft and next steps (**new 30 Dec 2026**) | Should | 2 | 4 | Sprint 3 review |
-| 16 / US16 | Share albums with family (**new 30 Dec 2026**) | Should | 2 | 4 | Sprint 3 review |
-| 17 / US17 | Monthly studio report (**new 30 Dec 2026**) | Must | 5 | 4 | Sprint 3 review |
+| 15 / US15 | Smoother enquiry: saved draft and next steps (**new 30 Dec 2026**) | Should | 2 | 4 | REV01 |
+| 16 / US16 | Share albums with family (**new 30 Dec 2026**) | Should | 2 | 4 | REV01 |
+| 17 / US17 | Monthly studio report (**new 30 Dec 2026**) | Must | 5 | 4 | REV01 |
 
 **Retired:** US01 (18 November 2026); the original US08 *private client albums and final photo delivery* and US09 *wedding couple private album viewing, selection and download* (19 November 2026: the studio sends full-quality files directly); and the original US10 *AI booking enquiry summaries* (4 December 2026, replaced by the new US09). On 4 December 2026 the numbers US08–US10 were reused for the remaining stories; see [story mapping](#backlog-refinement-and-story-mapping).
 
