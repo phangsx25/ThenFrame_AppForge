@@ -43,7 +43,20 @@ const GALLERY_FRAMES = [
   { label: "Reception", w: 21, top: 34 },
   { label: "Portrait", w: 14, top: 16 },
   { label: "Details", w: 20, top: 30 },
-].map((frame) => ({ ...frame, image: null }));
+].map((frame, i) => ({
+  ...frame,
+  image: `https://pub-547d1120ad2848b287906af4c24b1063.r2.dev/${
+    [
+      "afifah-haziq",
+      "anis-aqil",
+      "azeera-syukri",
+      "farah-aqil",
+      "saziana-najmi",
+      "thaqif-uzma",
+      "yana-hariz",
+    ][i]
+  }/cover-800.webp`,
+}));
 
 function RevealLines({ as: Tag = "h2", lines, className = "" }) {
   return (
