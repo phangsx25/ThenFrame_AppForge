@@ -81,29 +81,29 @@ function HorizontalGallery({ items, intro, outro }) {
 }
 
 const HERO_SLIDES = [
-  { line: "Wedding Photography", image: null },
-  { line: "Defining timeless moments", image: null },
-  { line: "Honest moments, beautiful memories", image: null },
-  { line: "Your story, beautifully kept", image: null },
+  { line: "Wedding Photography", image: "https://thenframecreative.com/media/home-page-1-2400.webp" },
+  { line: "Defining timeless moments", image: "https://thenframecreative.com/media/home-page-2-2400.webp" },
+  { line: "Honest moments, beautiful memories", image: "https://thenframecreative.com/media/home-page-3-2400.webp" },
+  { line: "Your story, beautifully kept", image: "https://thenframecreative.com/media/home-page-4-2400.webp" },
 ];
 const PACKAGES = [
   {
     title: "The wedding day",
     text: "For the meaningful moments, the celebrations and everything in between.",
-    image: null,
+    image: "https://thenframecreative.com/media/package-1-1200.webp",
   },
   {
     title: "An intimate celebration",
     text: "A thoughtful approach to the smaller stories that deserve to be remembered.",
-    image: null,
+    image: "https://thenframecreative.com/media/package-4-1200.webp",
   },
   {
     title: "A moment for two",
     text: "Natural portraits, honest connections and the beginning of your story.",
-    image: null,
+    image: "https://thenframecreative.com/media/package-5-1200.webp",
   },
 ];
-const STORY_IMAGE = null;
+const STORY_IMAGE = "https://thenframecreative.com/media/home-page-3-1200.webp";
 
 const pad = (n) => String(n).padStart(2, "0");
 
