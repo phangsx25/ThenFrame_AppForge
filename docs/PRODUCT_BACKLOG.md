@@ -317,7 +317,7 @@ US05–US07 follow the supplied refinement. Approval and task allocation remain 
 
 **Retired:** US01 (18 November 2026), the original US08–US09 (19 November 2026) at the studio's request, and the original US10 AI enquiry summaries (4 December 2026, replaced). Their numbers US08–US10 are reused (see mapping).
 
-**Deferred beyond MVP:** US09–US12 in Sprint 3 (FAQ assistant, reviews, admin feedback link, Most Loved), and US13–US14 in the backlog. Deferred does not mean removed from the backlog.
+**Deferred beyond MVP:** US09–US12 in Sprint 3 (FAQ assistant, reviews, admin feedback link, Most Loved), and US13–US17 in Sprint 4. Deferred does not mean removed from the backlog.
 
 | Success measure | Proposed target | Method |
 | --- | --- | --- |
@@ -343,7 +343,7 @@ Sprint 2 includes a one-week holiday extension. Sprints 3 and 4 each run for two
 | 1 | 5–18 November 2026 | US01–US04 | Admin login, upload/collections and public portfolio; customer registration built, then retired after the review. |
 | 2 | 19 November–9 December 2026 | US05–US08 | Enquiries, booking/consultation management, heritage education and admin heritage management. |
 | 3 | 10–23 December 2026 | US09–US12 | AI FAQ assistant, customer reviews, admin feedback link and review hiding, Most Loved section; 13 points (re-planned 21 December 2026). |
-| 4 | 24 December 2026–6 January 2027 | TBC | To be planned from the backlog (US13, US14). |
+| 4 | 24 December 2026–6 January 2027 | 16 | US13–US17: booking reminders, English/BM toggle, saved enquiry drafts, album sharing and monthly studio report. |
 
 ## Sprint 1 calendar and completion rules
 
