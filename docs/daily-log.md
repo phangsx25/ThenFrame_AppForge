@@ -130,7 +130,24 @@ Git timestamps below identify when code was committed, not the start date of eve
 
 ## Sprint 4 — 24 December 2026–6 January 2027
 
-No activity entries recorded yet.
-
 | Date | Focus | Work summary | Responsible person | Next action | Blockers / outstanding checks |
 | --- | --- | --- | --- | --- | --- |
+| 24–29 December | No Development Activity | No development work recorded during this period. | — | Plan and build Sprint 4. | — |
+| 30 December | Sprint 2 and 3 User Review | The ThenFrame Studio owner reviewed Sprint 2 and 3: all features marked Yes, 3.5 / 5, with suggested improvements. See the [user review](sprint-3/sprint3-user-review.md). | Naqyuddin | Plan the suggestions into Sprint 4. | — |
+| 30 December | Sprint 4 Refinement and Plan | Record Refinement 1: five stories, US13–US17 (16 points), from the backlog and the review feedback. | Phang (stories), Awwab (board and burndown) | Build the stories. | Product Owner decisions pending |
+| 30 December | US13 Booking Page | One tab per stage, Send WhatsApp menu, confirmation and reminder messages with a calendar link, change date and private price note. Payment status worked out from the amounts; a new enquiry replaces older New ones from the same number. | Phang | Test US13. | On the `sprint-4` branch, not yet on the live site |
+| 30 December | US14 Language Toggle | English / BM toggle on the public website; admin pages stay in English. | Munif, Ezz, Naqyuddin | Studio checks the Malay text; test US14. | On the `sprint-4` branch, not yet on the live site |
+| 30 December | US15–US16 Build | Enquiry draft is saved and restored with next steps after sending; couples can share albums and their saved list with family. | Phang (US15); Ezz, Munif, Naqyuddin (US16) | Test US15 and US16. | On the `sprint-4` branch, not yet on the live site |
+| 30 December | US17 Monthly Studio Report | Admin-only monthly report with print, CSV and Excel export. | Naqyuddin, Phang, Munif, Ezz | Test US17. | On the `sprint-4` branch, not yet on the live site |
+| 31 December | Studio Photos and Sprint Documents | Show the studio's photos on the home page; update the Sprint 2 and 3 review documents. | Phang | Sprint 4 testing (Awwab). | US13–US17 testing not yet done |
+
+### Supporting references
+
+| Activity | Supporting reference | Reference date / scope |
+| --- | --- | --- |
+| Refinement 1 | `b75c38d` (`sprint-4` branch) | Records the 30 December refinement. |
+| US13 and enhancements | `a63c945`, `6067854`, `b7a16b7`, `164a09c` (`sprint-4`) | 30 December. |
+| US14 | `b62f9bc`, `7270519`, `576e4fc` (`sprint-4`) | 30 December. |
+| US15–US16 | `ffd6333`, `7adea27` (`sprint-4`) | 30 December. |
+| US17 | `170b8cf`, `0df8231`, `a6714c1` (`sprint-4`) | 30 December. |
+| Home page photos | `0127936`, `3983c63`, `6b64850`, `5303f6f` | 31 December. |
