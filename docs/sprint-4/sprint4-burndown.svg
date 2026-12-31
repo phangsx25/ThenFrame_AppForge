@@ -31,7 +31,7 @@
 <text x="925" y="396" font-size="12" text-anchor="middle">6 Jan</text>
 <text x="22" y="258" font-size="13" transform="rotate(-90 22 258)">Remaining story points</text>
 <line x1="85" y1="110" x2="925" y2="370" stroke="#9a9fa8" stroke-width="2.5" stroke-dasharray="8 6"/>
-<polyline points="85,110 149.6153846153846,110 214.23076923076923,110 278.84615384615387,110 343.46153846153845,110 408.0769230769231,110 472.69230769230774,155.9875 537.3076923076923,306.3" fill="none" stroke="#852d4d" stroke-width="3"/>
+<polyline points="85,110 149.6153846153846,110 214.23076923076923,110 278.84615384615387,110 343.46153846153845,110 408.0769230769231,110 472.69230769230774,155.9875 537.3076923076923,306.3 601.9230769230769,306.3" fill="none" stroke="#852d4d" stroke-width="3"/>
 <circle cx="85" cy="110" r="6" fill="#852d4d"><title>2026-12-24: 16 points remaining, 0/20 subtasks closed</title></circle>
 <circle cx="149.6153846153846" cy="110" r="6" fill="#852d4d"><title>2026-12-25: 16 points remaining, 0/20 subtasks closed</title></circle>
 <circle cx="214.23076923076923" cy="110" r="6" fill="#852d4d"><title>2026-12-26: 16 points remaining, 0/20 subtasks closed</title></circle>
@@ -40,11 +40,12 @@
 <circle cx="408.0769230769231" cy="110" r="6" fill="#852d4d"><title>2026-12-29: 16 points remaining, 0/20 subtasks closed</title></circle>
 <circle cx="472.69230769230774" cy="155.9875" r="6" fill="#852d4d"><title>2026-12-30: 13.17 points remaining, 5/20 subtasks closed</title></circle>
 <circle cx="537.3076923076923" cy="306.3" r="6" fill="#852d4d"><title>2026-12-31: 3.92 points remaining, 15/20 subtasks closed</title></circle>
-<text x="537.3076923076923" y="291.3" font-size="14" text-anchor="middle" fill="#852d4d">3.92 remaining</text>
+<circle cx="601.9230769230769" cy="306.3" r="6" fill="#852d4d"><title>2027-01-01: 3.92 points remaining, 15/20 subtasks closed</title></circle>
+<text x="601.9230769230769" y="291.3" font-size="14" text-anchor="middle" fill="#852d4d">3.92 remaining</text>
 <line x1="85" y1="432" x2="125" y2="432" stroke="#9a9fa8" stroke-width="2.5" stroke-dasharray="8 6"/>
 <text x="135" y="437" font-size="13">Ideal (calendar days; includes weekends/holidays)</text>
 <circle cx="525" cy="432" r="5" fill="#852d4d"/>
 <text x="540" y="437" font-size="13">Actual (subtask close dates)</text>
 <text x="85" y="470" font-size="13">Each story's points are split evenly across its subtasks.</text>
-<text x="85" y="490" font-size="12" fill="#756770">Latest observation: 2026-12-31T10:53:16.251Z (UTC)</text>
+<text x="85" y="490" font-size="12" fill="#756770">Latest observation: 2026-12-31T18:44:28.598Z (UTC)</text>
 </g></svg>
