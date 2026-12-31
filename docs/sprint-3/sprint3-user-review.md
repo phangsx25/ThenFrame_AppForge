@@ -7,6 +7,7 @@
 | --- | --- |
 | Review form date | 30 December 2026 |
 | Actual user / role | ThenFrame Studio owner (partner studio) |
+| Team attendees | Naqyuddin |
 | How it was recorded | Review form completed by the team from the owner's feedback |
 | Deployment tested | https://then-frame-app-forge.vercel.app (commit not recorded) |
 | Recording | No recording kept in this repository |

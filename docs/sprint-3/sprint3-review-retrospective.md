@@ -7,12 +7,12 @@
 
 | Field | Value |
 | --- | --- |
-| Actual date / participants | 23 December 2026 [TO CONFIRM]; team (Munif, Ezz, Naqyuddin, Phang, Awwab) and the ThenFrame studio manager [TO CONFIRM] |
+| Actual date / participants | 30 December 2026; Naqyuddin and the ThenFrame Studio owner (Sprint 2 and 3 reviewed together) |
 | Sprint goal and outcome | Goal: visitors get instant answers from an AI assistant, couples leave reviews after their shoot, the admin collects and moderates reviews, and visitors see the most loved collections. Outcome: US09–US12 built, deployed and passing all 25 acceptance tests. |
 | Demonstrated deployment / commit | `main` @ `212dc8a` on https://then-frame-app-forge.vercel.app |
-| Completed stories and acceptance evidence | US09 (5), US10 (3), US11 (2), US12 (3): 13 of 13 points, 18 of 18 subtasks closed. 25 of 25 acceptance tests passed on 21 December 2026 ([test report](sprint3-test-report.md)); 192 automated tests pass. Formal PO acceptance [TO CONFIRM at the review]. |
+| Completed stories and acceptance evidence | US09 (5), US10 (3), US11 (2), US12 (3): 13 of 13 points, 18 of 18 subtasks closed. 25 of 25 acceptance tests passed on 21 December 2026 ([test report](sprint3-test-report.md)); 192 automated tests pass. Formal PO acceptance not recorded. |
 | Incomplete work and next disposition | Custom domain task (#48): no owner yet [TO CONFIRM]. User review session with the studio held on 30 December ([user review](sprint3-user-review.md)). |
-| Actual user / Product Owner feedback and decision | [TO CONFIRM after the meeting]. Decisions to ask for: approve the 21 December [refinements](sprint3-refinement.md); confirm the studio FAQ wording; replace or keep the example reviews; owner for the custom domain. |
+| Actual user / Product Owner feedback and decision | All features marked Yes, 3.5 / 5; suggested improvements are listed in the [user review](sprint3-user-review.md). Product Owner decision not recorded. |
 
 Use [test evidence](sprint3-test-report.md), [user feedback](sprint3-user-review.md) and [burndown](sprint3-burndown.md); code completion alone is not acceptance.
 
